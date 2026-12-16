@@ -4,7 +4,7 @@ Run from the repo root on `main`, after the size loop ends and this branch is me
 
 ## Blockers to clear first
 1. The privacy policy is wrong for the Play build. site/privacy.html line 55 says the Play build uses device admin; 1.0.2 Play uses the accessibility service only. Edit lines 54 and 55 (accessibility: GitHub and Play builds, Android 9 and newer; device admin: GitHub build on Android 8 and older only), then deploy the site yourself. Play reviewers compare the policy with the declaration.
-2. The site FAQ in site/index.html ("Does double tap to lock keep fingerprint unlock?") has the same stale device admin text. Same fix. Sizes ("90 KB", schema fileSize) are also stale; change to about 75 KB if you want them to match.
+2. The site FAQ in site/index.html ("Does double tap to lock keep fingerprint unlock?") has the same stale device admin text. Same fix. Size wording now says "under 100 KB" everywhere.
 3. The accessibility declaration video must be recorded (see play-forms.md). Without it the declaration is rejected.
 4. Personal developer account: production needs a closed test with 12 testers for 14 days first (PLAY-STORE-READINESS.md). Skip if already done.
 5. Checked, no blocker: targetSdk 36 (build-aab.sh), minSdk 21, no native code so 16 KB page size is fine, no INTERNET, no QUERY_ALL_PACKAGES, AAB package com.sukkirilauncher. Play App Signing needs your upload key: GitHub secrets KEYSTORE_BASE64, KEYSTORE_PASSWORD and KEY_ALIAS must be set. Re-check Play's target API deadline on the day.

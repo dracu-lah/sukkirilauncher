@@ -3,4 +3,4 @@ Smoother animations.
 A button to scroll the app list back to the top.
 A hint on the home screen when Sukkiri is not your default home app.
 Faster start.
-The APK is smaller: 91,980 B before, about 75 KB now.
+The APK is smaller: 91,980 B before, now under 100 KB.

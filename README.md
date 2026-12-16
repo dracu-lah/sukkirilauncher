@@ -2,7 +2,7 @@
 
 ![Sukkiri Launcher: minimal launcher](store/graphics/out/og.png)
 
-A minimal, lightweight Android launcher under 100 KB: a 90 KB APK, low RAM use, no ads, no analytics, no internet permission.
+A minimal, lightweight Android launcher in an APK under 100 KB, with low RAM use, no ads, no analytics, no internet permission.
 
 Website: [sukkirilauncher.com](https://sukkirilauncher.com) · Download: [latest release](https://github.com/dracu-lah/sukkirilauncher/releases/latest)
 
@@ -24,7 +24,7 @@ Version 1.0.0. Independent, not affiliated with any other launcher (see [NOTICE]
 - Hidden apps (behind biometrics), renamed apps, chosen home apps.
 - Light, dark or system theme with accent colours; icon pack support.
 - Double-tap to lock the screen, swipe down for notifications.
-- Plain Java on framework APIs only, about 80 KB, no Gradle, no third-party libraries.
+- Plain Java on framework APIs only, no Gradle, no third-party libraries.
 
 Requires Android 5.0 (API 21) or newer. Targets Android 16 (API 36).
 
