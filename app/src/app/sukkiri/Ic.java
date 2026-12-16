@@ -70,25 +70,40 @@ final class Ic extends Drawable {
         ink.setStrokeJoin(Paint.Join.ROUND);
     }
 
-    /** Like VectorDrawable, the paths are rasterised once at the drawn size into a bitmap (the same CPU rasteriser), then blitted. */
+    /**
+     * Like VectorDrawable: the paths are rasterised once at the size they are drawn on screen (bounds times the
+     * canvas scale, so an ImageView that scales the icon stays crisp), then blitted 1:1.
+     */
     @Override public void draw(Canvas c) {
         android.graphics.Rect b = getBounds();
-        int w = b.width(), h = b.height();
-        if (w <= 0 || h <= 0) return;
+        if (b.width() <= 0 || b.height() <= 0) return;
+        float[] v = new float[9];
+        c.getMatrix().getValues(v);
+        float sx = Math.abs(v[0]), sy = Math.abs(v[4]);
+        int w = Math.max(1, (int) (b.width() * (sx > 0 ? sx : 1))), h = Math.max(1, (int) (b.height() * (sy > 0 ? sy : 1)));
         if (bmp == null || bmp.getWidth() != w || bmp.getHeight() != h) {
             bmp = android.graphics.Bitmap.createBitmap(w, h, android.graphics.Bitmap.Config.ARGB_8888);
             Canvas bc = new Canvas(bmp);
-            bc.scale(w / vw, h / vw);
-            bc.translate(dx, dy);
+            // Transform the path points, scale the stroke width, draw unscaled (as VectorDrawable does).
+            float k = w / vw;
+            android.graphics.Matrix m = new android.graphics.Matrix();
+            m.setScale(k, h / vw);
+            m.preTranslate(dx, dy);
+            Path t = new Path();
             for (int i = 0; i < path.length; i++) {
                 ink.setStyle(stroke[i] > 0 ? Paint.Style.STROKE : Paint.Style.FILL);
-                ink.setStrokeWidth(stroke[i]);
-                bc.drawPath(path[i], ink);
+                ink.setStrokeWidth(stroke[i] * k);
+                path[i].transform(m, t);
+                bc.drawPath(t, ink);
             }
         }
-        if (mirror && UI.rtl()) { c.save(); c.translate(b.left + b.right, 0); c.scale(-1, 1); c.drawBitmap(bmp, b.left, b.top, p); c.restore(); }
-        else c.drawBitmap(bmp, b.left, b.top, p);
+        if (mirror && UI.rtl()) { c.save(); c.translate(b.left + b.right, 0); c.scale(-1, 1); c.drawBitmap(bmp, null, b, p); c.restore(); }
+        else c.drawBitmap(bmp, null, b, p);
     }
+
+    /** Like the vector XML (24dp): views that centre the drawable without scaling (SetupScreen's check chip) rely on it. */
+    @Override public int getIntrinsicWidth() { return UI.dp((int) vw); }
+    @Override public int getIntrinsicHeight() { return UI.dp((int) vw); }
 
     @Override public void setAlpha(int a) { p.setAlpha(a); invalidateSelf(); }
     @Override public void setColorFilter(ColorFilter f) { p.setColorFilter(f); invalidateSelf(); }
