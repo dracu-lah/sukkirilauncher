@@ -60,6 +60,7 @@ if PYTHONPATH="${ZOPFLI_PATH:-}" python3 -c 'import zopfli' 2>/dev/null; then
 fi
 "$BT/zipalign" -f -p 4 $B/unsigned.apk $B/aligned.apk
 
+# v1 (API 21-23) + v2 only: v3 adds a second 2.5 KB block for key rotation this app never uses, which costs one 4 KB step with a 4096-bit key.
 # A missing keystore is only auto-created for the local debug default; a custom keystore must exist.
 if [ ! -f "$KS" ]; then
   [ "$KS" = "build/debug.keystore" ] || { echo "Keystore not found: $KS" >&2; exit 1; }
@@ -67,6 +68,6 @@ if [ ! -f "$KS" ]; then
   -alias debug -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Sukkiri Debug"
 fi
 "$BT/apksigner" sign --ks "$KS" --ks-pass "pass:$KPASS" --ks-key-alias "$KALIAS" --key-pass "pass:${SUKKIRI_KEY_PASS:-$KPASS}" \
-  --min-sdk-version 21 --out $B/$OUT $B/aligned.apk
-"$BT/apksigner" verify $B/$OUT
+  --min-sdk-version 21 --v3-signing-enabled false --out $B/$OUT $B/aligned.apk
+"$BT/apksigner" verify --min-sdk-version 21 $B/$OUT
 ls -l $B/$OUT | awk '{print "APK bytes:", $5}'
