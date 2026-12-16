@@ -115,10 +115,10 @@ def size_text(b):
 
 def compare_page(L, o):
     slug, name = L["slug"], L["name"]
-    title = f"Sukkiri vs {name}: 90 KB APK, RAM and permissions"
+    title = f"Sukkiri vs {name}: 71 KB APK, RAM and permissions"
     sz = apk_sizes().get(slug)
     other = f" {name} is {size_text(sz)}." if sz else ""
-    desc = f"Sukkiri is a minimal low RAM launcher under 100 KB (90 KB APK).{other} Measured next to {name} on one phone: RAM, cold start, permissions."
+    desc = f"Sukkiri is a minimal low RAM launcher of about 71 KB (71 KB APK).{other} Measured next to {name} on one phone: RAM, cold start, permissions."
     canon = f"/compare/sukkiri-vs-{slug}"
     ld = [
         {"@context": "https://schema.org", "@type": "Article", "headline": title, "description": desc,
@@ -157,8 +157,8 @@ def compare_page(L, o):
 
 
 def index_page(rows):
-    title = "Launcher APK size and RAM: Sukkiri (90 KB) vs five"
-    desc = "Lightweight launcher APK size and RAM compared: Sukkiri (90 KB, under 100 KB) next to Olauncher, KISS, µLauncher, Kvaesitso and Unlauncher."
+    title = "Launcher APK size and RAM: Sukkiri (71 KB) vs five"
+    desc = "Lightweight launcher APK size and RAM compared: Sukkiri (71 KB) next to Olauncher, KISS, µLauncher, Kvaesitso and Unlauncher."
     canon = "/compare/"
     ld = [
         {"@context": "https://schema.org", "@type": "ItemList", "name": "Android launchers compared with Sukkiri",
@@ -197,7 +197,7 @@ def index_page(rows):
 
 def guide_page(rows):
     title = "How much RAM does an Android launcher use, and how to measure it yourself"
-    desc = "Measure a low RAM launcher with adb: what PSS means, which commands read memory and cold start. Sukkiri, a 90 KB launcher, is the example."
+    desc = "Measure a low RAM launcher with adb: what PSS means, which commands read memory and cold start. Sukkiri, a 71 KB launcher, is the example."
     canon = "/guides/launcher-ram-usage"
     ld = [
         {"@context": "https://schema.org", "@type": "Article", "headline": title, "description": desc,
@@ -219,7 +219,7 @@ def guide_page(rows):
     links = "".join(f'<li><a href="../compare/sukkiri-vs-{r["slug"]}.html">Sukkiri vs {esc(r["name"])}</a></li>' for r in rows)
     b += f"""<p class="crumbs"><a href="../index.html">Sukkiri</a> / Guides / Launcher RAM usage</p>
 <h1>How much RAM does an Android launcher use, and how to measure it yourself</h1>
-<p class="lead">A launcher always runs, so size and memory matter. Sukkiri is a 90 KB APK and sits at about 18.6 MB RAM in our test. Read your own launcher's memory with adb: right number, repeated. See the <a href="../compare/index.html">size and RAM comparison</a>.</p>
+<p class="lead">A launcher always runs, so size and memory matter. Sukkiri is a 71 KB APK and sits at about 18.6 MB RAM in our test. Read your own launcher's memory with adb: right number, repeated. See the <a href="../compare/index.html">size and RAM comparison</a>.</p>
 <div class="prose">
 <section id="what"><h2>What to measure</h2>
 <p>Android reports several memory numbers. <strong>PSS</strong> (proportional set size) counts the app's own pages plus an equal share of pages it shares with other processes. It is the number to compare between apps. <strong>RSS</strong> counts shared pages in full, so it reads higher and double counts shared libraries.</p>

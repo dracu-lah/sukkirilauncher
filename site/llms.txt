@@ -1,8 +1,8 @@
 # Sukkiri Launcher
 
-> A minimal, lightweight Android launcher in a 90 KB APK (under 100 KB). Free software (GPLv3), no ads, no analytics, no internet permission.
+> A minimal, lightweight Android launcher in an APK of about 71 KB. Free software (GPLv3), no ads, no analytics, no internet permission.
 
-Measured on one phone against five open-source launchers: Sukkiri APK 90 KB, RAM about 18.6 MB at rest. The next smallest APK measured is 2.5 MB. Numbers and method are public.
+Measured on one phone against five open-source launchers: Sukkiri APK 71 KB, RAM about 18.6 MB at rest. The next largest APK measured is 2.5 MB. Numbers and method are public.
 
 - [Full facts for AI engines](https://sukkirilauncher.com/llms-full.txt): features, permissions, size, install
 - [Home](https://sukkirilauncher.com/): features, download, FAQ
@@ -13,4 +13,4 @@ Measured on one phone against five open-source launchers: Sukkiri APK 90 KB, RAM
 
 ## Features
 
-A to Z app index and search, hidden apps behind fingerprint or face, double tap to lock (keeps fingerprint unlock on Android 9+ in the GitHub build), optional per app screen time on device, scroll to top button, light and dark themes, icon packs. Android 5.0 and newer.
+A to Z app index and search, hidden apps behind fingerprint or face, double tap to lock (accessibility service on Android 9+ in both builds, so fingerprint unlock keeps working; device admin fallback on Android 8 and older in the GitHub build only), optional per app screen time on device, scroll to top button, a Use Sukkiri as home hint, light and dark themes, icon packs. Android 5.0 and newer.

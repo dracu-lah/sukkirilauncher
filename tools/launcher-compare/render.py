@@ -49,7 +49,7 @@ def build(results_path):
             "name": name,
             "pss_mb": round(pss / 1024, 1) if pss else None,
             "pss_launch_mb": round(num(m.get("pss_kb_launch")) / 1024, 1) if num(m.get("pss_kb_launch")) else None,
-            "apk_kb": round(apk / 1024) if apk else None,
+            "apk_kb": round(apk / 1000) if apk else None,
             "installed_mb": round(inst / 1024, 1) if inst else None,
             "cold_ms": int(cold) if cold else None,
             "licence": st["licence"], "internet": st["internet"], "trackers": st["trackers"], "version": st["version"],
@@ -63,7 +63,7 @@ def fmt(key, v):
     if key == "pss_mb" or key == "installed_mb":
         return f"{v:.1f} MB"
     if key == "apk_kb":
-        return f"{v / 1024:.1f} MB" if v >= 1024 else f"{v} KB"
+        return f"{v / 1000:.1f} MB" if v >= 1000 else f"{v} KB"
     if key == "cold_ms":
         return f"{v} ms"
     return str(v)

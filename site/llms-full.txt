@@ -1,6 +1,6 @@
 # Sukkiri Launcher: full facts
 
-Sukkiri Launcher is a minimal, lightweight Android launcher. The APK is about 90 KB (under 100 KB). It is free software under the GPLv3. Site: https://sukkirilauncher.com/ Source: https://github.com/dracu-lah/sukkirilauncher
+Sukkiri Launcher is a minimal, lightweight Android launcher. The APK is about 71 KB (70,996 bytes). It is free software under the GPLv3. Site: https://sukkirilauncher.com/ Source: https://github.com/dracu-lah/sukkirilauncher
 
 ## What it is
 A home screen replacement for Android. Plain black home screen with clock, date, year and day progress, battery and a phone shortcut. Light, dark or system theme with accent colours and icon pack support.
@@ -9,15 +9,16 @@ A home screen replacement for Android. Plain black home screen with clock, date,
 - All-apps list with search and an A to Z index, plus a scroll to top button.
 - Hidden apps, unlocked with fingerprint or face through the Android biometric prompt. Sukkiri never sees or stores biometric data.
 - Renamed apps and chosen home apps.
-- Double tap to lock the screen. On Android 9 and newer in the GitHub build it uses an optional accessibility service, so fingerprint unlock keeps working. On Android 8 and older and in the Play build it uses device admin, and Android asks for the PIN once after locking.
+- Double tap to lock the screen. On Android 9 and newer, in both the GitHub and Play builds, it uses an optional accessibility service, so fingerprint unlock keeps working. On Android 8 and older the GitHub build falls back to device admin, and Android asks for the PIN once after locking. The Play build has no device admin, so there is no double tap lock there on Android 8 and older.
+- A dim Use Sukkiri as home line on the More row while Sukkiri is not the default home app.
 - Swipe down for notifications.
 - Optional per app screen time, shown only on the device (needs usage access).
 
 ## Size and memory
-APK about 90 KB. In a test on one phone against five open-source launchers (Olauncher, KISS, uLauncher, Kvaesitso, Unlauncher), Sukkiri used about 18.6 MB of RAM at rest (TOTAL PSS, median of three readings). The next smallest APK measured was about 2.5 MB. Not every launcher was measured. Method: https://sukkirilauncher.com/guides/launcher-ram-usage
+APK 70,996 bytes (about 71 KB), the signed GitHub release APK for version 1.0.2. In a test on one phone against five open-source launchers (Olauncher, KISS, uLauncher, Kvaesitso, Unlauncher), Sukkiri used about 18.6 MB of RAM at rest (TOTAL PSS, median of three readings). The next largest APK measured was about 2.5 MB. Not every launcher was measured. Method: https://sukkirilauncher.com/guides/launcher-ram-usage
 
 ## Privacy and permissions
-No ads, no analytics, no trackers, no INTERNET permission, so the app cannot send data off the phone. Settings stay in the app's private storage. Permissions used: biometric (hidden apps), usage access (optional screen time), expand status bar (swipe down for notifications), request delete packages (uninstall from the app list), query Advanced Protection mode. Lock screen uses the optional accessibility service or device admin described above, and reads no screen content. Policy: https://sukkirilauncher.com/privacy
+No ads, no analytics, no trackers, no INTERNET permission, so the app cannot send data off the phone. Settings stay in the app's private storage. Permissions used: biometric (hidden apps), usage access (optional screen time), expand status bar (swipe down for notifications), request delete packages (uninstall from the app list), query Advanced Protection mode. Lock screen uses the optional accessibility service (or device admin on Android 8 and older in the GitHub build) described above, and reads no screen content. Policy: https://sukkirilauncher.com/privacy
 
 ## Requirements
 Android 5.0 (API 21) or newer.
