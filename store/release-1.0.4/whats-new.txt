@@ -2,3 +2,4 @@ The A to Z letter bar sits lower and is easier to reach.
 Less empty space at the end of the app list.
 New Set as default launcher button in Settings.
 Hidden apps always ask for your fingerprint or screen lock.
+Search no longer opens the only match by itself (turn it on in Settings).

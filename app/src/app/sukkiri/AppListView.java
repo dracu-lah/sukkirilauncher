@@ -50,7 +50,7 @@ final class AppListView extends LinearLayout {
             public void beforeTextChanged(CharSequence s, int x, int y, int z) { }
             public void onTextChanged(CharSequence s, int x, int y, int z) {
                 filter();
-                if (shown.size() == 1 && !q.getText().toString().trim().isEmpty() && Prefs.b(Prefs.AUTO, true)) {
+                if (shown.size() == 1 && !q.getText().toString().trim().isEmpty() && Prefs.b(Prefs.AUTO, false)) {
                     final App only = shown.get(0);
                     q.post(() -> { if (shown.size() == 1 && shown.get(0) == only) a.launch(only); });
                 }

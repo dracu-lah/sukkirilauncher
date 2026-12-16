@@ -5,6 +5,7 @@
 - App list: the A to Z letter bar sits lower, so it is easier to reach.
 - App list: less empty space after the last app.
 - Settings: a Set as default launcher button.
+- Search: opening the only matching app by itself is now off by default (Settings, Auto-open single result).
 - Hidden apps always ask for your fingerprint or screen lock; the option to turn this off is gone.
 
 ## 1.0.3 - 2026-12-17

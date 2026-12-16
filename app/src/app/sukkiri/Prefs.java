@@ -21,7 +21,7 @@ final class Prefs {
             NO_LOCK = "no_lock", NO_SHADE = "no_shade", S_BOT = "s_bot", KB_OPEN = "kb_open",
             LEFT = "left", B_ACT = "b_act", FONT_PCT = "font_pct", STATUS_BAR = "status_bar", USAGE = "usage", HAPTIC = "haptic", RECENT = "recent", RECENT_LOG = "recent_log";
     /** Settings that are off unless the user turns them on. */
-    static boolean off(String k) { return k.equals(ICONS) || k.equals(S_BOT) || k.equals(KB_OPEN) || k.equals(LEFT) || k.equals(B_ACT) || k.equals(STATUS_BAR) || k.equals(RECENT); }
+    static boolean off(String k) { return k.equals(ICONS) || k.equals(S_BOT) || k.equals(KB_OPEN) || k.equals(LEFT) || k.equals(B_ACT) || k.equals(STATUS_BAR) || k.equals(RECENT) || k.equals(AUTO); }
     static SharedPreferences p;
 
     /** Font size in percent, 75..150. Migrates the old 4-step FONT index (85, 100, 115, 130). */
