@@ -19,7 +19,7 @@ import android.widget.TextView;
 final class SetupScreen extends Screen {
     LinearLayout card;
     SetupScreen(MainActivity a) {
-        super(a, R.string.setup_title);
+        super(a, R.string.menu_setup);
         View back = ((LinearLayout) getChildAt(0)).getChildAt(0);
                 addBottomBack0();
         refresh();
@@ -65,7 +65,7 @@ final class SetupScreen extends Screen {
     /** Same width in both states: 72dp, or wider when the large font needs it. */
     int btnW() {
         TextView t = UI.tv(a, "", UI.TS_ROW, 0);
-        float w = Math.max(t.getPaint().measureText(a.getString(R.string.open)), t.getPaint().measureText(a.getString(R.string.app_info_btn)));
+        float w = Math.max(t.getPaint().measureText(a.getString(R.string.open)), t.getPaint().measureText(a.getString(R.string.act_info)));
         return Math.max(UI.dp(72), Math.round(w) + UI.dp(20));
     }
 

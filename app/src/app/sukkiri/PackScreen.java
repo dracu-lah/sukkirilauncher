@@ -18,7 +18,7 @@ import java.util.List;
 
 final class PackScreen extends Screen {
     PackScreen(MainActivity a) {
-        super(a, R.string.pack_title);
+        super(a, R.string.set_iconpack);
         build();
     }
 

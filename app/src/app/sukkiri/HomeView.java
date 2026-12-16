@@ -181,7 +181,7 @@ final class HomeView extends FrameLayout {
         FrameLayout more = new FrameLayout(a);
         more.addView(UI.icon(a, R.drawable.ic_more, Pal.fg, UI.ICON), new FrameLayout.LayoutParams(UI.dp(UI.ICON), UI.dp(UI.ICON), Gravity.CENTER));
         UI.iconPress(more);
-        more.setContentDescription(a.getString(R.string.cd_more));
+        more.setContentDescription(a.getString(R.string.act_more));
         UI.clk(more, v -> menu(v));
         mp = new LayoutParams(UI.dp(48), UI.dp(48), Gravity.START | Gravity.BOTTOM);
         mp.bottomMargin = UI.dp(MORE_UP);

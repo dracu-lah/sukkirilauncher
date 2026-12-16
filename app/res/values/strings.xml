@@ -22,7 +22,6 @@
     <string name="cd_phone">Phone</string>
     <string name="cd_top">Scroll to top</string>
     <string name="cd_clock">open clock</string>
-    <string name="cd_more">More</string>
     <string name="work_suffix"> (work)</string>
     <string name="set_auto">Auto-open single result</string>
     <string name="hidden_nolock">No screen lock set. Hidden apps are not protected.</string>
@@ -44,7 +43,6 @@
     <string name="cancel">Cancel</string>
     <string name="back">Back</string>
 
-    <string name="settings_title">Settings</string>
     <string name="set_theme">Theme</string>
     <string name="set_iconpack">Icon pack</string>
     <string name="set_home">Home apps</string>
@@ -63,19 +61,13 @@
     <string name="theme_3">Moss</string>
     <string name="theme_4">Sand</string>
     <string name="theme_5">Cocoa</string>
-    <string name="theme_title">Theme</string>
 
-    <string name="pack_title">Icon pack</string>
     <string name="pack_none">Default</string>
     <string name="pack_empty">No icon packs installed.</string>
 
-    <string name="hidden_title">Hidden apps</string>
-    <string name="home_title">Home apps</string>
-    <string name="renamed_title">Renamed apps</string>
     <string name="pick_title">Select apps</string>
     <string name="unlock_title">Verify it is you</string>
 
-    <string name="setup_title">Permissions</string>
     <string name="setup_intro">Everything here is optional.</string>
     <string name="setup_home">Home app</string>
     <string name="setup_home_why">Home key opens Sukkiri.</string>
@@ -86,12 +78,10 @@
     <string name="setup_a11y">Accessibility service</string>
     <string name="setup_a11y_why">Optional. Double tap lock keeps fingerprint unlock.</string>
     <string name="lock_service_desc">Only locks the screen when you double tap Home. It does not read your screen or what you type.</string>
-    <string name="a11y_title">Accessibility service</string>
     <string name="a11y_msg">Double tap locks the screen through an Android accessibility service, so your fingerprint still unlocks the phone. Sukkiri uses it only to press the lock screen action. It does not read your screen, your taps or what you type, and collects nothing. Turn it on in Accessibility settings, or pick Later; the launcher works without it.</string>
     <string name="on">On</string>
     <string name="off">Off</string>
     <string name="open">Open</string>
-    <string name="app_info_btn">App info</string>
     <string name="need_title">Allow lock screen</string>
     <string name="need_lock">Double tap locks the phone through Android device admin. Sukkiri only gets the right to lock the screen: it cannot read, wipe or change anything. Turn it on, or pick Later; the launcher works without it.</string>
     <string name="need_go">Continue</string>
@@ -110,7 +100,6 @@
     <string name="grp_home">Home</string>
     <string name="grp_drawer">App drawer</string>
     <string name="grp_gest">Gestures</string>
-    <string name="grp_more">More</string>
     <string name="grp_about">About</string>
     <string name="h_time">Time</string>
     <string name="h_time_d">Large time on top.</string>
@@ -155,9 +144,7 @@
     <string name="sup_open">%s, opens in a browser</string>
     <string name="sup_act">open link</string>
     <string name="ab_version">Version</string>
-    <string name="bar_setup">Permissions</string>
     <string name="bar_share">Share</string>
-    <string name="bar_about">About</string>
     <string name="add_more">Add apps</string>
     <string name="none_hidden">No hidden apps yet.</string>
     <string name="none_home">No home apps yet.</string>

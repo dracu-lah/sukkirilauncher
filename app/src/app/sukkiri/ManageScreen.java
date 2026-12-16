@@ -35,8 +35,8 @@ final class ManageScreen extends Screen {
     String query = "";
 
     ManageScreen(MainActivity a, int mode) {
-        super(a, mode == HIDDEN ? R.string.hidden_title : mode == HOME ? R.string.home_title
-                : mode == RENAMED ? R.string.renamed_title : R.string.pick_title);
+        super(a, mode == HIDDEN ? R.string.set_hidden : mode == HOME ? R.string.set_home
+                : mode == RENAMED ? R.string.set_renamed : R.string.pick_title);
         this.mode = mode;
         removeView(sv);
         boolean pick = mode >= PICK_HIDDEN;

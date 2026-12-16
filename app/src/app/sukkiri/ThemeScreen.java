@@ -20,7 +20,7 @@ final class ThemeScreen extends Screen {
     static final int[] NAMES = {R.string.theme_0, R.string.theme_1, R.string.theme_2, R.string.theme_3, R.string.theme_4, R.string.theme_5};
 
     ThemeScreen(MainActivity a) {
-        super(a, R.string.theme_title);
+        super(a, R.string.set_theme);
         int cur = Prefs.i(Prefs.THEME, Prefs.i(Prefs.MODE, 0) == 1 ? 1 : 0);
         for (int r = 0; r < 3; r++) {
             LinearLayout row = UI.row(a);

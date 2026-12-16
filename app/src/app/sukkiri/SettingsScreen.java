@@ -24,7 +24,7 @@ final class SettingsScreen extends Screen {
     LinearLayout kids;
 
     SettingsScreen(MainActivity a) {
-        super(a, R.string.settings_title);
+        super(a, R.string.menu_settings);
         direct(R.string.set_theme, () -> a.push(new ThemeScreen(a)));
         direct(R.string.set_iconpack, () -> a.push(new PackScreen(a)));
 
@@ -57,7 +57,7 @@ final class SettingsScreen extends Screen {
         tog(R.string.set_pinch, R.string.set_pinch_d, Prefs.PINCH, null);
         tog(R.string.set_long, R.string.set_long_d, Prefs.LONG, null);
 
-        group(R.string.grp_more);
+        group(R.string.act_more);
         sub(R.string.m_device, () -> Sys.open(a, Settings.ACTION_SETTINGS));
         sub(R.string.set_home, () -> a.push(new ManageScreen(a, ManageScreen.HOME)));
         sub(R.string.set_hidden, () -> Lock.auth(a, () -> a.push(new ManageScreen(a, ManageScreen.HIDDEN))));
@@ -88,7 +88,7 @@ final class SettingsScreen extends Screen {
 
     /** About bottom sheet: version text, then the support links. */
     void aboutSheet() {
-        BottomSheet s = new BottomSheet(a).title(R.string.bar_about).msg(a.getString(R.string.about_text) + version());
+        BottomSheet s = new BottomSheet(a).title(R.string.grp_about).msg(a.getString(R.string.about_text) + version());
         for (View v : Links.rows(a, s::dismiss, UI.EDGE)) s.view(v);
         s.show();
     }
@@ -212,7 +212,7 @@ final class SettingsScreen extends Screen {
     }
 
     void bottom() {
-        bottomBar(new int[] {R.string.back, R.string.bar_setup, R.string.bar_share, R.string.bar_about}, new Runnable[] {
+        bottomBar(new int[] {R.string.back, R.string.menu_setup, R.string.bar_share, R.string.grp_about}, new Runnable[] {
             a::back,
             () -> a.push(new SetupScreen(a)),
             () -> {
