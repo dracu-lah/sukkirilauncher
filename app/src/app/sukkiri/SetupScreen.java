@@ -72,7 +72,7 @@ final class SetupScreen extends Screen {
     /** Visual only (the row is the target): outlined check when granted, filled "Open" when not. */
     View btn(boolean on, int label) {
         if (on) {
-            android.widget.ImageView c = UI.icon(a, R.drawable.ic_check, Pal.fg, UI.ICON);
+            android.widget.ImageView c = UI.icon(a, Ic.CHECK, Pal.fg, UI.ICON);
             c.setScaleType(android.widget.ImageView.ScaleType.CENTER);
             c.setBackground(UI.btnBg(false));
             return c;

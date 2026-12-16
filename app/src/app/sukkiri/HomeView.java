@@ -161,7 +161,7 @@ final class HomeView extends FrameLayout {
         FrameLayout disc = new FrameLayout(a);
         disc.setBackground(UI.oval(Pal.fg));
         fab.addView(disc, new FrameLayout.LayoutParams(UI.dp(UI.CALL_BTN), UI.dp(UI.CALL_BTN), Gravity.CENTER));
-        ImageView ph = UI.icon(a, R.drawable.ic_phone, Pal.bg, UI.ICON);
+        ImageView ph = UI.icon(a, Ic.PHONE, Pal.bg, UI.ICON);
         FrameLayout.LayoutParams pl = new FrameLayout.LayoutParams(UI.dp(UI.ICON), UI.dp(UI.ICON), Gravity.CENTER);
         fab.addView(ph, pl);
         UI.focusRing(fab);

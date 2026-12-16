@@ -39,7 +39,7 @@ final class Links {
         if (a.getResources().getBoolean(R.bool.play_build)) return new View[] {web, src, bug};
         return new View[] {
             row(a, R.drawable.ic_cup, S.sup_coffee, COFFEE, before, padX),
-            row(a, R.drawable.ic_heart, S.sup_sponsors, SPONSORS, before, padX), web, src, bug};
+            row(a, Ic.HEART, S.sup_sponsors, SPONSORS, before, padX), web, src, bug};
     }
 
     static LinearLayout row(MainActivity a, int icon, int label, String url, Runnable before, int padX) {

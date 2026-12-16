@@ -249,7 +249,7 @@ final class AppListView extends LinearLayout {
         ring.setStroke(UI.dp(1), Pal.fg);
         disc.setBackground(ring);
         top.addView(disc, new FrameLayout.LayoutParams(UI.dp(UI.CALL_BTN), UI.dp(UI.CALL_BTN), Gravity.CENTER));
-        ImageView up = UI.icon(a, R.drawable.ic_down, Pal.fg, UI.ICON);
+        ImageView up = UI.icon(a, Ic.DOWN, Pal.fg, UI.ICON);
         up.setRotation(180);
         top.addView(up, new FrameLayout.LayoutParams(UI.dp(UI.ICON), UI.dp(UI.ICON), Gravity.CENTER));
         UI.focusRing(top);

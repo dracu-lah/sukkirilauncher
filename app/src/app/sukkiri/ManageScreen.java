@@ -119,7 +119,7 @@ final class ManageScreen extends Screen {
         }
         row.addView(t, UI.lpw());
         if (mode == RENAMED) row.addView(glyph(R.drawable.ic_edit, S.act_rename, v -> a.rename(x, this::refresh)), UI.lp(UI.dp(48), UI.dp(48)));
-        View c = glyph(R.drawable.ic_x, S.cd_remove, v -> remove(x));
+        View c = glyph(Ic.X, S.cd_remove, v -> remove(x));
         row.addView(c, UI.lp(UI.dp(48), UI.dp(48)));
         ((LinearLayout.LayoutParams) c.getLayoutParams()).setMarginEnd(-UI.dp(12));
         FrameLayout w = new FrameLayout(a);
@@ -145,7 +145,7 @@ final class ManageScreen extends Screen {
         row.setPadding(UI.dp(UI.EDGE), UI.dp(10), UI.dp(UI.EDGE), UI.dp(10));
         row.setMinimumHeight(UI.dp(UI.ROW_MIN));
         boolean on = picked.contains(x.key);
-        View cb = UI.icon(a, R.drawable.ic_check, on ? Pal.bg : 0, UI.ICON);
+        View cb = UI.icon(a, Ic.CHECK, on ? Pal.bg : 0, UI.ICON);
         cb.setBackground(on ? UI.round(Pal.fg, 3) : box());
         ((ImageView) cb).setImageAlpha(on ? 255 : 0);
         row.addView(cb, UI.lp(UI.dp(24), UI.dp(24)));

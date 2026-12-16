@@ -153,7 +153,7 @@ final class UI {
 
     static ImageView icon(Context c, int res, int color, int sizeDp) {
         ImageView v = new ImageView(c);
-        v.setImageResource(res);
+        if (res < 16) v.setImageDrawable(new Ic(res)); else v.setImageResource(res);
         v.setColorFilter(color);
         v.setLayoutParams(new LinearLayout.LayoutParams(dp(sizeDp), dp(sizeDp)));
         return v;
@@ -219,7 +219,7 @@ final class UI {
         LinearLayout hit = row(c);
         hit.setGravity(Gravity.CENTER);
         hit.setContentDescription(S.g(S.back));
-        hit.addView(icon(c, R.drawable.ic_back, Pal.fg, BAR_ICON));
+        hit.addView(icon(c, Ic.BACK, Pal.fg, BAR_ICON));
         iconPress(hit);
         UI.clk(hit, back);
         bar.addView(hit, lp(dp(BAR_BOX), dp(BAR_BOX)));
@@ -259,7 +259,7 @@ final class UI {
 
     /** Chevron in the row's slot: points down (open group) or to the end side (opens a screen), mirrored in RTL. */
     static ImageView chev(LinearLayout row, boolean down) {
-        ImageView v = icon(row.getContext(), R.drawable.ic_down, Pal.dim, CHEV);
+        ImageView v = icon(row.getContext(), Ic.DOWN, Pal.dim, CHEV);
         if (!down) v.setRotation(rtl() ? 90 : -90);
         v.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         FrameLayout.LayoutParams p = new FrameLayout.LayoutParams(dp(CHEV), dp(CHEV), Gravity.CENTER_VERTICAL | Gravity.END);
