@@ -10,13 +10,29 @@ import java.util.regex.*;
  */
 public class GenStrings {
     static final Set<String> KEEP = new HashSet<>(Arrays.asList("app_name", "lock_service_desc")); // read by the manifest or other XML
+    /** aapt2 string rules: whitespace runs collapse to one space and the ends are trimmed unless quoted; \\" \\' \\n \\@ \\\\ unescape. */
+    static String aapt(String r) {
+        StringBuilder o = new StringBuilder();
+        boolean q = false, sp = false;
+        for (int i = 0; i < r.length(); i++) {
+            char c = r.charAt(i);
+            if (c == '\\' && i + 1 < r.length()) {
+                char n = r.charAt(++i);
+                if (sp) { o.append(' '); sp = false; }
+                o.append(n == 'n' ? '\n' : n == 't' ? '\t' : n);
+            } else if (c == '"') q = !q;
+            else if (!q && Character.isWhitespace(c)) sp = o.length() > 0;
+            else { if (sp) { o.append(' '); sp = false; } o.append(c); }
+        }
+        return o.toString();
+    }
     public static void main(String[] a) throws Exception {
         Path res = Paths.get(a[0]), src = Paths.get(a[1]), outRes = Paths.get(a[2]), gen = Paths.get(a[3]);
         Map<String, String> all = new LinkedHashMap<>();
         Pattern p = Pattern.compile("<string name=\"(\\w+)\">(.*?)</string>");
         for (String f : new String[] {"strings.xml", "usage.xml"}) {
             Matcher m = p.matcher(new String(Files.readAllBytes(res.resolve("values/" + f)), StandardCharsets.UTF_8));
-            while (m.find()) all.put(m.group(1), m.group(2).replace("\\'", "'").replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">"));
+            while (m.find()) all.put(m.group(1), aapt(m.group(2).replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&")));
         }
         StringBuilder code = new StringBuilder();
         try (java.util.stream.Stream<Path> w = Files.walk(src)) {

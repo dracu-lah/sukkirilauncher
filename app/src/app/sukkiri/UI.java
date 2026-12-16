@@ -162,7 +162,7 @@ final class UI {
     /** Search field shared by the app list and the picker: 48dp, R_FIELD corners, search icon, regular weight. */
     static android.widget.EditText search(Context c, int hint) {
         android.widget.EditText q = new android.widget.EditText(c);
-        q.setHint(hint);
+        q.setHint(S.g(hint));
         q.setHintTextColor(Pal.dim);
         q.setTextColor(Pal.fg);
         q.setTextSize(TS_ROW * fs);
