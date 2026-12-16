@@ -45,7 +45,9 @@ fi
 java -jar "$BTJAR" version
 
 B=build-aab
-rm -rf $B; mkdir -p $B/gen $B/classes $B/dex $B/base/manifest $B/base/dex $B/proto
+rm -rf $B; mkdir -p $B/gen/app/sukkiri $B/classes $B/dex $B/base/manifest $B/base/dex $B/proto
+
+printf 'package app.sukkiri;\nfinal class Dbg { static final boolean ON = false; }\n' > $B/gen/app/sukkiri/Dbg.java
 
 # Play build: play_build=true (no donation rows, no accessibility lock) and no LockService in the manifest.
 mkdir -p $B/play/values

@@ -105,7 +105,7 @@ public class MainActivity extends Activity {
         home = new HomeView(this);
         pager.init(home);
         root.addView(pager, -1, -1);
-        FrameMeter.attach(this, root);
+        if (Dbg.ON) FrameMeter.attach(this, root);
         if (Build.VERSION.SDK_INT >= 33) {
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(0, this::back);
         }

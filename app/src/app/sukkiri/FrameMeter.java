@@ -19,7 +19,6 @@ import android.widget.TextView;
 /** Debug builds only: a corner text with vsyncs in the last second, slow frames (gap over 1.5 vsync) and the worst frame time. */
 final class FrameMeter {
     static void attach(Activity a, FrameLayout root) {
-        if (!a.getResources().getBoolean(R.bool.debug_build)) return;
         TextView t = new TextView(a);
         t.setTextSize(11);
         t.setTextColor(Color.WHITE);

@@ -19,10 +19,12 @@ PKG=com.sukkirilauncher; EXTRA=()
 if [ "${DEBUG:-0}" = 1 ]; then
   PKG=com.sukkirilauncher.debug; OUT=sukkiri-debug.apk
   mkdir -p $B/dbg/values
-  printf '<resources><bool name="debug_build">true</bool><string name="app_name">Sukkiri Debug</string></resources>\n' > $B/dbg/values/debug.xml
+  printf '<resources><string name="app_name">Sukkiri Debug</string></resources>\n' > $B/dbg/values/debug.xml
 fi
 rm -rf $B/gen $B/classes $B/dex $B/res.zip $B/base.apk $B/unsigned.apk $B/aligned.apk $B/rules.pro $B/extra.pro
-mkdir -p $B/gen $B/classes $B/dex
+mkdir -p $B/gen/app/sukkiri $B/classes $B/dex
+# Compile-time constant: when false, javac drops the FrameMeter call and R8 removes the class from release builds.
+printf 'package app.sukkiri;\nfinal class Dbg { static final boolean ON = %s; }\n' "$([ "${DEBUG:-0}" = 1 ] && echo true || echo false)" > $B/gen/app/sukkiri/Dbg.java
 
 "$BT/aapt2" compile --dir res -o $B/res.zip
 if [ "${DEBUG:-0}" = 1 ]; then "$BT/aapt2" compile --dir $B/dbg -o $B/dbg.zip; EXTRA=(-R $B/dbg.zip); fi
