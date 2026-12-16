@@ -36,7 +36,7 @@ Setup
 Choose Sukkiri as your default home app in Android settings. Until you do, the home screen shows a short hint. Switch back any time.
 
 ## What's new (max 500)
-See store/release-1.0.3/whats-new.txt (1.0.3). First release text: minimal home screen, app search, hidden apps with biometric lock, optional icon packs and screen time.
+See store/release-1.0.4/whats-new.txt (1.0.4). First release text: minimal home screen, app search, hidden apps with biometric lock, optional icon packs and screen time.
 
 ## Category
 Personalization (app type: App)

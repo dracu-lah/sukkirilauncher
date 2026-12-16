@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.4 - 2026-12-17
+
+- App list: the A to Z letter bar sits lower, so it is easier to reach.
+- App list: less empty space after the last app.
+- Settings: a Set as default launcher button.
+- Hidden apps always ask for your fingerprint or screen lock; the option to turn this off is gone.
+
 ## 1.0.3 - 2026-12-17
 
 - Smaller APK: about 4 KB less than 1.0.2 (signed with APK signature schemes v1 and v2 only). Same app, no feature changes.
