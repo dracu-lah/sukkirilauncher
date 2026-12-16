@@ -30,7 +30,7 @@ printf 'package app.sukkiri;\nfinal class Dbg { static final boolean ON = %s; }\
 if [ "${DEBUG:-0}" = 1 ]; then "$BT/aapt2" compile --dir $B/dbg -o $B/dbg.zip; EXTRA=(-R $B/dbg.zip); fi
 "$BT/aapt2" link -I "$JAR" --manifest AndroidManifest.xml --java $B/gen \
   --rename-manifest-package $PKG --min-sdk-version 21 --target-sdk-version 36 --version-code "$VERSION_CODE" --version-name "$VERSION_NAME" \
-  --proguard $B/rules.pro --no-auto-version -o $B/base.apk $B/res.zip "${EXTRA[@]}"
+  --proguard $B/rules.pro --no-auto-version --no-xml-namespaces -o $B/base.apk $B/res.zip "${EXTRA[@]}"
 
 javac -Xlint:-options -XDstringConcat=inline -source 8 -target 8 -g:none -bootclasspath "$JAR:$BT/core-lambda-stubs.jar" \
   -d $B/classes $(find src $B/gen -name '*.java')
