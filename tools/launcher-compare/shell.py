@@ -2,7 +2,7 @@
 import pathlib, re
 
 SITE = pathlib.Path(__file__).resolve().parents[2] / "site"
-GH = "https://github.com/dracu-lah/sukkiri"
+GH = "https://github.com/dracu-lah/sukkirilauncher"
 _UNUSED = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 

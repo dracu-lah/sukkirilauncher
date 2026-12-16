@@ -4,7 +4,7 @@
 
 A minimal, lightweight Android launcher with low RAM use. No ads, no analytics, no internet permission.
 
-Website: [sukkirilauncher.com](https://sukkirilauncher.com) · Download: [latest release](https://github.com/dracu-lah/sukkiri/releases/latest)
+Website: [sukkirilauncher.com](https://sukkirilauncher.com) · Download: [latest release](https://github.com/dracu-lah/sukkirilauncher/releases/latest)
 
 ## Screenshots
 
@@ -49,7 +49,7 @@ Read the [privacy policy](site/privacy.html).
 
 ## Support
 
-Bugs and ideas: [GitHub Issues](https://github.com/dracu-lah/sukkiri/issues). Security: [SECURITY.md](SECURITY.md).
+Bugs and ideas: [GitHub Issues](https://github.com/dracu-lah/sukkirilauncher/issues). Security: [SECURITY.md](SECURITY.md).
 
 ## Licence
 
@@ -58,4 +58,4 @@ GPL-3.0-or-later. See [LICENSE](LICENSE), [COPYRIGHT](COPYRIGHT) and
 
 ---
 
-[sukkirilauncher.com](https://sukkirilauncher.com) · [GitHub](https://github.com/dracu-lah/sukkiri)
+[sukkirilauncher.com](https://sukkirilauncher.com) · [GitHub](https://github.com/dracu-lah/sukkirilauncher)

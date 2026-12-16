@@ -21,7 +21,7 @@ final class Links {
     static final String COFFEE = "https://buymeacoffee.com/nevil.dev";
     static final String SPONSORS = "https://github.com/sponsors/dracu-lah";
     static final String SITE = "https://sukkirilauncher.com";
-    static final String REPO = "https://github.com/dracu-lah/sukkiri";
+    static final String REPO = "https://github.com/dracu-lah/sukkirilauncher";
     static final String ISSUES = REPO + "/issues";
 
     private Links() { }
