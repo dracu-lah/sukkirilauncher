@@ -257,6 +257,7 @@ public class MainActivity extends Activity {
         if (root != null && resumed) chrome();
         resumed = true;
         foreground = true;
+        if (home != null) home.checkHome();
         if (home != null && !stack.isEmpty()) stack.get(stack.size() - 1).refresh();
     }
 

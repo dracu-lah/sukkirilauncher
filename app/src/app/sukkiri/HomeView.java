@@ -30,7 +30,7 @@ import java.util.Locale;
 
 final class HomeView extends FrameLayout {
     final MainActivity a;
-    final TextView yearT, dayT, pct, num, chgLine;
+    final TextView yearT, dayT, pct, num, chgLine, homeAsk;
     final Bar yearB, dayB;
     final Batt batt;
     final LinearLayout list;
@@ -113,6 +113,13 @@ final class HomeView extends FrameLayout {
         chgLine.setEllipsize(android.text.TextUtils.TruncateAt.START);
         chgLine.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
         chgLine.setVisibility(GONE);
+        homeAsk = UI.tv(a, S.g(S.m_default), UI.TS_CAPTION, Pal.dim);
+        homeAsk.setSingleLine();
+        homeAsk.setGravity(Gravity.CENTER_VERTICAL);
+        homeAsk.setContentDescription(S.g(S.m_default));
+        homeAsk.setVisibility(GONE);
+        UI.focusRing(homeAsk);
+        UI.clk(homeAsk, v -> Sys.askHome(a));
         chgLine.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         battV = bc;
         head.addView(bc);
@@ -192,6 +199,10 @@ final class HomeView extends FrameLayout {
         cl.bottomMargin = UI.dp(MORE_UP);
         cl.leftMargin = UI.dp(UI.ROW_MIN + UI.SP_2);
         addView(chgLine, cl);
+        LayoutParams hl = new LayoutParams(-2, UI.dp(UI.ROW_MIN), Gravity.BOTTOM | Gravity.START);
+        hl.bottomMargin = cl.bottomMargin;
+        hl.leftMargin = cl.leftMargin;
+        addView(homeAsk, hl);
 
         setPadding(side, 0, side, 0);
         setAccessibilityDelegate(new AccessibilityDelegate() {
@@ -315,6 +326,11 @@ final class HomeView extends FrameLayout {
         cue.halt();
         hint.setVisibility(GONE);
         Prefs.put(Prefs.HINT, true);
+    }
+
+    /** Shows the make-home hint while Sukkiri is not the default home app. */
+    void checkHome() {
+        homeAsk.setVisibility(Sys.homeHeld(a) ? GONE : VISIBLE);
     }
 
     void start() {
