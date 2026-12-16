@@ -70,7 +70,7 @@ final class BottomSheet extends FrameLayout {
                     float v = 0;
                     if (vt != null) { vt.computeCurrentVelocity(1000); v = vt.getYVelocity(); vt.recycle(); vt = null; }
                     if (e.getActionMasked() == MotionEvent.ACTION_UP && (getTranslationY() > getHeight() / 3f || v > 1500)) dismiss();
-                    else {
+                    else if (!closing) {
                         animate().translationY(0).setDuration(UI.dur(150)).start();
                         scrim.animate().alpha(1).setDuration(UI.dur(150)).start();
                     }
@@ -211,6 +211,7 @@ final class BottomSheet extends FrameLayout {
         panel.getViewTreeObserver().addOnPreDrawListener(new android.view.ViewTreeObserver.OnPreDrawListener() {
             @Override public boolean onPreDraw() {
                 panel.getViewTreeObserver().removeOnPreDrawListener(this);
+                if (closing) return true; // closed before the first frame: the slide-out must not be replaced by the slide-in
                 panel.setTranslationY(panel.getHeight());
                 panel.animate().translationY(0).setDuration(UI.dur(220))
                         .setInterpolator(new android.view.animation.DecelerateInterpolator()).start();
