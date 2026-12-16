@@ -46,7 +46,7 @@ export default {
     let apk = null;
     try { apk = await latestApk(ctx); } catch {}
     if (!apk) return res;
-    const label = `${apk.size.toLocaleString("en-US")} bytes`;
+    const label = `${Math.round(apk.size / 1000)} KB`;
     return new HTMLRewriter()
       .on("[data-apk-size]", { element(e) { e.setInnerContent(label); } })
       .on('script[type="application/ld+json"]', {
