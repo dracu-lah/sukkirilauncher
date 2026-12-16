@@ -40,7 +40,7 @@ final class ThemeScreen extends Screen {
 
     /** Mini app list in the theme's palette; thick border when selected. */
     View card(int m, String label, boolean sel, Runnable go) {
-        int bg = a.getResources().getIntArray(R.array.pal)[m * Pal.W], fg = a.getResources().getIntArray(R.array.pal)[m * Pal.W + 4];
+        int bg = Pal.ALL[m * Pal.W], fg = Pal.ALL[m * Pal.W + 4];
         LinearLayout c = UI.col(a);
         c.setBackground(UI.box(bg, sel ? Pal.fg : Pal.track, sel ? 2 : 1, UI.R_CARD));
         c.setPaddingRelative(UI.dp(UI.SP_4), UI.dp(UI.SP_2), UI.dp(UI.SP_1), UI.dp(UI.SP_2));

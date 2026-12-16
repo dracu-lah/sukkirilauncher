@@ -42,6 +42,8 @@ printf '%s\n' '-allowaccessmodification' "-repackageclasses ''" '-overloadaggres
 # R8 ships inside d8.jar: shrink and optimize with no extra dependency. Resource shrinking needs Gradle, so it is not done.
 java -cp "$BT/lib/d8.jar" com.android.tools.r8.R8 --release --min-api 21 --lib "$JAR" --pg-conf $B/rules.pro --pg-conf $B/extra.pro \
   --output $B/dex $(find $B/classes -name '*.class')
+# Cut the debug_info section (R8's line=0 tables, about 1.5 KB raw).
+java ../tools/DexStrip.java $B/dex/classes.dex
 # Blank R8's marker string (about 130 B deflated); fixes the dex checksum and signature.
 java ../tools/DexMark.java $B/dex/classes.dex
 

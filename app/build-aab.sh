@@ -68,6 +68,7 @@ printf '%s\n' '-allowaccessmodification' "-repackageclasses ''" '-overloadaggres
 java -cp "$BT/lib/d8.jar" com.android.tools.r8.R8 --release --min-api 21 --lib "$JAR" --pg-conf $B/rules.pro --pg-conf $B/extra.pro \
   --output $B/dex $(find $B/classes -name '*.class')
 # Blank R8's marker string (about 130 B deflated); fixes the dex checksum and signature.
+java ../tools/DexStrip.java $B/dex/classes.dex
 java ../tools/DexMark.java $B/dex/classes.dex
 
 # base module layout: manifest/AndroidManifest.xml, dex/, res/, resources.pb

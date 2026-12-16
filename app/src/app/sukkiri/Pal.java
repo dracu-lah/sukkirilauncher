@@ -11,8 +11,16 @@ package app.sukkiri;
 import android.content.Context;
 
 final class Pal {
-    /** Theme table in res/values/pal.xml (6 rows of 7): bg, surface (sheets), field (sheet dividers), track, text, dim text, card. 0 derives the slot. */
+    /** Theme table (6 rows of 7): bg, surface (sheets), field (sheet dividers), track, text, dim text, card. 0 derives the slot. */
     static final int W = 7;
+    static final int[] ALL = {
+        0xFF000000, 0xFF212121, 0xFF363636, 0xFF474747, 0xFFE2E2E2, 0xFFA0A0A0, 0xFF141414,
+        0xFFFAF7F0, 0xFFF1ECE0, 0xFFE7E1D3, 0xFFD8D1C0, 0xFF1C1B18, 0xFF66625A, 0xFFF1ECE0,
+        0xFF14102B, 0xFF241E48, 0, 0, 0xFFE9E4F7, 0, 0,
+        0xFF0E140A, 0xFF1C2814, 0, 0, 0xFFE8EDDA, 0, 0,
+        0xFFEFE3CC, 0xFFDFD0B2, 0, 0, 0xFF2A2316, 0, 0,
+        0xFF1D130E, 0xFF31221A, 0, 0, 0xFFF2E6DB, 0, 0
+    };
     static boolean dark;
     static int bg, fg, surf, field, dim, track;
 
@@ -26,7 +34,7 @@ final class Pal {
     static void load(Context c) {
         int m = Prefs.i(Prefs.THEME, -1);
         if (m < 0) m = Prefs.i(Prefs.MODE, 0) == 1 ? 1 : 0;
-        int[] all = c.getResources().getIntArray(R.array.pal);
+        int[] all = ALL;
         if (m < 0 || (m + 1) * W > all.length) m = 0;
         int[] t = java.util.Arrays.copyOfRange(all, m * W, m * W + W);
         bg = t[0];
