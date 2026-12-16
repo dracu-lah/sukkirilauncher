@@ -247,12 +247,18 @@ public class MainActivity extends Activity {
         }
     }
 
-    private boolean resumed;
+    private boolean resumed, foreground;
+
+    @Override protected void onPause() {
+        foreground = false;
+        super.onPause();
+    }
 
     @Override protected void onResume() {
         super.onResume();
         if (root != null && resumed) chrome();
         resumed = true;
+        foreground = true;
         if (home != null && !stack.isEmpty()) stack.get(stack.size() - 1).refresh();
     }
 
@@ -266,7 +272,8 @@ public class MainActivity extends Activity {
 
     @Override protected void onNewIntent(Intent i) {
         super.onNewIntent(i);
-        if (home != null && ((i.getFlags() & Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED) != 0 || Intent.ACTION_MAIN.equals(i.getAction()))) {
+        // Home from another app returns to where the user was; Home while the launcher is in front goes to the Home screen.
+        if (home != null && foreground && ((i.getFlags() & Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED) != 0 || Intent.ACTION_MAIN.equals(i.getAction()))) {
             while (!stack.isEmpty()) pop(false);
             if (pager.open) pager.set(false, false);
         }
