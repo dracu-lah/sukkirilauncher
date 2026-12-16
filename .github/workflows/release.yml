@@ -73,6 +73,9 @@ jobs:
           ks="$RUNNER_TEMP/release.keystore"
           printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$ks"
           export SUKKIRI_KEYSTORE="$ks" SUKKIRI_KS_PASS="$KEYSTORE_PASSWORD" SUKKIRI_KS_ALIAS="$KEY_ALIAS"
+          # zopfli makes the release APK match the local size (build.sh uses it when importable)
+          python3 -m pip install --quiet --target "$RUNNER_TEMP/zp" zopfli==0.4.3
+          export ZOPFLI_PATH="$RUNNER_TEMP/zp"
           app/build.sh
           app/build-aab.sh
           rm -f "$ks"
