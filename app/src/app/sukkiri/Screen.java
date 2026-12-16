@@ -124,7 +124,7 @@ abstract class Screen extends LinearLayout {
             t.setBackground(UI.round(Pal.surf, UI.R_CELL));
             final Runnable r = acts[i];
             UI.tap(t, t, 0.85f, 0.97f);
-            UI.clk(t, v -> r.run());
+            UI.clk(t, r);
             b.addView(t, UI.lp(0, -2));
             ((LinearLayout.LayoutParams) t.getLayoutParams()).weight = 1;
             ((LinearLayout.LayoutParams) t.getLayoutParams()).setMargins(UI.dp(2), UI.dp(4), UI.dp(2), UI.dp(4));

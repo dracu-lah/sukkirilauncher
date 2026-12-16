@@ -66,6 +66,10 @@ final class UI {
         v.setOnClickListener(x -> { tick(x); l.onClick(x); });
     }
 
+    static void clk(View v, Runnable r) {
+        v.setOnClickListener(x -> { tick(x); r.run(); });
+    }
+
     /** Animation length, 0 when the user turned animations off in system settings. */
     static int dur(int ms) {
         if (android.os.Build.VERSION.SDK_INT >= 26) return android.animation.ValueAnimator.areAnimatorsEnabled() ? ms : 0;

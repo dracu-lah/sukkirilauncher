@@ -56,7 +56,7 @@ final class SetupScreen extends Screen {
         r.setContentDescription(S.g(title));
         if (!on) {
             UI.press(r);
-            UI.clk(r, v -> go.run());
+            UI.clk(r, go);
         }
         state(r, on);
         card.addView(r);

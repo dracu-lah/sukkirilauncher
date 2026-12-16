@@ -54,6 +54,10 @@ unzip -q $B/opt.apk -d $B/pack; cp $B/dex/classes.dex $B/pack/
 find $B/pack -exec touch -d '2026-01-01 00:00:00' {} +
 (cd $B/pack && 7z a -tzip -mx9 -mpass=15 -mfb=258 -mtc=off ../unsigned.apk AndroidManifest.xml classes.dex res >/dev/null \
   && 7z a -tzip -mx0 -mtc=off ../unsigned.apk resources.arsc >/dev/null)
+# Optional: zopfli recompress the deflate entries (about 1 KB smaller); skipped when the python zopfli package is missing.
+if PYTHONPATH="${ZOPFLI_PATH:-}" python3 -c 'import zopfli' 2>/dev/null; then
+  PYTHONPATH="${ZOPFLI_PATH:-}" python3 ../tools/Zop.py $B/unsigned.apk $B/zop.apk 300 && mv $B/zop.apk $B/unsigned.apk
+fi
 "$BT/zipalign" -f -p 4 $B/unsigned.apk $B/aligned.apk
 
 # A missing keystore is only auto-created for the local debug default; a custom keystore must exist.

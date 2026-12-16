@@ -122,7 +122,7 @@ final class SettingsScreen extends Screen {
         card = newCard();
         LinearLayout r = typeRow(title, UI.TS_OPTION);
         UI.chev(r, false);
-        UI.clk(r, v -> go.run());
+        UI.clk(r, go);
     }
 
     void group(int title) {
@@ -152,7 +152,7 @@ final class SettingsScreen extends Screen {
         LinearLayout r = UI.item(a, S.g(title), null, UI.TS_ROW, UI.CARD_PAD);
         UI.chev(r, false);
         UI.press(r);
-        UI.clk(r, v -> go.run());
+        UI.clk(r, go);
         child(r);
     }
 
