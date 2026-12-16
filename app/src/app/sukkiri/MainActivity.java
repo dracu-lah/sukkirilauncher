@@ -118,7 +118,7 @@ public class MainActivity extends Activity {
             push(new SetupScreen(this));
         }
         android.os.Looper.myQueue().addIdleHandler(() -> { reloadApps(); return false; });
-        root.postDelayed(Crash::clear, 5000);
+        root.postDelayed(new Act(32, this), 5000);
     }
 
     @SuppressWarnings("deprecation")
@@ -306,7 +306,7 @@ public class MainActivity extends Activity {
         s.setTranslationX(UI.rtl() ? -UI.dp(24) : UI.dp(24));
         s.setLayerType(View.LAYER_TYPE_HARDWARE, null);
         s.animate().alpha(1).translationX(0).setDuration(UI.dur(200)).setInterpolator(new android.view.animation.DecelerateInterpolator())
-                .withEndAction(() -> s.setLayerType(View.LAYER_TYPE_NONE, null));
+                .withEndAction(new Act(31, this, s));
         pager.hideKeys();
     }
 
@@ -319,7 +319,7 @@ public class MainActivity extends Activity {
         s.animate().cancel();
         s.setLayerType(View.LAYER_TYPE_HARDWARE, null);
         s.animate().alpha(0).translationX(s.getTranslationX() + (UI.rtl() ? -UI.dp(24) : UI.dp(24))).setDuration(UI.dur(160))
-                .setInterpolator(new android.view.animation.AccelerateInterpolator()).withEndAction(() -> root.removeView(s));
+                .setInterpolator(new android.view.animation.AccelerateInterpolator()).withEndAction(new Act(30, this, s));
     }
 
     /** Called after a theme choice: rebuild with new colours and return to the Theme page. */
@@ -361,10 +361,10 @@ public class MainActivity extends Activity {
         BottomSheet.list(this, x.label, new CharSequence[] {S.g(S.act_rename), S.g(S.act_hide),
                 S.g(onHome ? S.act_remove_home : S.act_add_home),
                 S.g(S.act_info), S.g(S.act_uninstall)}, new Runnable[] {
-            () -> rename(x, null),
-            () -> hide(x),
+            new Act(16, this, x),
+            new Act(17, this, x),
             () -> { Prefs.toggle(Prefs.HOME, x.key, !onHome); reloadApps(); },
-            () -> Sys.appInfo(this, x),
+            new Act(18, this, x),
             () -> {
                 try {
                     startActivity(new Intent(Intent.ACTION_DELETE, Uri.parse("package:" + x.cn.getPackageName())));

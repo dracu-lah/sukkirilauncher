@@ -74,7 +74,7 @@ final class HomeView extends FrameLayout {
         clock.setAllCaps(true);
         clock.setGravity(Gravity.CENTER_VERTICAL);
         clock.setFocusable(true);
-        UI.clk(clock, v -> openClock());
+        UI.clk(clock, (Runnable) new Act(20, a));
         TextClock date = new TextClock(a);
         clock.setAccessibilityDelegate(new AccessibilityDelegate() {
             @Override public void onInitializeAccessibilityNodeInfo(View v, android.view.accessibility.AccessibilityNodeInfo n) {
@@ -119,7 +119,7 @@ final class HomeView extends FrameLayout {
         homeAsk.setContentDescription(S.g(S.m_default));
         homeAsk.setVisibility(GONE);
         UI.focusRing(homeAsk);
-        UI.clk(homeAsk, v -> Sys.askHome(a));
+        UI.clk(homeAsk, (Runnable) new Act(12, a));
         chgLine.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         battV = bc;
         head.addView(bc);
@@ -189,7 +189,7 @@ final class HomeView extends FrameLayout {
         more.addView(UI.icon(a, R.drawable.ic_more, Pal.fg, UI.ICON), new FrameLayout.LayoutParams(UI.dp(UI.ICON), UI.dp(UI.ICON), Gravity.CENTER));
         UI.iconPress(more);
         more.setContentDescription(S.g(S.act_more));
-        UI.clk(more, v -> menu(v));
+        UI.clk(more, (Runnable) new Act(27, a));
         mp = new LayoutParams(UI.dp(48), UI.dp(48), Gravity.START | Gravity.BOTTOM);
         mp.bottomMargin = UI.dp(MORE_UP);
         mp.leftMargin = -UI.dp((UI.ROW_MIN - UI.ICON) / 2); // dots edge on the 32dp margin
@@ -217,7 +217,7 @@ final class HomeView extends FrameLayout {
                     case 0: a.pager.set(true, true); return true;
                     case 1: Sys.shade(a, false); return true;
                     case 2: Sys.lock(a, false); return true;
-                    case 3: Lock.auth(a, () -> a.push(new ManageScreen(a, ManageScreen.HIDDEN))); return true;
+                    case 3: new Act(5, a).run(); return true;
                     case 4: a.push(new SettingsScreen(a)); return true;
                 }
                 return super.performAccessibilityAction(v, act, b);
@@ -296,12 +296,7 @@ final class HomeView extends FrameLayout {
         BottomSheet.list(a, null, new CharSequence[] {S.g(S.menu_apps), S.g(S.menu_shade),
                 S.g(S.menu_lock), S.g(S.menu_settings), S.g(S.menu_setup), S.g(S.set_hidden)},
                 new Runnable[] {
-            () -> a.pager.set(true, true),
-            () -> Sys.shade(a, false),
-            () -> Sys.lock(a, false),
-            () -> a.push(new SettingsScreen(a)),
-            () -> a.push(new SetupScreen(a)),
-            () -> Lock.auth(a, () -> a.push(new ManageScreen(a, ManageScreen.HIDDEN)))});
+            new Act(0, a), new Act(1, a), new Act(2, a), new Act(3, a), new Act(4, a), new Act(5, a)});
     }
 
     void rebuildList() {
@@ -312,8 +307,9 @@ final class HomeView extends FrameLayout {
             if (!keys.contains(x.key)) continue;
             TextView t = UI.tv(a, x.label, UI.TS_TITLE, Pal.fg);
             t.setPadding(0, UI.dp(10), UI.dp(24), UI.dp(10));
-            t.setOnClickListener(v -> a.launch(x, v));
-            t.setOnLongClickListener(v -> { a.appMenu(x); return true; });
+            Tap tp = new Tap(a, x);
+            t.setOnClickListener(tp);
+            t.setOnLongClickListener(tp);
             t.setTag(x);
             t.setMinHeight(UI.dp(48));
             UI.dimPress(t);

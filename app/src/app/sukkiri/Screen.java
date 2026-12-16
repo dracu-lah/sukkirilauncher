@@ -29,7 +29,7 @@ abstract class Screen extends LinearLayout {
         setOrientation(VERTICAL);
         setBackgroundColor(Pal.bg);
         setClickable(true);
-        bar = UI.titleBar(a, S.g(title), v -> a.back(), 0);
+        bar = UI.titleBar(a, S.g(title), new Act(19, a), 0);
         addView(bar, UI.lp(-1, -2));
         sv = new ScrollView(a);
         fade(sv);
@@ -107,7 +107,7 @@ abstract class Screen extends LinearLayout {
     /** Opt-in: a Back button at the bottom, reachable with a thumb. */
     void addBottomBack() {
         if (!Prefs.b(Prefs.B_ACT, false)) return;
-        bottomBar(new int[] {S.back}, new Runnable[] {a::back});
+        bottomBar(new int[] {S.back}, new Runnable[] {new Act(19, a)});
     }
 
     /** One bar of equal-width, equal-height cells (48dp min) with a 1dp top border and 1dp dividers. */

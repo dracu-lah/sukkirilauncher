@@ -35,8 +35,10 @@ public class DexStrip {
         }
         if (di < 0) return;
         if (di + 1 >= n || off[di + 1] <= off[di] || mapOff != off[n - 1]) { System.err.println("DexStrip: unexpected layout"); System.exit(1); }
-        int start = off[di]; end = off[di + 1]; len = end - start;
-        if (len % 4 != 0) { System.err.println("DexStrip: section not 4-aligned"); System.exit(1); }
+        int start = off[di]; end = off[di + 1];
+        int astart = (start + 3) & ~3; // the section after debug_info is 4-aligned; keep zero padding up to it
+        len = end - astart;
+        if (len < 0 || len % 4 != 0 || (end & 3) != 0) { System.err.println("DexStrip: section not 4-aligned"); System.exit(1); }
         // 1. zero debug_info_off in every code item (found through class data).
         int cdo = b.getInt(100), cds = b.getInt(96);
         for (int c = 0; c < cds; c++) {
@@ -58,9 +60,9 @@ public class DexStrip {
         for (int c = 0; c < cds; c++) for (int f : new int[]{12, 16, 24, 28}) fix(cdo + 32 * c + f);
         // 3. rebuild: bytes before the section, bytes after it up to the map, zero pad to 4, map without the debug entry.
         int tailLen = mapOff - end;
-        int newMapOff = (start + tailLen + 3) & ~3;
+        int newMapOff = (astart + tailLen + 3) & ~3;
         ByteBuffer o = ByteBuffer.allocate(newMapOff + 4 + 12 * (n - 1)).order(ByteOrder.LITTLE_ENDIAN);
-        o.put(d, 0, start); o.put(d, end, tailLen);
+        o.put(d, 0, start); o.position(astart); o.put(d, end, tailLen);
         o.position(newMapOff); o.putInt(n - 1);
         for (int i = 0; i < n; i++) {
             if (i == di) continue;

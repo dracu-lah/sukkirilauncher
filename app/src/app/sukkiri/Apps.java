@@ -91,7 +91,7 @@ final class Apps {
             used = m;
             usedAt = System.currentTimeMillis();
             usedBusy = false;
-            a.runOnUiThread(() -> { if (!a.isDestroyed()) done.run(); });
+            post(a, done);
         });
     }
 
@@ -119,6 +119,11 @@ final class Apps {
     static Resources packRes;
     static String packName;
 
+    /** Runs done on the main thread unless the activity is gone. */
+    static void post(MainActivity a, Runnable done) {
+        a.runOnUiThread(() -> { if (!a.isDestroyed()) done.run(); });
+    }
+
     /** Builds the list (and the first icons) on a worker, then runs done on the main thread. */
     static void load(MainActivity a, Runnable done) {
         io.execute(() -> {
@@ -126,7 +131,7 @@ final class Apps {
                 List<App> l = all(a);
                 if (Prefs.b(Prefs.ICONS, false)) for (int i = 0; i < Math.min(40, l.size()); i++) icon(a, l.get(i));
             } catch (Throwable ignored) { }
-            a.runOnUiThread(() -> { if (!a.isDestroyed()) done.run(); });
+            post(a, done);
         });
     }
 

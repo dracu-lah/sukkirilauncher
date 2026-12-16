@@ -25,7 +25,7 @@ final class SetupScreen extends Screen {
         refresh();
     }
 
-    void addBottomBack0() { bottomBar(new int[] {S.back}, new Runnable[] {a::back}); }
+    void addBottomBack0() { bottomBar(new int[] {S.back}, new Runnable[] {new Act(19, a)}); }
 
     @Override void refresh() {
         body.removeAllViews();
@@ -36,11 +36,11 @@ final class SetupScreen extends Screen {
         LinearLayout.LayoutParams cp = UI.lp(-1, -2);
         cp.setMargins(UI.dp(UI.CARD_M), UI.dp(8), UI.dp(UI.CARD_M), 0);
         body.addView(card, cp);
-        row(S.setup_home, S.setup_home_why, Sys.homeHeld(a), () -> Sys.askHome(a), 0);
+        row(S.setup_home, S.setup_home_why, Sys.homeHeld(a), new Act(12, a), 0);
         row(S.setup_usage, S.setup_usage_why, Sys.usageOk(a),
-                () -> Sys.open(a, Settings.ACTION_USAGE_ACCESS_SETTINGS), 0);
-        if (Sys.a11yLock(a)) row(S.setup_a11y, S.setup_a11y_why, Sys.a11yOn(a), () -> Sys.needA11y(a, false), 0);
-        else if (!Sys.play(a)) row(S.setup_admin, S.setup_admin_why, Sys.adminOk(a), () -> Sys.needAdmin(a, false), 0);
+                new Act(21, a), 0);
+        if (Sys.a11yLock(a)) row(S.setup_a11y, S.setup_a11y_why, Sys.a11yOn(a), new Act(22, a), 0);
+        else if (!Sys.play(a)) row(S.setup_admin, S.setup_admin_why, Sys.adminOk(a), new Act(23, a), 0);
     }
 
     void row(int title, int why, boolean on, Runnable go, int extra) { row(title, why, on, go, extra, S.open); }

@@ -49,7 +49,7 @@ final class Pager extends FrameLayout {
 
     void pinchDone() {
         if (pinch > 1.25f && !open && Prefs.b(Prefs.PINCH, true) && a.stack.isEmpty()) {
-            Lock.auth(a, () -> a.push(new ManageScreen(a, ManageScreen.HIDDEN)));
+            new Act(5, a).run();
         }
         pinch = 1;
     }

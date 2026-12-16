@@ -25,15 +25,15 @@ final class SettingsScreen extends Screen {
 
     SettingsScreen(MainActivity a) {
         super(a, S.menu_settings);
-        direct(S.set_theme, () -> a.push(new ThemeScreen(a)));
-        direct(S.set_iconpack, () -> a.push(new PackScreen(a)));
+        direct(S.set_theme, new Act(7, a));
+        direct(S.set_iconpack, new Act(8, a));
 
         group(S.grp_font);
         fontSlider();
-        tog(S.set_status, S.set_status_d, Prefs.STATUS_BAR, () -> { MainActivity.reopen = "settings"; a.recreate(); });
+        tog(S.set_status, S.set_status_d, Prefs.STATUS_BAR, new Act(28, a));
 
         group(S.grp_home);
-        Runnable ph = () -> a.home.applyPrefs();
+        Runnable ph = new Act(15, a);
         tog(S.h_time, S.h_time_d, Prefs.H_TIME, ph);
         tog(S.h_date, S.h_date_d, Prefs.H_DATE, ph);
         tog(S.h_day, S.h_day_d, Prefs.H_DAY, ph);
@@ -43,12 +43,12 @@ final class SettingsScreen extends Screen {
 
         group(S.grp_drawer);
         tog(S.set_auto, S.set_auto_d, Prefs.AUTO, null);
-        tog(S.set_sbot, S.set_sbot_d, Prefs.S_BOT, () -> a.appsPlace());
+        tog(S.set_sbot, S.set_sbot_d, Prefs.S_BOT, new Act(13, a));
         tog(S.set_kb, S.set_kb_d, Prefs.KB_OPEN, null);
-        tog(S.set_left, S.set_left_d, Prefs.LEFT, () -> a.appsPlace());
+        tog(S.set_left, S.set_left_d, Prefs.LEFT, new Act(13, a));
         tog(S.set_bact, S.set_bact_d, Prefs.B_ACT, null);
-        tog(S.set_usage, S.set_usage_d, Prefs.USAGE, () -> a.appsPlace());
-        tog(S.set_recent, S.set_recent_d, Prefs.RECENT, () -> a.appsReload());
+        tog(S.set_usage, S.set_usage_d, Prefs.USAGE, new Act(13, a));
+        tog(S.set_recent, S.set_recent_d, Prefs.RECENT, new Act(14, a));
         tog(S.set_haptic, S.set_haptic_d, Prefs.HAPTIC, null);
 
         group(S.grp_gest);
@@ -58,13 +58,13 @@ final class SettingsScreen extends Screen {
         tog(S.set_long, S.set_long_d, Prefs.LONG, null);
 
         group(S.act_more);
-        sub(S.m_device, () -> Sys.open(a, Settings.ACTION_SETTINGS));
-        sub(S.set_home, () -> a.push(new ManageScreen(a, ManageScreen.HOME)));
-        sub(S.set_hidden, () -> Lock.auth(a, () -> a.push(new ManageScreen(a, ManageScreen.HIDDEN))));
-        sub(S.set_renamed, () -> a.push(new ManageScreen(a, ManageScreen.RENAMED)));
-        tog(S.set_icons, S.set_icons_d, Prefs.ICONS, () -> { a.appsReload(); a.home.rebuildList(); });
+        sub(S.m_device, new Act(11, a));
+        sub(S.set_home, new Act(9, a));
+        sub(S.set_hidden, new Act(5, a));
+        sub(S.set_renamed, new Act(10, a));
+        tog(S.set_icons, S.set_icons_d, Prefs.ICONS, new Act(29, a));
         tog(S.set_bio, S.set_bio_d, Prefs.BIO, null);
-        if (!Sys.homeHeld(a)) sub(S.m_default, () -> Sys.askHome(a));
+        if (!Sys.homeHeld(a)) sub(S.m_default, new Act(12, a));
 
         group(S.grp_support);
         for (View v : Links.rows(a, null, UI.CARD_PAD)) child(v);
@@ -213,8 +213,8 @@ final class SettingsScreen extends Screen {
 
     void bottom() {
         bottomBar(new int[] {S.back, S.menu_setup, S.bar_share, S.grp_about}, new Runnable[] {
-            a::back,
-            () -> a.push(new SetupScreen(a)),
+            new Act(19, a),
+            new Act(4, a),
             () -> {
                 Intent i = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, a.getString(R.string.app_name));
                 a.startActivity(Intent.createChooser(i, null));

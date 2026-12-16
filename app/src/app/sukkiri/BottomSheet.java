@@ -93,7 +93,7 @@ final class BottomSheet extends FrameLayout {
             }
         };
         scrim.setBackgroundColor(UI.SCRIM);
-        scrim.setOnClickListener(v -> dismiss());
+        scrim.setOnClickListener(go(null));
         addView(scrim, -1, -1);
         panel = new Panel(a);
         panel.setOrientation(LinearLayout.VERTICAL);
@@ -117,10 +117,15 @@ final class BottomSheet extends FrameLayout {
 
     BottomSheet title(int res) { return title(S.g(res)); }
 
+    /** Click listener that closes the sheet, then runs r. */
+    View.OnClickListener go(Runnable r) {
+        return x -> { dismiss(); if (r != null) r.run(); };
+    }
+
     /** Header row: back arrow (closes the sheet) and a 20sp bold title. */
     BottomSheet title(CharSequence t) {
         if (t == null) return this;
-        LinearLayout h = UI.titleBar(a, t, x -> dismiss(), 0);
+        LinearLayout h = UI.titleBar(a, t, go(null), 0);
         h.setPadding(h.getPaddingLeft(), 0, h.getPaddingRight(), UI.dp(8));
         if (android.os.Build.VERSION.SDK_INT >= 28) panel.setAccessibilityPaneTitle(t);
         panel.addView(h);
@@ -154,7 +159,7 @@ final class BottomSheet extends FrameLayout {
         v.setMinHeight(UI.dp(48));
         v.setPadding(UI.dp(UI.EDGE), UI.dp(16), UI.dp(UI.EDGE), UI.dp(16));
         UI.press(v);
-        UI.clk(v, x -> { dismiss(); if (r != null) r.run(); });
+        UI.clk(v, go(r));
         panel.addView(v);
         lastItem = true;
         return this;
@@ -179,7 +184,7 @@ final class BottomSheet extends FrameLayout {
             boolean last = i == labels.length - 1;
             TextView b = UI.btn(a, labels[i], last);
             final Runnable r = acts[i];
-            UI.clk(b, x -> { dismiss(); if (r != null) r.run(); });
+            UI.clk(b, go(r));
             LinearLayout.LayoutParams p = UI.lp(-2, -2);
             p.setMarginStart(UI.dp(8));
             row.addView(b, p);
@@ -237,7 +242,7 @@ final class BottomSheet extends FrameLayout {
         scrim.animate().alpha(0).setDuration(UI.dur(180)).start();
         panel.animate().translationY(panel.getHeight() + UI.dp(8)).setDuration(UI.dur(180))
                 .setInterpolator(new android.view.animation.AccelerateInterpolator())
-                .withEndAction(() -> a.root.removeView(this)).start();
+                .withEndAction(new Act(30, a, this)).start();
     }
 
     /** Pick-one list: title plus rows. */

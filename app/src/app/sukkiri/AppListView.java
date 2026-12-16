@@ -111,8 +111,9 @@ final class AppListView extends LinearLayout {
         t.setGravity(Gravity.CENTER_VERTICAL);
         UI.dimPress(t);
         // dimPress() makes the row focusable, and since Android 8 ListView then skips its item click: the row handles taps itself.
-        t.setOnClickListener(v -> a.launch((App) v.getTag(), v));
-        t.setOnLongClickListener(v -> { a.appMenu((App) v.getTag()); return true; });
+        Tap tp = new Tap(a, null);
+        t.setOnClickListener(tp);
+        t.setOnLongClickListener(tp);
         A11y.actions(a, t);
         return t;
     }
@@ -146,8 +147,9 @@ final class AppListView extends LinearLayout {
         for (App x : r) {
             Row row = newRow();
             bind(row, x);
-            row.setOnClickListener(v -> a.launch(x, v));
-            row.setOnLongClickListener(v -> { a.appMenu(x); return true; });
+            Tap tp = new Tap(a, x);
+            row.setOnClickListener(tp);
+            row.setOnLongClickListener(tp);
             h.addView(row, UI.lp(-1, -2));
         }
         return h;
