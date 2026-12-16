@@ -21,10 +21,14 @@
 | REQUEST_DELETE_PACKAGES | Uninstall from launcher | Justify if asked |
 | EXPAND_STATUS_BAR | Swipe down opens notification shade (no notification access) | None, normal permission |
 | QUERY_ADVANCED_PROTECTION_MODE | Hides the lock row when Android Advanced Protection is on | None, normal permission |
-| Accessibility service (lock screen action only) | Double tap to lock, optional, user enables it | Permissions Declaration Form, see PLAY-STORE-READINESS.md |
+| Accessibility service (lock screen action only) | Double tap to lock, optional, user enables it | Accessibility services declaration, saved in Play Console (video https://youtu.be/aAAF63fYmsw) |
 
 No device admin in the Play build, no INTERNET, no QUERY_ALL_PACKAGES.
 
 ## Accessibility service (Play build)
 
 The Play build uses the accessibility service `LockService` (Android 9 and newer) for the double tap lock, so fingerprint unlock keeps working. The Play build has no device admin (no AdminReceiver, no device_admin.xml); on Android 8 and older, or with Advanced Protection on, double tap lock does nothing. The service reads no window content (`canRetrieveWindowContent=false`), listens to no events, is not an accessibility tool (`isAccessibilityTool=false`), and collects and shares no data. Data safety answers stay: no data collected, none shared. The earlier line "No AccessibilityService" is replaced by this section.
+
+## State in Play Console (2026-12-17)
+
+Data safety form: done, answers above (collects nothing, shares nothing). Automatic protection is turned off, because it needs minSdk 24 and the app keeps minSdk 21.

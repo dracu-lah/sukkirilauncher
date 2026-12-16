@@ -4,9 +4,9 @@
 Sukkiri Launcher
 
 ## Short description (max 80)
-Minimal launcher, APK under 100 KB. Low RAM, no ads, offline.
+Minimal launcher under 100 KB. Low RAM, works offline.
 
-(57 characters)
+(54 characters)
 
 ## Full description (max 4000)
 Sukkiri Launcher is a minimal launcher in an APK under 100 KB. A small, lightweight Android launcher with low RAM use.
@@ -14,20 +14,22 @@ Sukkiri Launcher is a minimal launcher in an APK under 100 KB. A small, lightwei
 Your home shows a clock and the few apps you pick. Type a few letters to find anything else.
 
 What you get
-- Plain black home screen
-- A short list of home apps you pick yourself
-- Search across every installed app
-- Hide apps you do not want to see, and protect them with your fingerprint or face
+- Plain black home screen with a clock and the few apps you pick
+- Search across every installed app, with auto-launch when only one app matches
+- A to Z index to jump through the app list
 - A button to scroll the app list back to the top
+- Hide apps you do not want to see, and protect them with your fingerprint or PIN
+- Rename apps to the names you prefer
+- Screen time view (needs usage access, which you grant yourself), stored only on your phone
+- Double tap to lock the screen on Android 9 and newer, with fingerprint unlock still working. This is optional and uses an Android accessibility service that you turn on yourself. The service is used only for the lock screen action and reads nothing from your screen.
 - Uninstall and open app info from a long press
-- Double tap to lock the screen on Android 9 and newer, keeping fingerprint unlock (optional, uses an Android accessibility service that you turn on yourself; it reads nothing from your screen)
-- Optional icon pack support
-- Optional screen time view, stored only on your phone
+- Themes, and optional icon pack support
 - Full screen or status bar layout, your choice
-- No account, no ads, no tracking, no internet access
+- A short hint to set Sukkiri as your home app
+- No account, no ads, no tracking, no internet permission
 
 Privacy
-No network permission. Nothing leaves your phone. Open source.
+No network permission. Nothing leaves your phone. Open source (GPL-3.0).
 Website: https://sukkirilauncher.com
 
 Setup
@@ -40,7 +42,7 @@ See store/release-1.0.2/whats-new.txt (1.0.2). First release text: minimal home 
 Personalization (app type: App)
 
 ## Tags
-Launcher, Minimalist, Personalization, Productivity
+Launcher (one tag, as set in Play Console)
 
 ## Contact
 - Set in the Play Console: developer name, public email, website (https://sukkirilauncher.com), privacy policy URL.
