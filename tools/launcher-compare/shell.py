@@ -39,14 +39,19 @@ def foot(up):
     return f"""<!--shell:foot-->
 <footer class="bot"><div class="in">
 <div class="fg"><div class="fb"><a class="brand" href="{up}index.html"><img src="{up}favicon.svg" width="32" height="32" alt=""><span>Sukkiri Launcher</span></a><p><a href="https://sukkirilauncher.com">sukkirilauncher.com</a></p></div>{cols}</div>
-<p class="fine">Sukkiri Launcher, free software under GPLv3. Copyright 2026 Nevil Krishna K.<br>Google Play and the Google Play logo are trademarks of Google LLC.</p>
+<p class="fine">Sukkiri Launcher, free software under GPLv3. Copyright 2026 Nevil Krishna K.{"<br>Google Play and the Google Play logo are trademarks of Google LLC." if PLAY_LIVE else ""}</p>
 </div></footer>
 <script src="{up}theme.js"></script>
 <!--/shell:foot-->"""
 
 
+PLAY_LIVE = False  # set True (and make the span an <a href="PLAY URL">) when the app is on Google Play
+
+
 def badge(up):
-    """Official Google Play badge, unmodified file. Not live yet: going live = turn the span into <a href="PLAY URL">."""
+    """Official Google Play badge, unmodified file. Hidden until PLAY_LIVE."""
+    if not PLAY_LIVE:
+        return ""
     return (f'<span class="gp"><span class="gpb" aria-disabled="true"><img src="{up}img/google-play-badge.png" width="646" height="250" alt="Get it on Google Play"></span>'
             '<span class="soon">Coming soon</span></span>')
 

@@ -242,3 +242,6 @@ td,th{vertical-align:middle}
 .soon{color:var(--dim);font-size:var(--ts-row)}
 .cta .row{align-items:center}
 .row:has(.gp){align-items:center;gap:var(--sp2)}
+
+.hero-icon{display:block;width:96px;height:96px;border-radius:22%;margin:0 0 24px}
+@media (max-width:600px){.hero-icon{width:72px;height:72px;margin-bottom:16px}}

@@ -12,7 +12,7 @@ CSS = """
 @font-face{font-family:"Adwaita Sans Local";src:url(../fonts/AdwaitaSans-Regular.ttf);font-weight:100 900}
 *{box-sizing:border-box;margin:0}
 html,body{width:%(w)dpx;height:%(h)dpx;overflow:hidden}
-body{position:relative;background:#000;font-family:"Adwaita Sans Local",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{position:relative;background:radial-gradient(ellipse 55%% 45%% at 0%% 100%%,rgba(5,8,15,.8),rgba(5,8,15,0)),linear-gradient(90deg,rgba(5,8,15,.72) 0%%,rgba(5,8,15,.35) 38%%,rgba(5,8,15,0) 60%%),#05080f url(../bg/night-sky.png) center/cover no-repeat;font-family:"Adwaita Sans Local",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .grid{position:absolute;display:flex;gap:%(gap)dpx;transform:translate(-50%%,-50%%) rotate(-30deg)}
 .col{display:flex;flex-direction:column;gap:%(gap)dpx;flex:none}
 .card{position:relative;width:%(cw)dpx;border-radius:%(cr)dpx;overflow:hidden;flex:none;border:1px solid #3a3a3a;background:#000}
@@ -113,10 +113,10 @@ def og():
         [c("apps-light", 140, 1500), c("settings", 300, 1900)],
         [c("theme-light", 330, 1500), c("home", 150, 1900)],
     ]
-    body = ('<img src="../../../site/favicon.svg" alt="" style="position:absolute;left:56px;top:120px;width:140px;height:140px;border-radius:22%">'
-            '<div class="h1" style="left:56px;top:290px;font-size:64px">Sukkiri<br>launcher</div>'
+    body = ('<img src="../../../site/favicon.svg" alt="" style="position:absolute;left:56px;top:104px;width:164px;height:164px;border-radius:22%">'
+            '<div class="h1" style="left:56px;top:298px;font-size:64px">Sukkiri<br>launcher</div>'
             + grid(cols, 1010, 330, [-40, 20]) + corners(1200, 630, 34, 17, True, False, False))
-    page("og", 1200, 630, body, cw=cw, gap=28, cr=34, hp=26)
+    page("og", 1200, 630, body, cw=cw, gap=28, cr=34, hp=26, fs=30)
     import shutil
     shutil.copyfile(os.path.join(HERE, "out", "og.png"), os.path.join(HERE, "..", "..", "site", "img", "og.png"))
 
