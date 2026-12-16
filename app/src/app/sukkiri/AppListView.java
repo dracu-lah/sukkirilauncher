@@ -13,6 +13,7 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.graphics.drawable.GradientDrawable;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
@@ -239,13 +240,15 @@ final class AppListView extends LinearLayout {
         m.showSoftInput(q, 0);
     }
 
-    /** Scroll to top: the call-button disc with an up arrow, shown once the list is scrolled past the first screen. */
+    /** Scroll to top: an outlined disc (call-button size) with an up arrow, shown once the list is scrolled past the first screen. */
     void addTopButton(FrameLayout fl) {
         top = new FrameLayout(a);
         FrameLayout disc = new FrameLayout(a);
-        disc.setBackground(UI.oval(Pal.fg));
+        GradientDrawable ring = UI.oval(Pal.bg);
+        ring.setStroke(UI.dp(1), Pal.fg);
+        disc.setBackground(ring);
         top.addView(disc, new FrameLayout.LayoutParams(UI.dp(UI.CALL_BTN), UI.dp(UI.CALL_BTN), Gravity.CENTER));
-        ImageView up = UI.icon(a, R.drawable.ic_down, Pal.bg, UI.ICON);
+        ImageView up = UI.icon(a, R.drawable.ic_down, Pal.fg, UI.ICON);
         up.setRotation(180);
         top.addView(up, new FrameLayout.LayoutParams(UI.dp(UI.ICON), UI.dp(UI.ICON), Gravity.CENTER));
         UI.focusRing(top);
