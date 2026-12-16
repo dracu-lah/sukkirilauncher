@@ -81,7 +81,9 @@ if [ -x "$PG" ]; then
   "$PG" bin baseline-prof.txt --apk $B/dex/dex.apk --output $B/baseline.prof --output-meta $B/baseline.profm
   MD=(--metadata-file=com.android.tools.build.profiles/baseline.prof:$B/baseline.prof --metadata-file=com.android.tools.build.profiles/baseline.profm:$B/baseline.profm)
 fi
-java -jar "$BTJAR" build-bundle --modules=$B/base.zip --output=$B/unsigned.aab --overwrite "${MD[@]}"
+# Same resource trimming as build.sh's aapt2 optimize: collapsed resource names, deduplicated entries.
+printf '%s\n' '{"optimizations":{"resourceOptimizations":{"collapsedResourceNames":{"collapseResourceNames":true,"deduplicateResourceEntries":true}}}}' > $B/config.json
+java -jar "$BTJAR" build-bundle --config=$B/config.json --modules=$B/base.zip --output=$B/unsigned.aab --overwrite "${MD[@]}"
 cp $B/unsigned.aab $B/sukkiri.aab
 jarsigner -keystore "$KS" -storepass "$KPASS" -keypass "${SUKKIRI_KEY_PASS:-$KPASS}" \
   -sigalg SHA256withRSA -digestalg SHA-256 $B/sukkiri.aab "$KALIAS" >/dev/null
