@@ -2,13 +2,13 @@
 
 Links: https://sukkirilauncher.com · https://github.com/dracu-lah/sukkirilauncher
 Image: store/graphics/out/og.png (1200x630) for every post.
-Check before posting: APK size from the v1.0.0 release, and the RAM figure after the next re-measure.
+APK: 91,928 bytes (v1.0.0 release). Re-check the RAM figure after the next re-measure.
 
 ## LinkedIn
 
 I built an Android launcher that is smaller than most photos on your phone.
 
-Sukkiri Launcher is under 100 KB. The whole app.
+Sukkiri Launcher is 90 KB. The whole app.
 
 Most launchers ship at several megabytes and keep a lot of memory busy just to show your home screen. I wanted the opposite: a clock, the date, a few apps, and search for the rest.
 
