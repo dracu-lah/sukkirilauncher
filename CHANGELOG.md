@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.2 - 2026-12-16
+
+- Double-tap to lock keeps fingerprint unlock working on Android 9 and newer. It uses an optional accessibility service that you turn on yourself. It reads nothing from your screen.
+- Play build: lock uses the accessibility service only, no device admin. On Android 8 and older, or with Advanced Protection on, double tap does not lock in the Play build.
+- Smoother animations (the screens are drawn by the GPU).
+- App list: a button to scroll back to the top.
+- Home: a dim line "Use Sukkiri as home" shows while Sukkiri is not your default home app.
+- Faster start.
+- Smaller APK: 91,980 B in 1.0.1, about 71 KB (70,996 B signed) now.
+- The app list follows installs, updates and removals right away, and paused apps show dim.
+
 ## 1.0.1 - 2026-12-16
 
 - New app icon: soft white kanji over clouds.

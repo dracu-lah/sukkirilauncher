@@ -1,0 +1,6 @@
+Double tap to lock now keeps fingerprint unlock working on Android 9 and newer (it uses an optional accessibility service you turn on yourself).
+Smoother animations.
+A button to scroll the app list back to the top.
+A hint on the home screen when Sukkiri is not your default home app.
+Faster start.
+The APK is smaller: 91,980 B before, about 71 KB now.

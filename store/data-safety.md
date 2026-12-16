@@ -20,6 +20,7 @@
 | USE_BIOMETRIC | Unlock hidden apps | None |
 | REQUEST_DELETE_PACKAGES | Uninstall from launcher | Justify if asked |
 | EXPAND_STATUS_BAR | Swipe down opens notification shade (no notification access) | None, normal permission |
+| QUERY_ADVANCED_PROTECTION_MODE | Hides the lock row when Android Advanced Protection is on | None, normal permission |
 | Accessibility service (lock screen action only) | Double tap to lock, optional, user enables it | Permissions Declaration Form, see PLAY-STORE-READINESS.md |
 
 No device admin in the Play build, no INTERNET, no QUERY_ALL_PACKAGES.
