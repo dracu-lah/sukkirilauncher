@@ -69,8 +69,7 @@ final class AppListView extends LinearLayout {
         lv.setDivider(null);
         lv.setScrollingCacheEnabled(false);
         lv.setVerticalScrollBarEnabled(false);
-        // Room after the last app so it scrolls up into easy thumb reach.
-        lv.setPadding(0, 0, 0, UI.dp(120));
+        lv.setPadding(0, 0, 0, UI.dp(58));
         lv.setClipToPadding(false);
         ad = new BaseAdapter() {
             public int getCount() { return shown.size(); }
@@ -226,7 +225,7 @@ final class AppListView extends LinearLayout {
         }
         lv.setStackFromBottom(bot);
         idxLp.gravity = lh ? Gravity.START : Gravity.END;
-        idxLp.setMargins(lh ? UI.dp(10) : 0, 0, lh ? 0 : UI.dp(10), 0);
+        idxLp.setMargins(lh ? UI.dp(10) : 0, UI.dp(67), lh ? 0 : UI.dp(10), 0);
         idx.left = lh;
         idx.requestLayout();
         idx.invalidate();
