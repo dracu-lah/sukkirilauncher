@@ -49,13 +49,15 @@ rm -rf $B; mkdir -p $B/gen/app/sukkiri $B/classes $B/dex $B/base/manifest $B/bas
 
 printf 'package app.sukkiri;\nfinal class Dbg { static final boolean ON = false; }\n' > $B/gen/app/sukkiri/Dbg.java
 
-# Play build: play_build=true (no donation rows, no accessibility lock) and no LockService in the manifest.
+# Play build: play_build=true (no donation rows, no device admin). Locks through LockService (accessibility, fingerprint still unlocks); AdminReceiver and device_admin.xml are left out.
 mkdir -p $B/play/values
 printf '<resources><bool name="play_build">true</bool></resources>\n' > $B/play/values/bools.xml
-sed '/<service/,/<\/service>/{/<service/{h;d};H;/<\/service>/{x;/\.LockService/d;p};d}' AndroidManifest.xml > $B/AndroidManifest.xml
+sed '/<receiver/,/<\/receiver>/d' AndroidManifest.xml > $B/AndroidManifest.xml
+! grep -q AdminReceiver $B/AndroidManifest.xml && grep -q '\.LockService' $B/AndroidManifest.xml
 # UI strings live in the dex (S.java), not resources.arsc, which is stored uncompressed.
 rm -rf $B/res; mkdir -p $B/res
 java ../tools/GenStrings.java res src $B/res $B/gen
+rm $B/res/xml/device_admin.xml
 "$BT/aapt2" compile --dir $B/res -o $B/res.zip
 "$BT/aapt2" compile --dir $B/play -o $B/play.zip
 "$BT/aapt2" link --proto-format -I "$JAR" --manifest $B/AndroidManifest.xml --java $B/gen \

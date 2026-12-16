@@ -89,7 +89,7 @@ public class MainActivity extends Activity {
     }
 
     void build() {
-        if (Build.VERSION.SDK_INT < 28) {
+        if (Build.VERSION.SDK_INT < 28 && !Sys.play(this)) {
             getPackageManager().setComponentEnabledSetting(Sys.admin(this),
                     android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_ENABLED, android.content.pm.PackageManager.DONT_KILL_APP);
         }

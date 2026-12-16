@@ -40,7 +40,7 @@ final class SetupScreen extends Screen {
         row(S.setup_usage, S.setup_usage_why, Sys.usageOk(a),
                 () -> Sys.open(a, Settings.ACTION_USAGE_ACCESS_SETTINGS), 0);
         if (Sys.a11yLock(a)) row(S.setup_a11y, S.setup_a11y_why, Sys.a11yOn(a), () -> Sys.needA11y(a, false), 0);
-        else row(S.setup_admin, S.setup_admin_why, Sys.adminOk(a), () -> Sys.needAdmin(a, false), 0);
+        else if (!Sys.play(a)) row(S.setup_admin, S.setup_admin_why, Sys.adminOk(a), () -> Sys.needAdmin(a, false), 0);
     }
 
     void row(int title, int why, boolean on, Runnable go, int extra) { row(title, why, on, go, extra, S.open); }

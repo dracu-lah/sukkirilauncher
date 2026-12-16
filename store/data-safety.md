@@ -20,6 +20,10 @@
 | USE_BIOMETRIC | Unlock hidden apps | None |
 | REQUEST_DELETE_PACKAGES | Uninstall from launcher | Justify if asked |
 | EXPAND_STATUS_BAR | Swipe down opens notification shade (no notification access) | None, normal permission |
-| Device admin (force-lock only) | Double tap to lock, optional, user enables it | Disclose in listing; no form |
+| Accessibility service (lock screen action only) | Double tap to lock, optional, user enables it | Permissions Declaration Form, see PLAY-STORE-READINESS.md |
 
-No AccessibilityService, no INTERNET, no QUERY_ALL_PACKAGES.
+No device admin in the Play build, no INTERNET, no QUERY_ALL_PACKAGES.
+
+## Accessibility service (Play build)
+
+The Play build uses the accessibility service `LockService` (Android 9 and newer) for the double tap lock, so fingerprint unlock keeps working. The Play build has no device admin (no AdminReceiver, no device_admin.xml); on Android 8 and older, or with Advanced Protection on, double tap lock does nothing. The service reads no window content (`canRetrieveWindowContent=false`), listens to no events, is not an accessibility tool (`isAccessibilityTool=false`), and collects and shares no data. Data safety answers stay: no data collected, none shared. The earlier line "No AccessibilityService" is replaced by this section.
