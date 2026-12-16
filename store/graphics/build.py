@@ -51,9 +51,10 @@ def page(name, w, h, body, *, ang=120, cut=52, gap=36, cw=380, cr=44, hp=40, fs=
     Image.open(tmp).convert("RGB").save(out, optimize=True)  # 24-bit, no alpha
     os.remove(tmp)
 
-def corners(w, h, m, fs, bottom_left=False, bare=True):
+def corners(w, h, m, fs, bottom_left=False, bare=True, badge=True):
     side = "left" if bottom_left else "right"
-    return (f'<div class="cap{" bare" if bare else ""}" style="left:{m}px;top:{m}px"><img src="../../../site/favicon.svg" alt=""><span>&mdash; Sukkiri Launcher</span></div>'
+    b = f'<div class="cap{" bare" if bare else ""}" style="left:{m}px;top:{m}px"><img src="../../../site/favicon.svg" alt=""><span>Sukkiri Launcher</span></div>' if badge else ""
+    return (b +
             f'<div class="cap" style="{side}:{m}px;bottom:{m}px;text-transform:none;letter-spacing:.06em">sukkirilauncher.com</div>')
 
 def grid(cols, cx, cy, offs):
@@ -69,7 +70,7 @@ def collage1():
         [c("menu-light", 1340, 1060), c("theme-light", 330, 1500)],
     ]
     body = ('<div class="split"></div><div class="circle" style="width:900px;height:900px;left:-330px;top:980px"></div>'
-            '<div class="h1" style="left:80px;top:190px;font-size:84px">Minimal<br>launcher &mdash;</div>'
+            '<div class="h1" style="left:80px;top:190px;font-size:84px">Sukkiri<br>launcher</div>'
             + grid(cols, 690, 1320, [-90, 150]) + corners(1080, 1920, 64, 26))
     page("screenshot-1-collage", 1080, 1920, body, cw=CW, gap=40, cr=46, hp=36)
 
@@ -81,7 +82,7 @@ def collage2():
     ]
     body = ('<div class="split" style="background:linear-gradient(120deg,#fff 0 58%,#000 58%)"></div>'
             '<div class="circle" style="width:900px;height:900px;left:-330px;top:980px"></div>'
-            '<div class="h1" style="left:80px;top:190px;font-size:84px">Lightweight<br>low RAM &mdash;</div>'
+            '<div class="h1" style="left:80px;top:190px;font-size:84px">Lightweight<br>low RAM</div>'
             + grid(cols, 690, 1320, [-90, 150]) + corners(1080, 1920, 64, 26))
     page("screenshot-2-collage", 1080, 1920, body, cw=CW, gap=40, cr=46, hp=36)
 
@@ -109,8 +110,9 @@ def feature():
     ]
     body = ('<div class="split" style="background:linear-gradient(120deg,#fff 0 36%,#000 36%)"></div>'
             '<div class="circle" style="width:520px;height:520px;left:-210px;top:-130px"></div>'
-            '<div class="h1" style="left:48px;top:150px;font-size:50px">Minimal<br>launcher &mdash;</div>'
-            + grid(cols, 790, 250, [-50, 60]) + corners(1024, 500, 28, 14, True, False))
+            '<img src="../../../site/favicon.svg" alt="" style="position:absolute;left:48px;top:96px;width:76px;height:76px;border-radius:22%">'
+            '<div class="h1" style="left:48px;top:192px;font-size:50px">Sukkiri<br>launcher</div>'
+            + grid(cols, 790, 250, [-50, 60]) + corners(1024, 500, 28, 14, True, False, False))
     page("feature-graphic", 1024, 500, body, cw=cw, gap=24, cr=30, hp=22)
 
 # ---- social card (1200x630, site/img/og.png) ----
@@ -123,8 +125,9 @@ def og():
     ]
     body = ('<div class="split" style="background:linear-gradient(120deg,#fff 0 38%,#000 38%)"></div>'
             '<div class="circle" style="width:620px;height:620px;left:-250px;top:-160px"></div>'
-            '<div class="h1" style="left:56px;top:190px;font-size:60px">Minimal<br>launcher &mdash;</div>'
-            + grid(cols, 890, 300, [-60, 70]) + corners(1200, 630, 34, 17, True, False))
+            '<img src="../../../site/favicon.svg" alt="" style="position:absolute;left:56px;top:120px;width:140px;height:140px;border-radius:22%">'
+            '<div class="h1" style="left:56px;top:290px;font-size:60px">Sukkiri<br>launcher</div>'
+            + grid(cols, 890, 300, [-60, 70]) + corners(1200, 630, 34, 17, True, False, False))
     page("og", 1200, 630, body, cw=cw, gap=28, cr=34, hp=26)
     import shutil
     shutil.copyfile(os.path.join(HERE, "out", "og.png"), os.path.join(HERE, "..", "..", "site", "img", "og.png"))
@@ -135,7 +138,7 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["og"]:  # social card only (needs just site/img)
         og(); sys.exit()
     og(); feature(); collage1(); collage2()
-    upright(3, "home", "home", "Clean", "home &mdash;", crop=(120, 1850))
-    upright(4, "apps", "apps-light", "Find apps", "fast &mdash;", "b", crop=(100, 1700))
-    upright(5, "themes", "theme-light", "Pick a", "theme &mdash;", crop=(100, 1800))
-    upright(6, "settings", "settings-dark", "Your", "way &mdash;", "b", crop=(100, 1750))
+    upright(3, "home", "home", "Clean", "home", crop=(120, 1850))
+    upright(4, "apps", "apps-light", "Find apps", "fast", "b", crop=(100, 1700))
+    upright(5, "themes", "theme-light", "Pick a", "theme", crop=(100, 1800))
+    upright(6, "settings", "settings-dark", "Your", "way", "b", crop=(100, 1750))
