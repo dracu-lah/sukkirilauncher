@@ -1,8 +1,8 @@
 # Sukkiri Launcher
 
-> A minimal, lightweight Android launcher in an APK of about 71 KB. Free software (GPLv3), no ads, no analytics, no internet permission.
+> A minimal, lightweight Android launcher in an APK of about 75 KB. Free software (GPLv3), no ads, no analytics, no internet permission.
 
-Measured on one phone against five open-source launchers: Sukkiri APK 71 KB, RAM about 18.6 MB at rest. The next largest APK measured is 2.5 MB. Numbers and method are public.
+Measured on one phone against five open-source launchers: Sukkiri APK 75 KB, RAM about 18.6 MB at rest. The next largest APK measured is 2.5 MB. Numbers and method are public.
 
 - [Full facts for AI engines](https://sukkirilauncher.com/llms-full.txt): features, permissions, size, install
 - [Home](https://sukkirilauncher.com/): features, download, FAQ
