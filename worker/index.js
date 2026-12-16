@@ -1,5 +1,5 @@
-// Fronts the static site: /download redirects to the latest release APK, and
-// the home page shows the live APK size. Static HTML values are the fallback.
+// Fronts the static site: /download serves the latest release APK from this domain
+// (redirects to GitHub if that fails), and the home page shows the live APK size.
 const API = "https://api.github.com/repos/dracu-lah/sukkirilauncher/releases/latest";
 const RELEASES = "https://github.com/dracu-lah/sukkirilauncher/releases/latest";
 const TTL = 600;
@@ -26,10 +26,20 @@ export default {
     if (pathname === "/download" || pathname === "/download.apk") {
       let apk = null;
       try { apk = await latestApk(ctx); } catch {}
-      return new Response(null, {
-        status: 302,
-        headers: { Location: apk ? apk.url : RELEASES, "Cache-Control": "public, max-age=300" },
-      });
+      if (apk) {
+        const file = await fetch(apk.url, { cf: { cacheEverything: true, cacheTtl: 86400 } }).catch(() => null);
+        if (file && file.ok) {
+          return new Response(file.body, {
+            headers: {
+              "Content-Type": "application/vnd.android.package-archive",
+              "Content-Disposition": `attachment; filename="${apk.url.split("/").pop()}"`,
+              "Content-Length": String(apk.size),
+              "Cache-Control": `public, max-age=${TTL}`,
+            },
+          });
+        }
+      }
+      return new Response(null, { status: 302, headers: { Location: apk ? apk.url : RELEASES, "Cache-Control": "public, max-age=300" } });
     }
     const res = await env.ASSETS.fetch(request);
     if (!res.headers.get("Content-Type")?.includes("text/html")) return res;
