@@ -21,7 +21,6 @@ def top(up, active=""):
 <header class="top"><div class="in">
 <a class="brand" href="{up}index.html"><img src="{up}favicon.svg" width="32" height="32" alt=""><span>Sukkiri Launcher</span></a>
 <nav class="mn" aria-label="Site">{nav}</nav>
-<button class="tbtn" type="button" id="theme" aria-label="Colour theme: system" hidden>System</button>
 </div></header>
 <!--/shell:top-->"""
 
@@ -41,7 +40,6 @@ def foot(up):
 <div class="fg"><div class="fb"><a class="brand" href="{up}index.html"><img src="{up}favicon.svg" width="32" height="32" alt=""><span>Sukkiri Launcher</span></a><p><a href="https://sukkirilauncher.com">sukkirilauncher.com</a></p></div>{cols}</div>
 <p class="fine">Sukkiri Launcher, free software under GPLv3. Copyright 2026 Nevil Krishna K.{"<br>Google Play and the Google Play logo are trademarks of Google LLC." if PLAY_LIVE else ""}</p>
 </div></footer>
-<script src="{up}theme.js"></script>
 <!--/shell:foot-->"""
 
 
@@ -85,9 +83,7 @@ def head_meta(html, up):
 def apply(html, up, active=""):
     """Replace the old or marked shell of one page."""
     html = head_meta(html, up)
-    head_js = f'<script src="{up}theme.js"></script>'
-    if "theme.js" not in html.split("</head>")[0]:
-        html = html.replace("</head>", head_js + "\n</head>", 1)
+    html = re.sub(r'<script src="[^"]*theme\.js"></script>\n?', "", html)
     # drop old shell variants
     html = re.sub(r"<!--shell:top-->.*?<!--/shell:top-->\n?(<div class=\"wrap\">\n)?", "@@TOP@@", html, flags=re.S)
     html = re.sub(r"<!--shell:foot-->.*?<!--/shell:foot-->\n?", "@@FOOT@@", html, flags=re.S)
