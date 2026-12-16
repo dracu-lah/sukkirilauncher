@@ -86,7 +86,7 @@
     <string name="setup_a11y_why">Optional. Double tap lock keeps fingerprint unlock.</string>
     <string name="lock_service_desc">Only locks the screen when you double tap Home. It does not read your screen or what you type.</string>
     <string name="a11y_title">Accessibility service</string>
-    <string name="a11y_msg">Double tap locks the screen through an Android accessibility service, so your fingerprint still unlocks the phone. Sukkiri uses it only to press the lock screen action. It does not read your screen, your taps or what you type, and collects nothing. Turn it on in Accessibility settings, or pick Later; without it, double tap uses device admin and the phone then asks for your PIN once.</string>
+    <string name="a11y_msg">Double tap locks the screen through an Android accessibility service, so your fingerprint still unlocks the phone. Sukkiri uses it only to press the lock screen action. It does not read your screen, your taps or what you type, and collects nothing. Turn it on in Accessibility settings, or pick Later; the launcher works without it.</string>
     <string name="on">On</string>
     <string name="off">Off</string>
     <string name="open">Open</string>

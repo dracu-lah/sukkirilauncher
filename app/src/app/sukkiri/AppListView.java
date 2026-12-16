@@ -67,6 +67,9 @@ final class AppListView extends LinearLayout {
         lv.setDivider(null);
         lv.setScrollingCacheEnabled(false);
         lv.setVerticalScrollBarEnabled(false);
+        // Room after the last app so it scrolls up into easy thumb reach.
+        lv.setPadding(0, 0, 0, UI.dp(120));
+        lv.setClipToPadding(false);
         ad = new BaseAdapter() {
             public int getCount() { return shown.size(); }
             public Object getItem(int i) { return shown.get(i); }

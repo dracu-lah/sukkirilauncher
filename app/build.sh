@@ -14,13 +14,21 @@ VERSION_CODE="$(sed -n 's/^VERSION_CODE=//p' ../VERSION)"
 [ -n "$VERSION_NAME" ] && [ -n "$VERSION_CODE" ] || { echo "VERSION file is missing VERSION_NAME or VERSION_CODE" >&2; exit 1; }
 B=build
 OUT=sukkiri.apk
+# DEBUG=1: installs beside the release as com.sukkirilauncher.debug, named "Sukkiri Debug", with the frame meter on.
+PKG=com.sukkirilauncher; EXTRA=()
+if [ "${DEBUG:-0}" = 1 ]; then
+  PKG=com.sukkirilauncher.debug; OUT=sukkiri-debug.apk
+  mkdir -p $B/dbg/values
+  printf '<resources><bool name="debug_build">true</bool><string name="app_name">Sukkiri Debug</string></resources>\n' > $B/dbg/values/debug.xml
+fi
 rm -rf $B/gen $B/classes $B/dex $B/res.zip $B/base.apk $B/unsigned.apk $B/aligned.apk $B/rules.pro $B/extra.pro
 mkdir -p $B/gen $B/classes $B/dex
 
 "$BT/aapt2" compile --dir res -o $B/res.zip
+if [ "${DEBUG:-0}" = 1 ]; then "$BT/aapt2" compile --dir $B/dbg -o $B/dbg.zip; EXTRA=(-R $B/dbg.zip); fi
 "$BT/aapt2" link -I "$JAR" --manifest AndroidManifest.xml --java $B/gen \
-  --rename-manifest-package com.sukkirilauncher --min-sdk-version 21 --target-sdk-version 36 --version-code "$VERSION_CODE" --version-name "$VERSION_NAME" \
-  --proguard $B/rules.pro --no-auto-version -o $B/base.apk $B/res.zip
+  --rename-manifest-package $PKG --min-sdk-version 21 --target-sdk-version 36 --version-code "$VERSION_CODE" --version-name "$VERSION_NAME" \
+  --proguard $B/rules.pro --no-auto-version -o $B/base.apk $B/res.zip "${EXTRA[@]}"
 
 javac -Xlint:-options -XDstringConcat=inline -source 8 -target 8 -g:none -bootclasspath "$JAR:$BT/core-lambda-stubs.jar" \
   -d $B/classes $(find src $B/gen -name '*.java')

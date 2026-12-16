@@ -39,9 +39,8 @@ final class SetupScreen extends Screen {
         row(R.string.setup_home, R.string.setup_home_why, Sys.homeHeld(a), () -> Sys.askHome(a), 0);
         row(R.string.setup_usage, R.string.setup_usage_why, Sys.usageOk(a),
                 () -> Sys.open(a, Settings.ACTION_USAGE_ACCESS_SETTINGS), 0);
-        row(R.string.setup_admin, R.string.setup_admin_why, Sys.adminOk(a), () -> Sys.needAdmin(a, false), 0);
-        if (android.os.Build.VERSION.SDK_INT >= 28 && !a.getResources().getBoolean(R.bool.play_build))
-            row(R.string.setup_a11y, R.string.setup_a11y_why, Sys.a11yOn(a), () -> Sys.needA11y(a), 0);
+        if (Sys.a11yLock(a)) row(R.string.setup_a11y, R.string.setup_a11y_why, Sys.a11yOn(a), () -> Sys.needA11y(a, false), 0);
+        else row(R.string.setup_admin, R.string.setup_admin_why, Sys.adminOk(a), () -> Sys.needAdmin(a, false), 0);
     }
 
     void row(int title, int why, boolean on, Runnable go, int extra) { row(title, why, on, go, extra, R.string.open); }

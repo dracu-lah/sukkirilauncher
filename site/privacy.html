@@ -51,7 +51,8 @@
 <li><strong>Biometric:</strong> used to unlock your hidden apps list. Sukkiri never sees or stores your fingerprint or face data; Android handles it.</li>
 <li><strong>Package visibility:</strong> lets Sukkiri list the apps installed on your device so you can open them. The list is not stored outside your device.</li>
 <li><strong>Uninstall request:</strong> lets you remove an app from the launcher. Android asks you to confirm each removal.</li>
-<li><strong>Device admin (lock screen):</strong> optional. Used only to lock the screen when you double-tap. It declares the force-lock policy only: Sukkiri cannot read your screen, wipe data, or change passwords. You can turn it off any time in Android settings; the launcher keeps working.</li>
+<li><strong>Accessibility service (lock screen):</strong> optional, Android 9 and newer, in the GitHub build. Used only to press the lock screen action when you double-tap, so fingerprint unlock keeps working. It reads no screen content, taps or typing, and collects nothing. You can turn it off any time in Accessibility settings.</li>
+<li><strong>Device admin (lock screen):</strong> optional, used on Android 8 and older and in the Play build. Used only to lock the screen when you double-tap; Android then asks for your PIN once instead of fingerprint. It declares the force-lock policy only: Sukkiri cannot read your screen, wipe data, or change passwords. You can turn it off any time in Android settings; the launcher keeps working.</li>
 <li><strong>Expand status bar:</strong> lets a swipe down open the notification shade. It reads no notifications.</li>
 </ul></div></section>
 <section><h2>Ads, analytics and third parties</h2>

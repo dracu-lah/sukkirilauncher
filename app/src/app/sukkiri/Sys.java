@@ -105,15 +105,23 @@ final class Sys {
         return s != null && s.contains(new ComponentName(c, LockService.class).flattenToString());
     }
 
-    /** Explains the accessibility lock, then opens Accessibility settings. */
-    static void needA11y(MainActivity a) {
+    /** Android 9+ outside the Play build locks through LockService, which keeps fingerprint unlock; device admin would force the PIN. */
+    static boolean a11yLock(Context c) {
+        return Build.VERSION.SDK_INT >= 28 && !c.getResources().getBoolean(R.bool.play_build);
+    }
+
+    /** Explains the accessibility lock, then opens Accessibility settings. A gesture respects "Don't ask again". */
+    static void needA11y(MainActivity a, boolean gesture) {
+        if (gesture && Prefs.b(Prefs.NO_LOCK, false)) return;
         new BottomSheet(a).title(R.string.a11y_title).msg(a.getString(R.string.a11y_msg))
-                .buttons(new CharSequence[] {a.getString(R.string.not_now), a.getString(R.string.need_go)},
-                        new Runnable[] {null, () -> open(a, Settings.ACTION_ACCESSIBILITY_SETTINGS)}).show();
+                .buttons(new CharSequence[] {a.getString(R.string.dont_ask), a.getString(R.string.not_now), a.getString(R.string.need_go)},
+                        new Runnable[] {() -> Prefs.put(Prefs.NO_LOCK, true), null, () -> open(a, Settings.ACTION_ACCESSIBILITY_SETTINGS)}).show();
     }
 
     static void lock(MainActivity a, boolean gesture) {
         if (LockService.lock()) return;
+        // Admin still locks if the user turned it on earlier, or Advanced Protection blocks the accessibility service; it costs the PIN once.
+        if (a11yLock(a) && !adminOk(a)) { needA11y(a, gesture); return; }
         if (adminOk(a)) {
             try { ((DevicePolicyManager) a.getSystemService(Context.DEVICE_POLICY_SERVICE)).lockNow(); return; } catch (Exception ignored) { }
         }

@@ -107,6 +107,7 @@ public class MainActivity extends Activity {
         home = new HomeView(this);
         pager.init(home);
         root.addView(pager, -1, -1);
+        FrameMeter.attach(this, root);
         if (Build.VERSION.SDK_INT >= 33) {
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(0, this::back);
         }
@@ -305,7 +306,7 @@ public class MainActivity extends Activity {
         s.addBottomBack();
         s.setAlpha(0);
         s.setTranslationX(UI.rtl() ? -UI.dp(24) : UI.dp(24));
-        s.setLayerType(View.LAYER_TYPE_SOFTWARE, null);
+        s.setLayerType(View.LAYER_TYPE_HARDWARE, null);
         s.animate().alpha(1).translationX(0).setDuration(UI.dur(200)).setInterpolator(new android.view.animation.DecelerateInterpolator())
                 .withEndAction(() -> s.setLayerType(View.LAYER_TYPE_NONE, null));
         pager.hideKeys();
@@ -318,7 +319,7 @@ public class MainActivity extends Activity {
         if (!stack.isEmpty()) stack.get(stack.size() - 1).refresh();
         if (!anim || UI.dur(1) == 0 || !s.isAttachedToWindow()) { root.removeView(s); return; }
         s.animate().cancel();
-        s.setLayerType(View.LAYER_TYPE_SOFTWARE, null);
+        s.setLayerType(View.LAYER_TYPE_HARDWARE, null);
         s.animate().alpha(0).translationX(s.getTranslationX() + (UI.rtl() ? -UI.dp(24) : UI.dp(24))).setDuration(UI.dur(160))
                 .setInterpolator(new android.view.animation.AccelerateInterpolator()).withEndAction(() -> root.removeView(s));
     }

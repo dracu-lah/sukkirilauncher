@@ -2,4 +2,6 @@
 <resources>
     <!-- build-aab.sh sets this to true: the Play build hides the donation rows and the accessibility lock. -->
     <bool name="play_build">false</bool>
+    <!-- build.sh with DEBUG=1 sets this to true: package .debug, name "Sukkiri Debug", frame meter on screen. -->
+    <bool name="debug_build">false</bool>
 </resources>
