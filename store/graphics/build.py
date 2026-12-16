@@ -27,9 +27,11 @@ body{position:relative;background:#fff;font-family:"DejaVu Sans","Verdana","Aria
 .h1{position:absolute;color:#fff;mix-blend-mode:difference;font-weight:800;text-transform:uppercase;letter-spacing:.03em;line-height:1.02}
 """
 
-def card(shot, y, h, cw):
+SITE_IMG = "../../../site/img/"  # public site screens, used by the og target
+
+def card(shot, y, h, cw, raw=None):
     s = cw / 1080.0
-    return (f'<div class="card" style="height:{round(h*s)}px"><i style="background-image:url({RAW}{shot}.png);'
+    return (f'<div class="card" style="height:{round(h*s)}px"><i style="background-image:url({raw or RAW}{shot}.png);'
             f'background-size:{cw}px auto;background-position:0 -{round(y*s)}px"></i></div>')
 
 def hdcard(text, tone, hpx, fs):
@@ -111,9 +113,28 @@ def feature():
             + grid(cols, 790, 250, [-50, 60]) + corners(1024, 500, 28, 14, True, False))
     page("feature-graphic", 1024, 500, body, cw=cw, gap=24, cr=30, hp=22)
 
+# ---- social card (1200x630, site/img/og.png) ----
+def og():
+    cw = 300
+    c = lambda s, y, h: card(s, y, h, cw, SITE_IMG)
+    cols = [
+        [c("apps-light", 140, 1500), c("settings", 300, 1300)],
+        [c("theme-light", 330, 1500), c("home", 150, 1100)],
+    ]
+    body = ('<div class="split" style="background:linear-gradient(120deg,#fff 0 38%,#000 38%)"></div>'
+            '<div class="circle" style="width:620px;height:620px;left:-250px;top:-160px"></div>'
+            '<div class="h1" style="left:56px;top:190px;font-size:60px">Minimal<br>launcher &mdash;</div>'
+            + grid(cols, 890, 300, [-60, 70]) + corners(1200, 630, 34, 17, True, False))
+    page("og", 1200, 630, body, cw=cw, gap=28, cr=34, hp=26)
+    import shutil
+    shutil.copyfile(os.path.join(HERE, "out", "og.png"), os.path.join(HERE, "..", "..", "site", "img", "og.png"))
+
 if __name__ == "__main__":
     os.makedirs(os.path.join(HERE, "src"), exist_ok=True); os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
-    feature(); collage1(); collage2()
+    import sys
+    if sys.argv[1:] == ["og"]:  # social card only (needs just site/img)
+        og(); sys.exit()
+    og(); feature(); collage1(); collage2()
     upright(3, "home", "home", "Clean", "home &mdash;", crop=(120, 1850))
     upright(4, "apps", "apps-light", "Find apps", "fast &mdash;", "b", crop=(100, 1700))
     upright(5, "themes", "theme-light", "Pick a", "theme &mdash;", crop=(100, 1800))

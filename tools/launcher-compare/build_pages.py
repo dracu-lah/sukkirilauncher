@@ -16,7 +16,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 SITE = ROOT / "site"
 BASE = "https://sukkirilauncher.com"  # change with the sed in README.md
 DATE = "2026-12-16"
-OG = BASE + "/img/home.png"
+OG = BASE + "/img/og.png"
 
 
 def read_launchers():
@@ -45,16 +45,17 @@ def head(title, desc, canon, ld, up):
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <link rel="canonical" href="{url}">
 <link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
+{shell.icons(up)}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sukkiri Launcher">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{OG}">
-<meta property="og:image:width" content="1080">
-<meta property="og:image:height" content="2400">
-<meta property="og:image:alt" content="Sukkiri home screen">
-<meta name="twitter:card" content="summary">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{shell.OG_ALT}">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{OG}">

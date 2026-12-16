@@ -56,8 +56,30 @@ def cta(up):
             f'<a class="btn" href="{GH}/releases" rel="noopener">Download APK on GitHub</a></div></section><!--/cta-->')
 
 
+OG_IMG = "https://sukkirilauncher.com/img/og.png"
+OG_ALT = "Sukkiri Launcher: tilted grid of real launcher screens in black and white"
+
+
+def icons(up):
+    return (f'<link rel="apple-touch-icon" href="{up}apple-touch-icon.png" sizes="180x180">\n'
+            f'<link rel="manifest" href="{up}site.webmanifest">')
+
+
+def head_meta(html, up):
+    """Idempotent social and icon tags: large og.png card, apple-touch-icon, manifest."""
+    html = re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*', r"\g<1>" + OG_IMG, html)
+    html = re.sub(r'(<meta property="og:image:width" content=")\d+', r"\g<1>1200", html)
+    html = re.sub(r'(<meta property="og:image:height" content=")\d+', r"\g<1>630", html)
+    html = re.sub(r'(<meta property="og:image:alt" content=")[^"]*', r"\g<1>" + OG_ALT, html)
+    html = html.replace('<meta name="twitter:card" content="summary">', '<meta name="twitter:card" content="summary_large_image">')
+    if "apple-touch-icon" not in html.split("</head>")[0]:
+        html = re.sub(r'(<link rel="icon"[^>]*>)', lambda m: m.group(1) + "\n" + icons(up), html, count=1)
+    return html
+
+
 def apply(html, up, active=""):
     """Replace the old or marked shell of one page."""
+    html = head_meta(html, up)
     head_js = f'<script src="{up}theme.js"></script>'
     if "theme.js" not in html.split("</head>")[0]:
         html = html.replace("</head>", head_js + "\n</head>", 1)

@@ -5,7 +5,7 @@ from html.parser import HTMLParser
 SITE = pathlib.Path(__file__).resolve().parents[2] / "site"
 bad = []
 class P(HTMLParser):
-    def __init__(s): super().__init__(); s.refs=[]; s.ld=[]; s.meta=set(); s.inld=False; s.title=False; s.imgs=[]; s.canon=None
+    def __init__(s): super().__init__(); s.refs=[]; s.ld=[]; s.meta=set(); s.inld=False; s.title=False; s.imgs=[]; s.canon=None; s.mc={}; s.rels=set()
     def handle_starttag(s, t, a):
         a = dict(a)
         if t == "a" and a.get("href"): s.refs.append(a["href"])
@@ -13,7 +13,8 @@ class P(HTMLParser):
             s.refs.append(a["href"])
             if a.get("rel") == "canonical": s.canon = a["href"]
         if t == "img": s.refs.append(a.get("src", "")); s.imgs.append(a)
-        if t == "meta": s.meta.add(a.get("name") or a.get("property"))
+        if t == "meta": s.meta.add(a.get("name") or a.get("property")); s.mc[a.get("name") or a.get("property")] = a.get("content", "")
+        if t == "link": s.rels.add(a.get("rel"))
         if t == "script" and a.get("type") == "application/ld+json": s.inld = True; s.ld.append("")
         if t == "title": s.title = True
     def handle_endtag(s, t):
@@ -38,9 +39,25 @@ for f in sorted(SITE.rglob("*.html")):
     for j in p.ld:
         try: json.loads(j)
         except Exception as e: bad.append(f"{rel}: JSON-LD invalid {e}")
+    for r in ("apple-touch-icon", "manifest"):
+        if r not in p.rels: bad.append(f"{rel}: missing link rel={r}")
     if f.name != "404.html":
         for m in ("description", "og:title", "og:description", "og:image", "og:url", "twitter:card", "viewport", "theme-color"):
             if m not in p.meta: bad.append(f"{rel}: missing meta {m}")
         if not p.canon: bad.append(f"{rel}: no canonical")
+        elif not p.canon.startswith("https://sukkirilauncher.com/"): bad.append(f"{rel}: canonical not absolute {p.canon}")
+        if p.mc.get("og:url") != p.canon: bad.append(f"{rel}: og:url differs from canonical")
+        for m in ("og:image", "twitter:image"):
+            if p.mc.get(m) != "https://sukkirilauncher.com/img/og.png": bad.append(f"{rel}: {m} is not the og.png card")
+        if p.mc.get("twitter:card") != "summary_large_image": bad.append(f"{rel}: twitter:card is not summary_large_image")
+        for m in ("og:image:width", "og:image:height", "og:image:alt", "og:type", "og:site_name", "twitter:title", "twitter:description"):
+            if not p.mc.get(m): bad.append(f"{rel}: missing meta {m}")
         if not p.ld: bad.append(f"{rel}: no JSON-LD")
+try:
+    from PIL import Image
+    if Image.open(SITE / "img/og.png").size != (1200, 630): bad.append("img/og.png is not 1200x630")
+    if Image.open(SITE / "apple-touch-icon.png").size != (180, 180): bad.append("apple-touch-icon.png is not 180x180")
+except ImportError: pass
+try: json.loads((SITE / "site.webmanifest").read_text())["icons"]
+except Exception as e: bad.append(f"site.webmanifest invalid {e}")
 print("\n".join(bad) or "site OK"); sys.exit(1 if bad else 0)

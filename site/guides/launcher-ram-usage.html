@@ -11,21 +11,23 @@
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <link rel="canonical" href="https://sukkirilauncher.com/guides/launcher-ram-usage">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="../site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sukkiri Launcher">
 <meta property="og:title" content="How much RAM does an Android launcher use, and how to measure it yourself">
 <meta property="og:description" content="How to measure a low RAM launcher: what PSS means and which adb commands read memory use and cold start time.">
 <meta property="og:url" content="https://sukkirilauncher.com/guides/launcher-ram-usage">
-<meta property="og:image" content="https://sukkirilauncher.com/img/home.png">
-<meta property="og:image:width" content="1080">
-<meta property="og:image:height" content="2400">
-<meta property="og:image:alt" content="Sukkiri home screen">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://sukkirilauncher.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sukkiri Launcher: tilted grid of real launcher screens in black and white">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How much RAM does an Android launcher use, and how to measure it yourself">
 <meta name="twitter:description" content="How to measure a low RAM launcher: what PSS means and which adb commands read memory use and cold start time.">
-<meta name="twitter:image" content="https://sukkirilauncher.com/img/home.png">
+<meta name="twitter:image" content="https://sukkirilauncher.com/img/og.png">
 <link rel="stylesheet" href="../sukkiri.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How much RAM does an Android launcher use, and how to measure it yourself","description":"How to measure a low RAM launcher: what PSS means and which adb commands read memory use and cold start time.","datePublished":"2026-12-16","dateModified":"2026-12-16","inLanguage":"en","mainEntityOfPage":"https://sukkirilauncher.com/guides/launcher-ram-usage","author":{"@type":"Person","name":"Nevil Krishna K"},"publisher":{"@type":"Organization","name":"Sukkiri Launcher","logo":{"@type":"ImageObject","url":"https://sukkirilauncher.com/favicon.svg"}},"image":"https://sukkirilauncher.com/img/home.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How much RAM does an Android launcher use, and how to measure it yourself","description":"How to measure a low RAM launcher: what PSS means and which adb commands read memory use and cold start time.","datePublished":"2026-12-16","dateModified":"2026-12-16","inLanguage":"en","mainEntityOfPage":"https://sukkirilauncher.com/guides/launcher-ram-usage","author":{"@type":"Person","name":"Nevil Krishna K"},"publisher":{"@type":"Organization","name":"Sukkiri Launcher","logo":{"@type":"ImageObject","url":"https://sukkirilauncher.com/favicon.svg"}},"image":"https://sukkirilauncher.com/img/og.png"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sukkiri","item":"https://sukkirilauncher.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://sukkirilauncher.com/guides/launcher-ram-usage"},{"@type":"ListItem","position":3,"name":"Launcher RAM usage","item":"https://sukkirilauncher.com/guides/launcher-ram-usage"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which number should I read from dumpsys meminfo?","acceptedAnswer":{"@type":"Answer","text":"Read TOTAL PSS. It counts the memory the launcher uses plus its share of pages it shares with other processes. Read it after the launcher has sat on the home screen for about 10 seconds, three times, and keep the median."}},{"@type":"Question","name":"Why do my numbers differ from a published table?","acceptedAnswer":{"@type":"Answer","text":"Memory use depends on the phone, the Android version, the number of installed apps, widgets, wallpaper and icon packs. Compare launchers only on the same phone in the same session."}},{"@type":"Question","name":"Does a lower RAM number mean a faster launcher?","acceptedAnswer":{"@type":"Answer","text":"Not by itself. RAM, cold start time and battery use are separate measures, and a launcher with more features can still feel fast."}}]}</script>
 <script src="../theme.js"></script>
