@@ -15,7 +15,7 @@ import java.util.Set;
 
 final class Prefs {
     static final String MODE = "mode", THEME = "theme", ICONS = "icons", LOCK = "dtl", SHADE = "shade",
-            BIO = "bio", FONT = "font", PACK = "pack", HIDDEN = "hidden", HOME = "home", SETUP = "setup",
+            FONT = "font", PACK = "pack", HIDDEN = "hidden", HOME = "home", SETUP = "setup",
             HINT = "hint", AUTO = "auto", H_TIME = "h_time", H_DATE = "h_date", H_YEAR = "h_year",
             H_DAY = "h_day", H_BATT = "h_batt", H_CALL = "h_call", PINCH = "pinch", LONG = "long",
             NO_LOCK = "no_lock", NO_SHADE = "no_shade", S_BOT = "s_bot", KB_OPEN = "kb_open",

@@ -34,7 +34,7 @@ final class Sys {
 
     static void askHome(Activity a) {
         try {
-            if (Build.VERSION.SDK_INT >= 29) {
+            if (Build.VERSION.SDK_INT >= 29 && !homeHeld(a)) {
                 RoleManager rm = a.getSystemService(RoleManager.class);
                 a.startActivityForResult(rm.createRequestRoleIntent(RoleManager.ROLE_HOME), 9);
             } else {

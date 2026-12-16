@@ -51,7 +51,6 @@
     <string name="set_icons">Show app icons</string>
     <string name="set_lock">Double tap to lock</string>
     <string name="set_shade">Swipe down for notifications</string>
-    <string name="set_bio">Lock hidden apps</string>
     <string name="set_font">Font size</string>
     <string name="about_text">A small independent home screen, under 100 KB.</string>
 
@@ -130,8 +129,8 @@
     <string name="set_shade_d">Pull down on home.</string>
     <string name="set_lock_d">Double tap on home.</string>
     <string name="set_icons_d">Show icons in the drawer.</string>
-    <string name="set_bio_d">Ask for the screen lock first.</string>
     <string name="m_device">Android settings</string>
+    <string name="set_default">Set as default launcher</string>
     <string name="m_default">Use Sukkiri as home</string>
     <string name="ab_privacy">Privacy</string>
     <string name="ab_privacy_text">No network, accounts or tracking.</string>

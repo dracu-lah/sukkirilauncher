@@ -23,10 +23,10 @@ final class Lock {
         return Build.VERSION.SDK_INT >= 23 ? km.isDeviceSecure() : km.isKeyguardSecure();
     }
 
-    /** Runs ok after the user unlocks, or at once when no lock is set or the option is off. */
+    /** Runs ok after the user unlocks, or at once when no lock is set. */
     static void auth(MainActivity a, Runnable ok) {
         KeyguardManager km = (KeyguardManager) a.getSystemService(Context.KEYGUARD_SERVICE);
-        if (!Prefs.b(Prefs.BIO, true) || !secure(a)) { ok.run(); return; }
+        if (!secure(a)) { ok.run(); return; }
         if (Build.VERSION.SDK_INT >= 29) {
             BiometricPrompt.Builder b = new BiometricPrompt.Builder(a).setTitle(S.g(S.unlock_title));
             if (Build.VERSION.SDK_INT >= 30) b.setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_WEAK | BiometricManager.Authenticators.DEVICE_CREDENTIAL);

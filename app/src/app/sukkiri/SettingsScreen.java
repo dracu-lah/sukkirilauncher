@@ -63,8 +63,7 @@ final class SettingsScreen extends Screen {
         sub(S.set_hidden, new Act(5, a));
         sub(S.set_renamed, new Act(10, a));
         tog(S.set_icons, S.set_icons_d, Prefs.ICONS, new Act(29, a));
-        tog(S.set_bio, S.set_bio_d, Prefs.BIO, null);
-        if (!Sys.homeHeld(a)) sub(S.m_default, new Act(12, a));
+        sub(S.set_default, new Act(12, a));
 
         group(S.grp_support);
         for (View v : Links.rows(a, null, UI.CARD_PAD)) child(v);

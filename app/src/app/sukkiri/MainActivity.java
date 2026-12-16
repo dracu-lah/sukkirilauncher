@@ -233,7 +233,7 @@ public class MainActivity extends Activity {
         home.stop();
         if (cb != null) ((android.content.pm.LauncherApps) getSystemService(LAUNCHER_APPS_SERVICE)).unregisterCallback(cb);
         if (Build.VERSION.SDK_INT < 26) Apps.dirty = true;
-        if (!Prefs.b(Prefs.BIO, true) || !Lock.secure(this)) return;
+        if (!Lock.secure(this)) return;
         for (boolean f = true; f; ) {
             f = false;
             for (Screen s : stack) {
