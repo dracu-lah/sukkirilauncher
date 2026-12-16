@@ -21,6 +21,7 @@ import android.widget.BaseAdapter;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
+import android.widget.ImageView;
 import android.widget.ListView;
 import android.widget.TextView;
 import java.util.ArrayList;
@@ -91,6 +92,7 @@ final class AppListView extends LinearLayout {
         empty = UI.tv(a, a.getString(R.string.nothing_found), UI.TS_OPTION, Pal.dim);
         empty.setVisibility(GONE);
         fl.addView(empty, new FrameLayout.LayoutParams(-2, -2, Gravity.CENTER_HORIZONTAL | Gravity.TOP));
+        addTopButton(fl);
         addView(fl, UI.lp(-1, 0));
         ((LinearLayout.LayoutParams) fl.getLayoutParams()).weight = 1;
         ins();
@@ -204,6 +206,7 @@ final class AppListView extends LinearLayout {
 
     FrameLayout.LayoutParams idxLp;
     FrameLayout flv;
+    FrameLayout top;
 
     /** Applies the search position and index side settings. */
     void place() {
@@ -234,6 +237,43 @@ final class AppListView extends LinearLayout {
         android.view.inputmethod.InputMethodManager m =
                 (android.view.inputmethod.InputMethodManager) a.getSystemService(Context.INPUT_METHOD_SERVICE);
         m.showSoftInput(q, 0);
+    }
+
+    /** Scroll to top: the call-button disc with an up arrow, shown once the list is scrolled past the first screen. */
+    void addTopButton(FrameLayout fl) {
+        top = new FrameLayout(a);
+        FrameLayout disc = new FrameLayout(a);
+        disc.setBackground(UI.oval(Pal.fg));
+        top.addView(disc, new FrameLayout.LayoutParams(UI.dp(UI.CALL_BTN), UI.dp(UI.CALL_BTN), Gravity.CENTER));
+        ImageView up = UI.icon(a, R.drawable.ic_down, Pal.bg, UI.ICON);
+        up.setRotation(180);
+        top.addView(up, new FrameLayout.LayoutParams(UI.dp(UI.ICON), UI.dp(UI.ICON), Gravity.CENTER));
+        UI.focusRing(top);
+        UI.tap(top, top, 0.5f, 1f);
+        top.setContentDescription(a.getString(R.string.cd_top));
+        UI.clk(top, v -> {
+            if (lv.getFirstVisiblePosition() > 20) lv.setSelection(10);
+            lv.smoothScrollToPosition(0);
+        });
+        top.setVisibility(GONE);
+        FrameLayout.LayoutParams tp = new FrameLayout.LayoutParams(UI.dp(48), UI.dp(48), Gravity.END | Gravity.BOTTOM);
+        tp.rightMargin = UI.dp(UI.LIST_PAD);
+        tp.bottomMargin = UI.dp(24);
+        fl.addView(top, tp);
+        lv.setOnScrollListener(new android.widget.AbsListView.OnScrollListener() {
+            public void onScrollStateChanged(android.widget.AbsListView v, int st) { }
+            public void onScroll(android.widget.AbsListView v, int first, int count, int total) { showTop(first > count); }
+        });
+    }
+
+    void showTop(boolean on) {
+        if (on == (top.getVisibility() == VISIBLE)) return;
+        top.animate().cancel();
+        if (on) {
+            top.setVisibility(VISIBLE);
+            top.setAlpha(0);
+            top.animate().alpha(1).setDuration(UI.dur(150));
+        } else top.animate().alpha(0).setDuration(UI.dur(120)).withEndAction(() -> top.setVisibility(GONE));
     }
 
     void ins() { setPadding(Ins.l, Ins.t, Ins.r, Ins.b); }
