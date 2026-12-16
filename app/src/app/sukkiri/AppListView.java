@@ -124,6 +124,7 @@ final class AppListView extends LinearLayout {
         t.setContentDescription(t.use.isEmpty() ? null : x.label + ", " + t.use);
         t.setTag(x);
         t.setText(x.label);
+        t.setTextColor(x.dim ? Pal.dim : Pal.fg);
         if (Prefs.b(Prefs.ICONS, false)) {
             android.graphics.drawable.Drawable d = Apps.icon(a, x);
             int s = UI.dp(UI.ICON_APP);

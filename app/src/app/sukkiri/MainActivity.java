@@ -9,10 +9,8 @@
 package app.sukkiri;
 
 import android.app.Activity;
-import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
-import android.content.IntentFilter;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
@@ -40,7 +38,7 @@ public class MainActivity extends Activity {
     AppListView apps;
     final ArrayList<Screen> stack = new ArrayList<>();
     Runnable authOk;
-    BroadcastReceiver pkgRx;
+    android.content.pm.LauncherApps.Callback cb;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -197,21 +195,17 @@ public class MainActivity extends Activity {
     @Override protected void onStart() {
         super.onStart();
         if (home == null) return;
-        IntentFilter f = new IntentFilter();
-        f.addAction(Intent.ACTION_PACKAGE_ADDED);
-        f.addAction(Intent.ACTION_PACKAGE_REMOVED);
-        f.addAction(Intent.ACTION_PACKAGE_CHANGED);
-        f.addDataScheme("package");
-        pkgRx = new BroadcastReceiver() {
-            @Override public void onReceive(Context c, Intent i) { Apps.dirty = true; reloadApps(); }
+        if (cb == null) cb = new android.content.pm.LauncherApps.Callback() {
+            void ch() { Apps.dirty = true; reloadApps(); }
+            @Override public void onPackageAdded(String p, android.os.UserHandle u) { ch(); }
+            @Override public void onPackageRemoved(String p, android.os.UserHandle u) { ch(); }
+            @Override public void onPackageChanged(String p, android.os.UserHandle u) { ch(); }
+            @Override public void onPackagesAvailable(String[] p, android.os.UserHandle u, boolean r) { ch(); }
+            @Override public void onPackagesUnavailable(String[] p, android.os.UserHandle u, boolean r) { ch(); }
+            @Override public void onPackagesSuspended(String[] p, android.os.UserHandle u) { ch(); }
+            @Override public void onPackagesUnsuspended(String[] p, android.os.UserHandle u) { ch(); }
         };
-        registerReceiver(pkgRx, f);
-        IntentFilter pf = new IntentFilter();
-        pf.addAction(Intent.ACTION_MANAGED_PROFILE_ADDED);
-        pf.addAction(Intent.ACTION_MANAGED_PROFILE_REMOVED);
-        pf.addAction(Intent.ACTION_MANAGED_PROFILE_AVAILABLE);
-        pf.addAction(Intent.ACTION_MANAGED_PROFILE_UNAVAILABLE);
-        registerReceiver(pkgRx, pf);
+        ((android.content.pm.LauncherApps) getSystemService(LAUNCHER_APPS_SERVICE)).registerCallback(cb);
         missedChanges();
         if (Apps.dirty && Apps.all != null) reloadApps();
         if (apps != null && !apps.loaded && pager.open) apps.reload();
@@ -237,7 +231,7 @@ public class MainActivity extends Activity {
         super.onStop();
         if (home == null) return;
         home.stop();
-        try { unregisterReceiver(pkgRx); } catch (Exception ignored) { }
+        if (cb != null) ((android.content.pm.LauncherApps) getSystemService(LAUNCHER_APPS_SERVICE)).unregisterCallback(cb);
         if (Build.VERSION.SDK_INT < 26) Apps.dirty = true;
         if (!Prefs.b(Prefs.BIO, true) || !Lock.secure(this)) return;
         for (boolean f = true; f; ) {

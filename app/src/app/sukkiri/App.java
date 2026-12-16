@@ -18,11 +18,14 @@ final class App {
     final ComponentName cn;
     final UserHandle user;
     String label, low;
+    /** Paused by Digital Wellbeing or an admin: shown dim, still launchable. */
+    final boolean dim;
 
     /** An app of the main profile, from PackageManager. */
     App(ResolveInfo ri, String orig) {
         this.orig = orig;
         user = null;
+        dim = (ri.activityInfo.applicationInfo.flags & android.content.pm.ApplicationInfo.FLAG_SUSPENDED) != 0;
         cn = new ComponentName(ri.activityInfo.packageName, ri.activityInfo.name);
         key = cn.getPackageName() + "/" + cn.getClassName();
     }
@@ -30,6 +33,7 @@ final class App {
     /** An app of a work profile, from LauncherApps. */
     App(LauncherActivityInfo i, UserHandle u, long serial, String orig) {
         user = u;
+        dim = (i.getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_SUSPENDED) != 0;
         this.orig = orig;
         cn = i.getComponentName();
         key = cn.getPackageName() + "/" + cn.getClassName() + "@" + serial;
