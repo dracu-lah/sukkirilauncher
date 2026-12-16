@@ -18,3 +18,9 @@ graphify-out/
 .claude/
 PLAY-STORE-READINESS.md
 __pycache__/
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+!.env.example
