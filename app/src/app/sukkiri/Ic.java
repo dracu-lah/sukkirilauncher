@@ -21,15 +21,15 @@ import android.graphics.drawable.Drawable;
  * "viewport,dx,dy;layer;layer", a layer is F(fill) or S(stroke width):(round caps and joins) then SVG path data.
  */
 final class Ic extends Drawable {
-    static final int BACK = 0, DOWN = 1, X = 2, CHECK = 3, HEART = 10, PHONE = 11;
+    static final int BACK = 0, DOWN = 1, X = 2, CHECK = 3, EMPTY = 4, SWIPE = 5, EDIT = 6, HEART = 10, PHONE = 11;
     private static final String[] SPEC = {
         "24,0,0;S1.5:M19 12H5M11 6L5 12 11 18",
         "24,0,0;S1.5:M6 9l6 6 6-6",
         "24,0,0;S1.5:M7 7L17 17M17 7L7 17",
         "24,0,-0.25;S1.5:M5 12.5L9.5 17 19 7.5",
-        "",
-        "",
-        "",
+        "24,0,0;S.72:M3 13l3-8h12l3 8v6H3zM3 13h5l1 3h6l1-3h5",
+        "24,0,0;S1.25:M14 7l-5 5 5 5M20 7l-5 5 5 5M4 12h3",
+        "24,.5,-.5;S1.5:M4 20H8L19 9 15 5 4 16ZM13 7L17 11",
         "",
         "",
         "",

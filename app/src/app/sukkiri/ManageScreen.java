@@ -69,7 +69,7 @@ final class ManageScreen extends Screen {
         emptyBox = UI.col(a);
         ((LinearLayout) emptyBox).setGravity(Gravity.CENTER);
         ((LinearLayout) emptyBox).setPadding(UI.dp(UI.EDGE), 0, UI.dp(UI.EDGE), 0);
-        ((LinearLayout) emptyBox).addView(UI.icon(a, R.drawable.art_empty, Pal.dim, 50));
+        ((LinearLayout) emptyBox).addView(UI.icon(a, Ic.EMPTY, Pal.dim, 50));
         empty = UI.tv(a, "", UI.TS_ROW, Pal.dim);
         empty.setTypeface(null, android.graphics.Typeface.BOLD);
         empty.setGravity(Gravity.CENTER);
@@ -118,7 +118,7 @@ final class ManageScreen extends Screen {
             t.addView(nn);
         }
         row.addView(t, UI.lpw());
-        if (mode == RENAMED) row.addView(glyph(R.drawable.ic_edit, S.act_rename, v -> a.rename(x, this::refresh)), UI.lp(UI.dp(48), UI.dp(48)));
+        if (mode == RENAMED) row.addView(glyph(Ic.EDIT, S.act_rename, v -> a.rename(x, this::refresh)), UI.lp(UI.dp(48), UI.dp(48)));
         View c = glyph(Ic.X, S.cd_remove, v -> remove(x));
         row.addView(c, UI.lp(UI.dp(48), UI.dp(48)));
         ((LinearLayout.LayoutParams) c.getLayoutParams()).setMarginEnd(-UI.dp(12));

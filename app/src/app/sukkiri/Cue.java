@@ -33,7 +33,7 @@ final class Cue extends View {
 
     Cue(Context c, int res) {
         super(c);
-        arrow = c.getResources().getDrawable(res).mutate();
+        arrow = new Ic(res);
         p.setStrokeCap(Paint.Cap.ROUND);
         p.setStrokeWidth(UI.dp(2));
     }

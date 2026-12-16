@@ -140,7 +140,7 @@ final class HomeView extends FrameLayout {
 
         LinearLayout h = UI.col(a);
         h.setGravity(Gravity.END);
-        cue = new Cue(a, R.drawable.art_swipe);
+        cue = new Cue(a, Ic.SWIPE);
         cue.setContentDescription(S.g(S.hint_title));
         h.addView(cue);
         TextView ht = UI.tv(a, S.g(S.hint_title), UI.TS_HINT, Pal.fg);
