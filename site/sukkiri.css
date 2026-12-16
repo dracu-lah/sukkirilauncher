@@ -90,15 +90,14 @@ section{padding:var(--sp2) 0}
 .sheet .item{background:none;border-radius:0;border-top:var(--line) solid var(--field)}
 .sheet .item:first-child{border-top:0}
 
-/* Poster hero: tilted card grid, split background, one circle (all CSS, no motion) */
-.poster{position:relative;overflow:hidden;container-type:inline-size;aspect-ratio:1/1.05;border-radius:var(--r-sheet);background:linear-gradient(120deg,var(--bg) 0 50%,var(--text) 50%);border:var(--line) solid var(--track)}
-.poster::before{content:"";position:absolute;width:62cqw;height:62cqw;left:-14cqw;top:42cqw;border-radius:50%;background:#fff;mix-blend-mode:difference}
-.pg{position:absolute;left:58%;top:56%;display:flex;gap:3cqw;transform:translate(-50%,-50%) rotate(-30deg)}
-.pcol{display:flex;flex-direction:column;gap:3cqw;width:36cqw}
-.pcol:nth-child(1){margin-top:-12cqw}.pcol:nth-child(2){margin-top:14cqw}
-.pc{margin:0;aspect-ratio:5/7;overflow:hidden;border-radius:4.5cqw;border:2px solid #8a8a8a;background:#000}
+/* Poster hero: tilted card grid on the night-sky art, like the og image (all CSS, no motion) */
+.poster{position:relative;overflow:hidden;container-type:inline-size;aspect-ratio:1/1.05;border-radius:var(--r-sheet);padding:0;background:radial-gradient(ellipse 55% 45% at 0% 100%,rgba(5,8,15,.8),rgba(5,8,15,0)),linear-gradient(90deg,rgba(5,8,15,.72) 0%,rgba(5,8,15,.35) 38%,rgba(5,8,15,0) 60%),#05080f url(img/night-sky.png) center/cover no-repeat;border:var(--line) solid #3a3a3a}
+.pg{position:absolute;left:62%;top:54%;display:flex;gap:4cqw;transform:translate(-50%,-50%) rotate(-30deg)}
+.pcol{display:flex;flex-direction:column;gap:4cqw;width:38cqw;flex:none}
+.pcol:nth-child(1){margin-top:-14cqw}.pcol:nth-child(2){margin-top:10cqw}
+.pc{margin:0;aspect-ratio:5/7;overflow:hidden;border-radius:5cqw;border:1px solid #3a3a3a;background:#000}
 .pc img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
-@media(min-width:600px) and (max-width:1023px){.poster{aspect-ratio:16/10}.pg{left:66%;top:50%}.pcol{width:26cqw}.pcol:nth-child(1){margin-top:-8cqw}.pcol:nth-child(2){margin-top:8cqw}.poster::before{width:46cqw;height:46cqw;left:-10cqw;top:24cqw}}
+@media(min-width:600px) and (max-width:1023px){.poster{aspect-ratio:16/9}.pg{left:68%;top:50%}.pcol{width:27cqw}.pcol:nth-child(1){margin-top:-10cqw}.pcol:nth-child(2){margin-top:6cqw}}
 /* Screenshots */
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
 .shot{margin:0;background:var(--surf);border-radius:var(--r-card);padding:var(--sp2);display:flex;flex-direction:column;gap:var(--sp1)}
@@ -243,3 +242,6 @@ td,th{vertical-align:middle}
 .cta .row{align-items:center}
 .row:has(.gp){align-items:center;gap:var(--sp2)}
 
+
+@media(max-width:599px){.hero>div:first-child{text-align:center}.hero .lead{margin-left:auto;margin-right:auto}.hero .row{justify-content:center}.hero h1{font-size:clamp(26px,8.4vw,40px);text-wrap:balance}}
+@media(min-width:1024px){.hero h1{font-size:clamp(40px,4.1vw,56px)}}
