@@ -202,12 +202,15 @@ final class BottomSheet extends FrameLayout {
         ins();
         scrim.setAlpha(0);
         scrim.animate().alpha(1).setDuration(UI.dur(220)).start();
-        panel.setVisibility(INVISIBLE);
-        panel.post(() -> {
-            panel.setTranslationY(panel.getHeight());
-            panel.setVisibility(VISIBLE);
-            panel.animate().translationY(0).setDuration(UI.dur(220))
-                    .setInterpolator(new android.view.animation.DecelerateInterpolator()).start();
+        // Size the panel before its first draw so the slide starts on the first frame.
+        panel.getViewTreeObserver().addOnPreDrawListener(new android.view.ViewTreeObserver.OnPreDrawListener() {
+            @Override public boolean onPreDraw() {
+                panel.getViewTreeObserver().removeOnPreDrawListener(this);
+                panel.setTranslationY(panel.getHeight());
+                panel.animate().translationY(0).setDuration(UI.dur(220))
+                        .setInterpolator(new android.view.animation.DecelerateInterpolator()).start();
+                return true;
+            }
         });
         return this;
     }
