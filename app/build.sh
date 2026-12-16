@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# Sukkiri script build: aapt2 + javac + d8 + zipalign + apksigner. No Gradle.
+set -euo pipefail
+cd "$(dirname "$0")"
+SDK="${ANDROID_SDK_ROOT:-$HOME/Android/Sdk}"
+BT="$SDK/build-tools/$(ls "$SDK/build-tools" | sort -V | tail -1)"
+JAR="$SDK/platforms/android-36/android.jar"
+KS="${SUKKIRI_KEYSTORE:-build/debug.keystore}"
+KPASS="${SUKKIRI_KS_PASS:-android}"
+KALIAS="${SUKKIRI_KS_ALIAS:-debug}"
+# Version comes from the single VERSION file at the repo root.
+VERSION_NAME="$(sed -n 's/^VERSION_NAME=//p' ../VERSION)"
+VERSION_CODE="$(sed -n 's/^VERSION_CODE=//p' ../VERSION)"
+[ -n "$VERSION_NAME" ] && [ -n "$VERSION_CODE" ] || { echo "VERSION file is missing VERSION_NAME or VERSION_CODE" >&2; exit 1; }
+B=build
+OUT=sukkiri.apk
+rm -rf $B/gen $B/classes $B/dex $B/res.zip $B/base.apk $B/unsigned.apk $B/aligned.apk $B/rules.pro $B/extra.pro
+mkdir -p $B/gen $B/classes $B/dex
+
+"$BT/aapt2" compile --dir res -o $B/res.zip
+"$BT/aapt2" link -I "$JAR" --manifest AndroidManifest.xml --java $B/gen \
+  --min-sdk-version 21 --target-sdk-version 36 --version-code "$VERSION_CODE" --version-name "$VERSION_NAME" \
+  --proguard $B/rules.pro --no-auto-version -o $B/base.apk $B/res.zip
+
+javac -Xlint:-options -XDstringConcat=inline -source 8 -target 8 -g:none -bootclasspath "$JAR:$BT/core-lambda-stubs.jar" \
+  -d $B/classes $(find src $B/gen -name '*.java')
+
+printf '%s\n' '-allowaccessmodification' "-repackageclasses ''" '-overloadaggressively' > $B/extra.pro
+# R8 ships inside d8.jar: shrink and optimize with no extra dependency. Resource shrinking needs Gradle, so it is not done.
+java -cp "$BT/lib/d8.jar" com.android.tools.r8.R8 --release --min-api 21 --lib "$JAR" --pg-conf $B/rules.pro --pg-conf $B/extra.pro \
+  --output $B/dex $(find $B/classes -name '*.class')
+
+"$BT/aapt2" optimize --collapse-resource-names --shorten-resource-paths -o $B/opt.apk $B/base.apk
+cp $B/opt.apk $B/unsigned.apk
+touch -d '2026-01-01 00:00:00' $B/dex/classes.dex
+(cd $B/dex && zip -q -X -j ../unsigned.apk classes.dex)
+"$BT/zipalign" -f -p 4 $B/unsigned.apk $B/aligned.apk
+
+# A missing keystore is only auto-created for the local debug default; a custom keystore must exist.
+if [ ! -f "$KS" ]; then
+  [ "$KS" = "build/debug.keystore" ] || { echo "Keystore not found: $KS" >&2; exit 1; }
+  keytool -genkeypair -keystore "$KS" -storepass "$KPASS" -keypass "$KPASS" \
+  -alias debug -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Sukkiri Debug"
+fi
+"$BT/apksigner" sign --ks "$KS" --ks-pass "pass:$KPASS" --ks-key-alias "$KALIAS" --key-pass "pass:${SUKKIRI_KEY_PASS:-$KPASS}" \
+  --min-sdk-version 21 --out $B/$OUT $B/aligned.apk
+"$BT/apksigner" verify $B/$OUT
+ls -l $B/$OUT | awk '{print "APK bytes:", $5}'

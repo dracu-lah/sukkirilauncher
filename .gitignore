@@ -1,0 +1,20 @@
+# build output, keystores, local notes
+app/build/
+*.apk
+*.aab
+*.idsig
+*.keystore
+*.jks
+.env*
+local.properties
+# local working notes
+# local-only material
+apk/
+shots/
+tools/
+# dev scratch
+design/icon-check/
+graphify-out/
+.claude/
+PLAY-STORE-READINESS.md
+__pycache__/

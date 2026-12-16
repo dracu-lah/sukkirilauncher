@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "device": "23049PCD8I",
+    "android": "17",
+    "date": "2026-12-16"
+  },
+  "launchers": {
+    "sukkiri": {
+      "name": "Sukkiri",
+      "pss_mb": 18.6,
+      "pss_launch_mb": 18.8,
+      "apk_kb": 86,
+      "installed_mb": 0.1,
+      "cold_ms": 108,
+      "licence": "GPL-3.0-or-later",
+      "internet": "No",
+      "trackers": "0",
+      "version": "—"
+    },
+    "olauncher": {
+      "name": "Olauncher",
+      "pss_mb": 27.9,
+      "pss_launch_mb": 25.3,
+      "apk_kb": 2423,
+      "installed_mb": 2.4,
+      "cold_ms": 159,
+      "licence": "GPL-3.0-only",
+      "internet": "Yes",
+      "trackers": "0",
+      "version": "v6.10.27"
+    },
+    "kiss": {
+      "name": "KISS launcher",
+      "pss_mb": 26.8,
+      "pss_launch_mb": 21.9,
+      "apk_kb": 2872,
+      "installed_mb": 2.8,
+      "cold_ms": 212,
+      "licence": "GPL-3.0-only",
+      "internet": "No",
+      "trackers": "0",
+      "version": "3.30.1"
+    },
+    "ulauncher": {
+      "name": "µLauncher",
+      "pss_mb": 41.2,
+      "pss_launch_mb": 38.0,
+      "apk_kb": 4032,
+      "installed_mb": 3.9,
+      "cold_ms": 239,
+      "licence": "MIT",
+      "internet": "No",
+      "trackers": "0",
+      "version": "0.2.13"
+    },
+    "kvaesitso": {
+      "name": "Kvaesitso",
+      "pss_mb": 76.1,
+      "pss_launch_mb": 72.7,
+      "apk_kb": 13861,
+      "installed_mb": 13.6,
+      "cold_ms": 146,
+      "licence": "GPL-3.0-or-later",
+      "internet": "Yes",
+      "trackers": "0",
+      "version": "1.42.0-fdroid"
+    },
+    "unlauncher": {
+      "name": "Unlauncher",
+      "pss_mb": 25.3,
+      "pss_launch_mb": 22.3,
+      "apk_kb": 1931,
+      "installed_mb": 1.9,
+      "cold_ms": 186,
+      "licence": "MIT",
+      "internet": "No",
+      "trackers": "0",
+      "version": "2.1.1"
+    }
+  }
+}

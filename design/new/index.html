@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sukkiri new icon concepts</title>
+<style>
+:root{color-scheme:light dark;--bg:#fafafa;--fg:#1b1b1b;--card:#fff}
+:root[data-t=dark]{--bg:#121212;--fg:#eee;--card:#1e1e1e;color-scheme:dark}
+:root[data-t=light]{--bg:#fafafa;--fg:#1b1b1b;--card:#fff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-t=light]){--bg:#121212;--fg:#eee;--card:#1e1e1e}}
+body{margin:0;padding:24px;background:var(--bg);color:var(--fg);font:15px system-ui,sans-serif}
+h1{font-size:20px}h2{margin:0 0 10px;font-size:17px}small{opacity:.6;font-weight:400}
+button{font:inherit;padding:4px 12px}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:16px}
+article{background:var(--card);border-radius:16px;padding:16px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.m{width:84px;height:84px;overflow:hidden;flex:none}.m img{width:100%;height:100%;display:block}
+.circle{border-radius:50%}.squircle{border-radius:30%}
+.mono{background:#c8d8f0}.mi{opacity:.85}
+.raw{border-radius:8px;position:relative}
+.safe::after{content:"";position:absolute;inset:18.5%;border:1px dashed #f06;pointer-events:none}
+p{margin:12px 0 0}
+</style></head><body><h1>Sukkiri: 6 new icon concepts, best first</h1>
+<p><button onclick="var r=document.documentElement;r.dataset.t=r.dataset.t=='dark'?'light':'dark'">Toggle light/dark</button> Columns: circle mask, squircle mask, themed monochrome, foreground layer with safe zone (66/108).</p>
+<main><article><h2>#1 <small>01-wipe</small></h2><div class="row">
+<div class="m circle"><img src="01-wipe.svg" alt=""></div><div class="m squircle"><img src="01-wipe.svg" alt=""></div>
+<div class="m circle mono"><img class="mi" src="01-wipe-monochrome.svg" alt=""></div>
+<div class="m raw safe"><img src="01-wipe-foreground.svg" alt="" style="background:#0f4c5c"></div></div>
+<p>Swipe over a smudge: a thumb-wide stroke leaves clean glass; the dot is the fingertip.</p></article><article><h2>#2 <small>04-enso-swipe</small></h2><div class="row">
+<div class="m circle"><img src="04-enso-swipe.svg" alt=""></div><div class="m squircle"><img src="04-enso-swipe.svg" alt=""></div>
+<div class="m circle mono"><img class="mi" src="04-enso-swipe-monochrome.svg" alt=""></div>
+<div class="m raw safe"><img src="04-enso-swipe-foreground.svg" alt="" style="background:#1f7a5a"></div></div>
+<p>One stroke that is both ink brush (thick to thin tail) and screen swipe (touch ring at the start).</p></article><article><h2>#3 <small>03-kanji-wiped</small></h2><div class="row">
+<div class="m circle"><img src="03-kanji-wiped.svg" alt=""></div><div class="m squircle"><img src="03-kanji-wiped.svg" alt=""></div>
+<div class="m circle mono"><img class="mi" src="03-kanji-wiped-monochrome.svg" alt=""></div>
+<div class="m raw safe"><img src="03-kanji-wiped-foreground.svg" alt="" style="background:#f2efe9"></div></div>
+<p>The kanji 清 (clear) with a wiped stripe through it: meaning and gesture in one.</p></article><article><h2>#4 <small>02-dots-line</small></h2><div class="row">
+<div class="m circle"><img src="02-dots-line.svg" alt=""></div><div class="m squircle"><img src="02-dots-line.svg" alt=""></div>
+<div class="m circle mono"><img class="mi" src="02-dots-line-monochrome.svg" alt=""></div>
+<div class="m raw safe"><img src="02-dots-line-foreground.svg" alt="" style="background:#2d2a4a"></div></div>
+<p>A scatter of clutter dots pulled into one clean line: tidy screen, one thing to do.</p></article><article><h2>#5 <small>06-fog-sun</small></h2><div class="row">
+<div class="m circle"><img src="06-fog-sun.svg" alt=""></div><div class="m squircle"><img src="06-fog-sun.svg" alt=""></div>
+<div class="m circle mono"><img class="mi" src="06-fog-sun-monochrome.svg" alt=""></div>
+<div class="m raw safe"><img src="06-fog-sun-foreground.svg" alt="" style="background:#ffb48a"></div></div>
+<p>Sun slowly clearing from fog bands, the morning feeling of すっきり. Circle plus stripes is a common sunset motif.</p></article><article><h2>#6 <small>05-calm-lines</small></h2><div class="row">
+<div class="m circle"><img src="05-calm-lines.svg" alt=""></div><div class="m squircle"><img src="05-calm-lines.svg" alt=""></div>
+<div class="m circle mono"><img class="mi" src="05-calm-lines-monochrome.svg" alt=""></div>
+<div class="m raw safe"><img src="05-calm-lines-foreground.svg" alt="" style="background:#111827"></div></div>
+<p>Wavy noise settling into a flat line: calm after the clutter. Reads a little like a water icon.</p></article></main></body></html>

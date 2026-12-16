@@ -1,0 +1,138 @@
+// Sukkiri
+// Copyright (C) 2026 Nevil Krishna K
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// This file is part of Sukkiri. Sukkiri is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by the Free Software
+// Foundation, either version 3 of the License, or (at your option) any later version. It is
+// distributed WITHOUT ANY WARRANTY. See the LICENSE file or <https://www.gnu.org/licenses/>.
+package app.sukkiri;
+
+import android.app.AppOpsManager;
+import android.app.Activity;
+import android.app.admin.DevicePolicyManager;
+import android.app.role.RoleManager;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ResolveInfo;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Process;
+import android.provider.Settings;
+
+final class Sys {
+    static boolean homeHeld(Context c) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            RoleManager rm = c.getSystemService(RoleManager.class);
+            return rm != null && rm.isRoleHeld(RoleManager.ROLE_HOME);
+        }
+        ResolveInfo ri = c.getPackageManager().resolveActivity(
+                new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), 0);
+        return ri != null && c.getPackageName().equals(ri.activityInfo.packageName);
+    }
+
+    static void askHome(Activity a) {
+        try {
+            if (Build.VERSION.SDK_INT >= 29) {
+                RoleManager rm = a.getSystemService(RoleManager.class);
+                a.startActivityForResult(rm.createRequestRoleIntent(RoleManager.ROLE_HOME), 9);
+            } else {
+                a.startActivity(new Intent(Settings.ACTION_HOME_SETTINGS));
+            }
+        } catch (Exception e) {
+            try { a.startActivity(new Intent(Settings.ACTION_SETTINGS)); } catch (Exception ignored) { }
+        }
+    }
+
+    @SuppressWarnings("deprecation")
+    static boolean usageOk(Context c) {
+        AppOpsManager o = (AppOpsManager) c.getSystemService(Context.APP_OPS_SERVICE);
+        int m = Build.VERSION.SDK_INT >= 29
+                ? o.unsafeCheckOpNoThrow("android:get_usage_stats", Process.myUid(), c.getPackageName())
+                : o.checkOpNoThrow("android:get_usage_stats", Process.myUid(), c.getPackageName());
+        return m == AppOpsManager.MODE_ALLOWED;
+    }
+
+    static ComponentName admin(Context c) { return new ComponentName(c, AdminReceiver.class); }
+
+    static boolean adminOk(Context c) {
+        DevicePolicyManager d = (DevicePolicyManager) c.getSystemService(Context.DEVICE_POLICY_SERVICE);
+        return d.isAdminActive(admin(c));
+    }
+
+    static void open(Activity a, String action) {
+        try { a.startActivity(new Intent(action)); } catch (Exception ignored) { }
+    }
+
+    static void appInfo(Activity a, String pkg) {
+        try {
+            a.startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + pkg)));
+        } catch (Exception ignored) { }
+    }
+
+    static void appInfo(Activity a, App x) {
+        if (x.user == null) { appInfo(a, x.cn.getPackageName()); return; }
+        try {
+            ((android.content.pm.LauncherApps) a.getSystemService(Context.LAUNCHER_APPS_SERVICE))
+                    .startAppDetailsActivity(x.cn, x.user, null, null);
+        } catch (Exception ignored) { }
+    }
+
+    /** Escape hatch: open another home app, or the home settings. */
+    static void otherHome(Activity a) {
+        try {
+            Intent h = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME);
+            for (ResolveInfo ri : a.getPackageManager().queryIntentActivities(h, 0)) {
+                if (ri.activityInfo.packageName.equals(a.getPackageName())) continue;
+                a.startActivity(new Intent(h).setComponent(new ComponentName(ri.activityInfo.packageName, ri.activityInfo.name))
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                return;
+            }
+        } catch (Exception ignored) { }
+        try { a.startActivity(new Intent(Settings.ACTION_HOME_SETTINGS)); return; } catch (Exception ignored) { }
+        try { a.startActivity(new Intent(Settings.ACTION_SETTINGS)); } catch (Exception ignored) { }
+    }
+
+    static void askAdmin(Activity a) {
+        Intent i = new Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN)
+                .putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, admin(a));
+        try { a.startActivity(i); } catch (Exception ignored) { }
+    }
+
+    static boolean a11yOn(Context c) {
+        String s = Settings.Secure.getString(c.getContentResolver(), Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
+        return s != null && s.contains(new ComponentName(c, LockService.class).flattenToString());
+    }
+
+    /** Explains the accessibility lock, then opens Accessibility settings. */
+    static void needA11y(MainActivity a) {
+        new BottomSheet(a).title(R.string.a11y_title).msg(a.getString(R.string.a11y_msg))
+                .buttons(new CharSequence[] {a.getString(R.string.not_now), a.getString(R.string.need_go)},
+                        new Runnable[] {null, () -> open(a, Settings.ACTION_ACCESSIBILITY_SETTINGS)}).show();
+    }
+
+    static void lock(MainActivity a, boolean gesture) {
+        if (LockService.lock()) return;
+        if (adminOk(a)) {
+            try { ((DevicePolicyManager) a.getSystemService(Context.DEVICE_POLICY_SERVICE)).lockNow(); return; } catch (Exception ignored) { }
+        }
+        needAdmin(a, gesture);
+    }
+
+    /** Opens the notification shade through StatusBarManager (EXPAND_STATUS_BAR, a normal permission). Does nothing if the system refuses. */
+    static void shade(MainActivity a, boolean gesture) {
+        try {
+            Object sb = a.getSystemService("statusbar");
+            Class.forName("android.app.StatusBarManager").getMethod("expandNotificationsPanel").invoke(sb);
+        } catch (Throwable ignored) { }
+    }
+
+    /** Explains the device admin switch in a sheet. A gesture respects "Don't ask again"; a menu tap always explains. */
+    static void needAdmin(MainActivity a, boolean gesture) {
+        if (gesture && Prefs.b(Prefs.NO_LOCK, false)) return;
+        new BottomSheet(a).title(R.string.need_title).msg(a.getString(R.string.need_lock))
+                .buttons(new CharSequence[] {a.getString(R.string.dont_ask), a.getString(R.string.not_now), a.getString(R.string.need_go)},
+                        new Runnable[] {() -> Prefs.put(Prefs.NO_LOCK, true), null, () -> askAdmin(a)}).show();
+    }
+}

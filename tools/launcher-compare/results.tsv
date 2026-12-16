@@ -1,0 +1,7 @@
+slug	package	pss_kb_1	pss_kb_2	pss_kb_3	pss_kb_median	cold_start_ms_am	cold_start_ms_wall	pss_kb_launch	installed_kb	apk_bytes	device	android	sdk	date
+kiss	fr.neamar.kiss	29530	27418	27418	27418	212	278	22455	2880	2941248	23049PCD8I	17	37	2026-12-16
+kvaesitso	de.mm20.launcher2.release	95995	77864	77900	77900	146	231	74414	13883	14194026	23049PCD8I	17	37	2026-12-16
+olauncher	app.olauncher	28690	28566	28566	28566	159	249	25878	2428	2481163	23049PCD8I	17	37	2026-12-16
+sukkiri	app.sukkiri	19297	19025	19029	19029	108	196	19236	85	87828	23049PCD8I	17	37	2026-12-16
+ulauncher	de.jrpie.android.launcher	46179	42216	41409	42216	239	324	38904	4044	4128789	23049PCD8I	17	37	2026-12-16
+unlauncher	com.jkuester.unlauncher	28603	25843	25879	25879	186	271	22868	1936	1977026	23049PCD8I	17	37	2026-12-16

@@ -1,0 +1,404 @@
+// Sukkiri
+// Copyright (C) 2026 Nevil Krishna K
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// This file is part of Sukkiri. Sukkiri is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by the Free Software
+// Foundation, either version 3 of the License, or (at your option) any later version. It is
+// distributed WITHOUT ANY WARRANTY. See the LICENSE file or <https://www.gnu.org/licenses/>.
+package app.sukkiri;
+
+import android.app.Activity;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.View;
+import android.view.Window;
+import android.view.WindowInsetsController;
+import android.widget.EditText;
+import android.widget.FrameLayout;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.util.ArrayList;
+
+public class MainActivity extends Activity {
+    static String reopen;
+    FrameLayout root;
+    BottomSheet sheet;
+    Pager pager;
+    HomeView home;
+    AppListView apps;
+    final ArrayList<Screen> stack = new ArrayList<>();
+    Runnable authOk;
+    BroadcastReceiver pkgRx;
+
+    @Override protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        Prefs.init(this);
+        Crash.install();
+        try {
+            if (Crash.loop()) throw new IllegalStateException("crash loop");
+            build();
+        } catch (Throwable t) {
+            Crash.log(t);
+            home = null;
+            safe();
+        }
+    }
+
+    /** Plain screen that never depends on the rest of the app, so the user is not trapped. */
+    void safe() {
+        android.widget.LinearLayout l = new android.widget.LinearLayout(this);
+        l.setOrientation(android.widget.LinearLayout.VERTICAL);
+        l.setGravity(android.view.Gravity.CENTER);
+        float dn = getResources().getDisplayMetrics().density;
+        l.setPadding(Math.round(16 * dn), Math.round(16 * dn), Math.round(16 * dn), Math.round(16 * dn));
+        l.setBackgroundColor(0xFF202020);
+        android.widget.TextView t = new android.widget.TextView(this);
+        t.setText(R.string.safe_msg);
+        t.setTextColor(0xFFFFFFFF);
+        t.setTextSize(18);
+        l.addView(t);
+        String st = Prefs.p.getString("crash_s", null);
+        if (st != null) {
+            android.widget.TextView d = new android.widget.TextView(this);
+            d.setText(st);
+            d.setTextColor(0xFFBBBBBB);
+            d.setTextSize(10);
+            l.addView(d);
+        }
+        String[] n = {getString(R.string.safe_other), getString(R.string.safe_retry)};
+        for (int i = 0; i < 2; i++) {
+            final int k = i;
+            android.widget.Button bt = new android.widget.Button(this);
+            bt.setText(n[i]);
+            bt.setMinHeight(Math.round(48 * dn));
+            bt.setStateListAnimator(null); // no elevation shadow
+            UI.clk(bt, v -> { if (k == 0) Sys.otherHome(this); else { Crash.clear(); recreate(); } });
+            l.addView(bt);
+        }
+        setContentView(l);
+    }
+
+    void build() {
+        if (Build.VERSION.SDK_INT < 28) {
+            getPackageManager().setComponentEnabledSetting(Sys.admin(this),
+                    android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_ENABLED, android.content.pm.PackageManager.DONT_KILL_APP);
+        }
+        Pal.load(this);
+        UI.init(this);
+        cfgKey = key(getResources().getConfiguration());
+        root = new FrameLayout(this);
+        getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Pal.bg));
+        setContentView(root);
+        chrome();
+        root.setOnApplyWindowInsetsListener((v, w) -> { Ins.set(w, this); insAll(); return w; });
+        pager = new Pager(this);
+        home = new HomeView(this);
+        pager.init(home);
+        root.addView(pager, -1, -1);
+        if (Build.VERSION.SDK_INT >= 33) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(0, this::back);
+        }
+        if (reopen != null) {
+            push(new SettingsScreen(this));
+            if (reopen.equals("theme")) push(new ThemeScreen(this));
+            reopen = null;
+        } else if (!Prefs.b(Prefs.SETUP, false)) {
+            Prefs.put(Prefs.SETUP, true);
+            push(new SetupScreen(this));
+        }
+        android.os.Looper.myQueue().addIdleHandler(() -> { reloadApps(); return false; });
+        root.postDelayed(Crash::clear, 5000);
+    }
+
+    @SuppressWarnings("deprecation")
+    void chrome() {
+        Window w = getWindow();
+        boolean light = !Pal.dark;
+        w.setStatusBarColor(0);
+        w.setNavigationBarColor(0);
+        if (Build.VERSION.SDK_INT >= 29) w.setNavigationBarContrastEnforced(false);
+        if (Build.VERSION.SDK_INT >= 30) {
+            w.setDecorFitsSystemWindows(false);
+            WindowInsetsController c = w.getInsetsController();
+            int m = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+            c.setSystemBarsAppearance(light ? m : 0, m);
+            if (Prefs.b(Prefs.STATUS_BAR, false)) c.show(android.view.WindowInsets.Type.statusBars());
+            else {
+                c.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                c.hide(android.view.WindowInsets.Type.statusBars());
+            }
+        } else {
+            int f = View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                    | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION;
+            if (light && Build.VERSION.SDK_INT >= 23) f |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+            if (light && Build.VERSION.SDK_INT >= 26) f |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+            if (!Prefs.b(Prefs.STATUS_BAR, false)) f |= View.SYSTEM_UI_FLAG_FULLSCREEN;
+            w.getDecorView().setSystemUiVisibility(f);
+        }
+    }
+
+    /** Density, font scale or size class changed live: rebuild so dp and sp stay consistent. */
+    @Override public void onConfigurationChanged(android.content.res.Configuration c) {
+        super.onConfigurationChanged(c);
+        if (cfgKey == 0) return;
+        long k = key(c);
+        if (k == cfgKey) { if (root != null) root.requestApplyInsets(); return; }
+        cfgKey = k;
+        if (!stack.isEmpty()) reopen = "settings";
+        recreate();
+    }
+
+    long cfgKey;
+
+    static long key(android.content.res.Configuration c) {
+        return c.densityDpi * 31L + Math.round(c.fontScale * 100) * 100003L + c.smallestScreenWidthDp * 7L
+                + (c.screenWidthDp >= 600 ? 1 : 0);
+    }
+
+    @Override public void onTrimMemory(int level) {
+        super.onTrimMemory(level);
+        if (level < TRIM_MEMORY_UI_HIDDEN) return;
+        Apps.cache.evictAll();
+        Apps.used = new java.util.HashMap<>();
+        Apps.usedText = new java.util.HashMap<>();
+        Apps.usedAt = 0;
+        if (pager == null || pager.apps == null) return;
+        if (pager.open) pager.apps.release();
+        else pager.drop();
+    }
+
+    void appsReload() { if (apps != null) apps.reload(); }
+    void appsPlace() { if (apps != null) apps.place(); }
+
+    void insAll() {
+        if (home == null) return;
+        home.ins();
+        if (apps != null) apps.ins();
+        for (Screen s : stack) s.ins();
+        if (sheet != null) sheet.ins();
+    }
+
+    @Override protected void onStart() {
+        super.onStart();
+        if (home == null) return;
+        IntentFilter f = new IntentFilter();
+        f.addAction(Intent.ACTION_PACKAGE_ADDED);
+        f.addAction(Intent.ACTION_PACKAGE_REMOVED);
+        f.addAction(Intent.ACTION_PACKAGE_CHANGED);
+        f.addDataScheme("package");
+        pkgRx = new BroadcastReceiver() {
+            @Override public void onReceive(Context c, Intent i) { Apps.dirty = true; reloadApps(); }
+        };
+        registerReceiver(pkgRx, f);
+        IntentFilter pf = new IntentFilter();
+        pf.addAction(Intent.ACTION_MANAGED_PROFILE_ADDED);
+        pf.addAction(Intent.ACTION_MANAGED_PROFILE_REMOVED);
+        pf.addAction(Intent.ACTION_MANAGED_PROFILE_AVAILABLE);
+        pf.addAction(Intent.ACTION_MANAGED_PROFILE_UNAVAILABLE);
+        registerReceiver(pkgRx, pf);
+        missedChanges();
+        if (Apps.dirty && Apps.all != null) reloadApps();
+        if (apps != null && !apps.loaded && pager.open) apps.reload();
+        home.start();
+    }
+
+    private static int pkgSeq = -1, profiles = -1;
+
+    /** Installs, updates and removals while the receivers were off (the launcher was stopped) mark the list stale. */
+    private void missedChanges() {
+        int n = ((android.os.UserManager) getSystemService(Context.USER_SERVICE)).getUserProfiles().size();
+        if (profiles >= 0 && n != profiles) Apps.dirty = true;
+        profiles = n;
+        if (Build.VERSION.SDK_INT < 26) return;
+        try {
+            android.content.pm.ChangedPackages cp = getPackageManager().getChangedPackages(Math.max(pkgSeq, 0));
+            if (cp != null && pkgSeq >= 0) Apps.dirty = true;
+            pkgSeq = cp == null ? Math.max(pkgSeq, 0) : cp.getSequenceNumber();
+        } catch (RuntimeException ignored) { Apps.dirty = true; }
+    }
+
+    @Override protected void onStop() {
+        super.onStop();
+        if (home == null) return;
+        home.stop();
+        try { unregisterReceiver(pkgRx); } catch (Exception ignored) { }
+        if (Build.VERSION.SDK_INT < 26) Apps.dirty = true;
+        if (!Prefs.b(Prefs.BIO, true) || !Lock.secure(this)) return;
+        for (boolean f = true; f; ) {
+            f = false;
+            for (Screen s : stack) {
+                if (s instanceof ManageScreen && (((ManageScreen) s).mode == ManageScreen.HIDDEN || ((ManageScreen) s).mode == ManageScreen.PICK_HIDDEN)) {
+                    while (!stack.isEmpty()) { Screen t = stack.get(stack.size() - 1); pop(false); if (t == s) break; }
+                    f = true; break;
+                }
+            }
+        }
+    }
+
+    private boolean resumed;
+
+    @Override protected void onResume() {
+        super.onResume();
+        if (root != null && resumed) chrome();
+        resumed = true;
+        if (home != null && !stack.isEmpty()) stack.get(stack.size() - 1).refresh();
+    }
+
+    void reloadApps() {
+        if (home == null) return;
+        Apps.load(this, () -> {
+            if (apps != null && apps.loaded) apps.reload();
+            home.rebuildList();
+        });
+    }
+
+    @Override protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        if (home != null && ((i.getFlags() & Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED) != 0 || Intent.ACTION_MAIN.equals(i.getAction()))) {
+            while (!stack.isEmpty()) pop(false);
+            if (pager.open) pager.set(false, false);
+        }
+    }
+
+    @Override public void onBackPressed() { back(); }
+
+    /** Back never leaves the launcher: it closes a page or the app list and otherwise does nothing. */
+    void back() {
+        if (home == null) return;
+        if (sheet != null) sheet.dismiss();
+        else if (!stack.isEmpty()) pop(true);
+        else if (pager.open) pager.set(false, true);
+    }
+
+    /** True while a page or sheet sits above Home and the app list. */
+    boolean covered() { return sheet != null || !stack.isEmpty(); }
+
+    /** Re-applies the right-edge exclusion bands after a page or sheet opens or closes. */
+    void edges() {
+        if (home != null) home.edges();
+        if (pager != null && pager.apps != null) pager.apps.idx.edges();
+    }
+
+    void push(Screen s) {
+        stack.add(s);
+        root.addView(s, -1, -1);
+        edges();
+        s.addBottomBack();
+        s.setAlpha(0);
+        s.setTranslationX(UI.rtl() ? -UI.dp(24) : UI.dp(24));
+        s.setLayerType(View.LAYER_TYPE_SOFTWARE, null);
+        s.animate().alpha(1).translationX(0).setDuration(UI.dur(200)).setInterpolator(new android.view.animation.DecelerateInterpolator())
+                .withEndAction(() -> s.setLayerType(View.LAYER_TYPE_NONE, null));
+        pager.hideKeys();
+    }
+
+    void pop(boolean anim) {
+        Screen s = stack.remove(stack.size() - 1);
+        s.closed();
+        edges();
+        if (!stack.isEmpty()) stack.get(stack.size() - 1).refresh();
+        if (!anim || UI.dur(1) == 0 || !s.isAttachedToWindow()) { root.removeView(s); return; }
+        s.animate().cancel();
+        s.setLayerType(View.LAYER_TYPE_SOFTWARE, null);
+        s.animate().alpha(0).translationX(s.getTranslationX() + (UI.rtl() ? -UI.dp(24) : UI.dp(24))).setDuration(UI.dur(160))
+                .setInterpolator(new android.view.animation.AccelerateInterpolator()).withEndAction(() -> root.removeView(s));
+    }
+
+    /** Called after a theme choice: rebuild with new colours and return to the Theme page. */
+    void themeChanged() {
+        reopen = "theme";
+        recreate();
+    }
+
+    void launch(App x) { launch(x, null); }
+
+    /** Opens the app with a clip reveal from the tapped row, as the reference does. The app list stays open, so Back from the app returns to it; only its search is cleared. */
+    void launch(App x, View from) {
+        Prefs.launched(x.key);
+        UI.tick(root);
+        Intent i = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setComponent(x.cn)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
+        android.graphics.Rect src = null;
+        Bundle opts = null;
+        if (from != null && from.isAttachedToWindow()) {
+            int[] at = new int[2];
+            from.getLocationOnScreen(at);
+            src = new android.graphics.Rect(at[0], at[1], at[0] + from.getWidth(), at[1] + from.getHeight());
+            i.setSourceBounds(src);
+            if (UI.dur(1) > 0) opts = android.app.ActivityOptions.makeClipRevealAnimation(from, from.getWidth() / 2, from.getPaddingTop(), 0, 0).toBundle();
+        }
+        try {
+            if (x.user != null) {
+                ((android.content.pm.LauncherApps) getSystemService(LAUNCHER_APPS_SERVICE)).startMainActivity(x.cn, x.user, src, opts);
+            } else startActivity(i, opts);
+            if (pager.open) { pager.hideKeys(); if (apps != null) apps.clearSearch(); }
+        } catch (Exception e) {
+            Apps.dirty = true;
+            reloadApps();
+        }
+    }
+
+    void appMenu(App x) {
+        boolean onHome = Prefs.set(Prefs.HOME).contains(x.key);
+        BottomSheet.list(this, x.label, new CharSequence[] {getString(R.string.act_rename), getString(R.string.act_hide),
+                getString(onHome ? R.string.act_remove_home : R.string.act_add_home),
+                getString(R.string.act_info), getString(R.string.act_uninstall)}, new Runnable[] {
+            () -> rename(x, null),
+            () -> hide(x),
+            () -> { Prefs.toggle(Prefs.HOME, x.key, !onHome); reloadApps(); },
+            () -> Sys.appInfo(this, x),
+            () -> {
+                try {
+                    startActivity(new Intent(Intent.ACTION_DELETE, Uri.parse("package:" + x.cn.getPackageName())));
+                } catch (Exception ignored) { }
+            }});
+    }
+
+    void hide(App x) {
+        Prefs.toggle(Prefs.HIDDEN, x.key, true);
+        reloadApps();
+    }
+
+    void rename(App x, Runnable done) {
+        EditText e = new EditText(this);
+        e.setSingleLine();
+        e.setHint(R.string.rename_hint);
+        e.setTextColor(Pal.fg);
+        e.setHintTextColor(Pal.dim);
+        e.setText(x.label.equals(x.orig) ? "" : x.label);
+        e.setPadding(UI.dp(24), UI.dp(8), UI.dp(24), UI.dp(8));
+        e.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
+        Runnable ok = () -> {
+            String s = e.getText().toString().trim();
+            Prefs.put("r:" + x.key, s.isEmpty() || s.equals(x.orig) ? null : s);
+            Apps.dirty = true;
+            reloadApps();
+            if (done != null) done.run();
+        };
+        BottomSheet b = new BottomSheet(this).title(R.string.rename_title).view(e)
+                .buttons(new CharSequence[] {getString(R.string.cancel), getString(R.string.ok)}, new Runnable[] {null, ok});
+        e.setOnEditorActionListener((v, id, ev) -> { b.dismiss(); ok.run(); return true; });
+        b.show();
+        e.requestFocus();
+        e.postDelayed(() -> ((android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE))
+                .showSoftInput(e, 0), 300);
+    }
+
+    @Override protected void onActivityResult(int req, int res, Intent data) {
+        super.onActivityResult(req, res, data);
+        if (req == 8 && res == RESULT_OK && authOk != null) authOk.run();
+        if (req == 8) authOk = null;
+    }
+}

@@ -1,0 +1,52 @@
+// Sukkiri
+// Copyright (C) 2026 Nevil Krishna K
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// This file is part of Sukkiri. Sukkiri is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by the Free Software
+// Foundation, either version 3 of the License, or (at your option) any later version. It is
+// distributed WITHOUT ANY WARRANTY. See the LICENSE file or <https://www.gnu.org/licenses/>.
+package app.sukkiri;
+
+import android.content.Context;
+
+final class Pal {
+    /** Theme table in res/values/pal.xml (6 rows of 7): bg, surface (sheets), field (sheet dividers), track, text, dim text, card. 0 derives the slot. */
+    static final int W = 7;
+    static boolean dark;
+    static int bg, fg, surf, field, dim, track;
+
+
+    static int mix(int a, int b, float t) {
+        int r = 0xFF000000;
+        for (int s = 0; s < 24; s += 8) r |= Math.round((a >> s & 255) * (1 - t) + (b >> s & 255) * t) << s;
+        return r;
+    }
+
+    static void load(Context c) {
+        int m = Prefs.i(Prefs.THEME, -1);
+        if (m < 0) m = Prefs.i(Prefs.MODE, 0) == 1 ? 1 : 0;
+        int[] all = c.getResources().getIntArray(R.array.pal);
+        if (m < 0 || (m + 1) * W > all.length) m = 0;
+        int[] t = java.util.Arrays.copyOfRange(all, m * W, m * W + W);
+        bg = t[0];
+        surf = t[1];
+        fg = t[4];
+        dark = lum(bg) < 0.4f;
+        // Themes with a 0 slot derive it from bg and text.
+        field = t[2] != 0 ? t[2] : mix(bg, fg, 0.14f);
+        track = t[3] != 0 ? t[3] : mix(bg, fg, 0.22f);
+        dim = t[5] != 0 ? t[5] : mix(fg, bg, 0.22f);
+    }
+
+    static float lum(int c) {
+        float[] v = {(c >> 16 & 255) / 255f, (c >> 8 & 255) / 255f, (c & 255) / 255f};
+        for (int i = 0; i < 3; i++) v[i] = v[i] <= 0.03928f ? v[i] / 12.92f : (float) Math.pow((v[i] + 0.055f) / 1.055f, 2.4);
+        return 0.2126f * v[0] + 0.7152f * v[1] + 0.0722f * v[2];
+    }
+
+    static float ratio(int a, int b) {
+        float x = lum(a), y = lum(b);
+        return (Math.max(x, y) + 0.05f) / (Math.min(x, y) + 0.05f);
+    }
+}

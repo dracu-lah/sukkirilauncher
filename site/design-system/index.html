@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sukkiri design system</title>
+<meta name="description" content="Colour, type, spacing, components and icons of the Sukkiri launcher, taken from its source.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://sukkirilauncher.com/design-system/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sukkiri Launcher">
+<meta property="og:title" content="Sukkiri design system">
+<meta property="og:description" content="Colour, type, spacing, components and icons of the Sukkiri launcher, taken from its source.">
+<meta property="og:url" content="https://sukkirilauncher.com/design-system/">
+<meta property="og:image" content="https://sukkirilauncher.com/img/home.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="2400">
+<meta property="og:image:alt" content="Sukkiri home screen">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Sukkiri design system">
+<meta name="twitter:description" content="Colour, type, spacing, components and icons of the Sukkiri launcher, taken from its source.">
+<meta name="twitter:image" content="https://sukkirilauncher.com/img/home.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sukkiri Launcher","item":"https://sukkirilauncher.com/"},{"@type":"ListItem","position":2,"name":"Design system","item":"https://sukkirilauncher.com/design-system/"}]}</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../sukkiri.css">
+<script src="../theme.js"></script>
+</head>
+<body>
+<!--shell:top-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in">
+<a class="brand" href="../index.html"><img src="../favicon.svg" width="32" height="32" alt=""><span>Sukkiri Launcher</span></a>
+<nav class="mn" aria-label="Site"><a href="../compare/index.html">Compare</a><a href="../guides/launcher-ram-usage.html">Guides</a><a href="../design-system/index.html" aria-current="page">Design system</a><a href="https://github.com/dracu-lah/sukkiri" rel="noopener">GitHub</a></nav>
+<button class="tbtn" type="button" id="theme" aria-label="Colour theme: system" hidden>System</button>
+</div></header>
+<!--/shell:top-->
+<div class="wrap">
+<main id="main">
+<h1>Design system</h1>
+<p class="lead">Every value on this page is read from the app source: <code>res/values/pal.xml</code>, <code>Pal.java</code>, <code>UI.java</code> and the drawables. Screenshots come from the default build.</p>
+
+<section id="themes">
+<h2>Themes</h2>
+<p class="sub">Six themes, one row of seven slots each in <code>pal.xml</code>: bg, surf, field, track, text, dim, card. A slot written <code>0x00000000</code> is derived by <code>Pal.load</code> from bg and text (derived values are marked). A theme is dark when the luminance of bg is below 0.4.</p>
+<div class="grid">
+
+<div class="theme" style="--bg:#000000;--surf:#212121;--field:#363636;--track:#474747;--text:#E2E2E2;--dim:#A0A0A0;--card:#141414;"><h3>Ink</h3><span style="color:var(--dim);font-size:13px">dark, text on bg 15.4:1</span><div class="sheet"><b>Settings</b><small>Hidden apps</small><div class="bar"><i></i></div></div><div class="sw"><span style="--c:#000000"><i></i>bg #000000</span><span style="--c:#212121"><i></i>surf #212121</span><span style="--c:#363636"><i></i>field #363636</span><span style="--c:#474747"><i></i>track #474747</span><span style="--c:#E2E2E2"><i></i>text #E2E2E2</span><span style="--c:#A0A0A0"><i></i>dim #A0A0A0</span><span style="--c:#141414"><i></i>card #141414</span></div></div>
+<div class="theme" style="--bg:#FAF7F0;--surf:#F1ECE0;--field:#E7E1D3;--track:#D8D1C0;--text:#1C1B18;--dim:#66625A;--card:#F1ECE0;"><h3>Paper</h3><span style="color:var(--dim);font-size:13px">light, text on bg 16.1:1</span><div class="sheet"><b>Settings</b><small>Hidden apps</small><div class="bar"><i></i></div></div><div class="sw"><span style="--c:#FAF7F0"><i></i>bg #FAF7F0</span><span style="--c:#F1ECE0"><i></i>surf #F1ECE0</span><span style="--c:#E7E1D3"><i></i>field #E7E1D3</span><span style="--c:#D8D1C0"><i></i>track #D8D1C0</span><span style="--c:#1C1B18"><i></i>text #1C1B18</span><span style="--c:#66625A"><i></i>dim #66625A</span><span style="--c:#F1ECE0"><i></i>card #F1ECE0</span></div></div>
+<div class="theme" style="--bg:#14102B;--surf:#241E48;--field:#322E48;--track:#433F58;--text:#E9E4F7;--dim:#BAB5CA;--card:#1C173A;"><h3>Dusk</h3><span style="color:var(--dim);font-size:13px">dark, text on bg 14.8:1</span><div class="sheet"><b>Settings</b><small>Hidden apps</small><div class="bar"><i></i></div></div><div class="sw"><span style="--c:#14102B"><i></i>bg #14102B</span><span style="--c:#241E48"><i></i>surf #241E48</span><span style="--c:#322E48"><i></i>field #322E48*</span><span style="--c:#433F58"><i></i>track #433F58*</span><span style="--c:#E9E4F7"><i></i>text #E9E4F7</span><span style="--c:#BAB5CA"><i></i>dim #BAB5CA*</span><span style="--c:#1C173A"><i></i>card #1C173A*</span></div></div>
+<div class="theme" style="--bg:#0E140A;--surf:#1C2814;--field:#2D3227;--track:#3E4438;--text:#E8EDDA;--dim:#B8BDAC;--card:#151E0F;"><h3>Moss</h3><span style="color:var(--dim);font-size:13px">dark, text on bg 15.6:1</span><div class="sheet"><b>Settings</b><small>Hidden apps</small><div class="bar"><i></i></div></div><div class="sw"><span style="--c:#0E140A"><i></i>bg #0E140A</span><span style="--c:#1C2814"><i></i>surf #1C2814</span><span style="--c:#2D3227"><i></i>field #2D3227*</span><span style="--c:#3E4438"><i></i>track #3E4438*</span><span style="--c:#E8EDDA"><i></i>text #E8EDDA</span><span style="--c:#B8BDAC"><i></i>dim #B8BDAC*</span><span style="--c:#151E0F"><i></i>card #151E0F*</span></div></div>
+<div class="theme" style="--bg:#EFE3CC;--surf:#DFD0B2;--field:#D3C8B3;--track:#C4B9A4;--text:#2A2316;--dim:#554D3E;--card:#E7DABF;"><h3>Sand</h3><span style="color:var(--dim);font-size:13px">light, text on bg 12.2:1</span><div class="sheet"><b>Settings</b><small>Hidden apps</small><div class="bar"><i></i></div></div><div class="sw"><span style="--c:#EFE3CC"><i></i>bg #EFE3CC</span><span style="--c:#DFD0B2"><i></i>surf #DFD0B2</span><span style="--c:#D3C8B3"><i></i>field #D3C8B3*</span><span style="--c:#C4B9A4"><i></i>track #C4B9A4*</span><span style="--c:#2A2316"><i></i>text #2A2316</span><span style="--c:#554D3E"><i></i>dim #554D3E*</span><span style="--c:#E7DABF"><i></i>card #E7DABF*</span></div></div>
+<div class="theme" style="--bg:#1D130E;--surf:#31221A;--field:#3B312B;--track:#4C413B;--text:#F2E6DB;--dim:#C3B8AE;--card:#271B14;"><h3>Cocoa</h3><span style="color:var(--dim);font-size:13px">dark, text on bg 14.9:1</span><div class="sheet"><b>Settings</b><small>Hidden apps</small><div class="bar"><i></i></div></div><div class="sw"><span style="--c:#1D130E"><i></i>bg #1D130E</span><span style="--c:#31221A"><i></i>surf #31221A</span><span style="--c:#3B312B"><i></i>field #3B312B*</span><span style="--c:#4C413B"><i></i>track #4C413B*</span><span style="--c:#F2E6DB"><i></i>text #F2E6DB</span><span style="--c:#C3B8AE"><i></i>dim #C3B8AE*</span><span style="--c:#271B14"><i></i>card #271B14*</span></div></div>
+</div><p class="src">* derived: field = mix(bg, text, 0.14), track = mix(bg, text, 0.22), dim = mix(text, bg, 0.22), card = mix(bg, surf, 0.5). Source: <code>Pal.java</code>.</p>
+</section>
+<section id="tokens"><h2>Tokens</h2><p class="sub">Constants from <code>UI.java</code> and <code>res/values/dimens.xml</code>. Sizes are dp; type is sp, scaled by the font size setting (75 to 150 percent).</p>
+<h3>Colour roles</h3><div class="tw"><table><tr><th>Slot</th><th>Role</th><th>Ink</th><th>Paper</th><th>Dusk</th><th>Moss</th><th>Sand</th><th>Cocoa</th></tr>
+<tr><td><code>bg</code></td><td>Screen background</td><td class="mono">#000000</td><td class="mono">#FAF7F0</td><td class="mono">#14102B</td><td class="mono">#0E140A</td><td class="mono">#EFE3CC</td><td class="mono">#1D130E</td></tr>
+<tr><td><code>surf</code></td><td>Sheets, cards, search field</td><td class="mono">#212121</td><td class="mono">#F1ECE0</td><td class="mono">#241E48</td><td class="mono">#1C2814</td><td class="mono">#DFD0B2</td><td class="mono">#31221A</td></tr>
+<tr><td><code>field</code></td><td>Dividers (line)</td><td class="mono">#363636</td><td class="mono">#E7E1D3</td><td class="mono">#322E48*</td><td class="mono">#2D3227*</td><td class="mono">#D3C8B3*</td><td class="mono">#3B312B*</td></tr>
+<tr><td><code>track</code></td><td>Bar track, buttons, disabled</td><td class="mono">#474747</td><td class="mono">#D8D1C0</td><td class="mono">#433F58*</td><td class="mono">#3E4438*</td><td class="mono">#C4B9A4*</td><td class="mono">#4C413B*</td></tr>
+<tr><td><code>text</code></td><td>Primary text and icons</td><td class="mono">#E2E2E2</td><td class="mono">#1C1B18</td><td class="mono">#E9E4F7</td><td class="mono">#E8EDDA</td><td class="mono">#2A2316</td><td class="mono">#F2E6DB</td></tr>
+<tr><td><code>dim</code></td><td>Secondary text, chevrons</td><td class="mono">#A0A0A0</td><td class="mono">#66625A</td><td class="mono">#BAB5CA*</td><td class="mono">#B8BDAC*</td><td class="mono">#554D3E*</td><td class="mono">#C3B8AE*</td></tr>
+<tr><td><code>card</code></td><td>Card slot</td><td class="mono">#141414</td><td class="mono">#F1ECE0</td><td class="mono">#1C173A*</td><td class="mono">#151E0F*</td><td class="mono">#E7DABF*</td><td class="mono">#271B14*</td></tr>
+</table></div>
+<p class="src">Derived in <code>Pal.load</code>: <code>dis</code> = track, <code>line</code> = field, <code>line2</code> = surf. Pressed or focused rows overlay 0x33FFFFFF on dark themes and 0x22000000 on light ones.</p>
+<h3 style="margin-top:28px">Type (sp)</h3><div class="tw"><table><tr><th>Token</th><th>Size</th><th>Sample</th></tr>
+<tr><td><code>TS_TINY</code></td><td>10 sp</td><td style="font-size:10px">Tiny</td></tr>
+<tr><td><code>TS_DATE</code></td><td>10.2 sp</td><td style="font-size:10.2px">Home date and battery text</td></tr>
+<tr><td><code>TS_CAPTION</code></td><td>12 sp</td><td style="font-size:12px">Row sub text</td></tr>
+<tr><td><code>TS_ROW</code></td><td>14 sp</td><td style="font-size:14px">Row title in cards</td></tr>
+<tr><td><code>TS_OPTION</code></td><td>16 sp</td><td style="font-size:16px">Option rows, theme names</td></tr>
+<tr><td><code>TS_TITLE</code></td><td>20 sp</td><td style="font-size:20px">Title</td></tr>
+<tr><td><code>TS_CLOCK</code></td><td>20 sp</td><td style="font-size:20px">Clock</td></tr>
+<tr><td><code>TS_BAR</code></td><td>22 sp</td><td style="font-size:22px;font-weight:700">Title bar, bold</td></tr>
+</table></div><p class="src">System font. Title bar text is bold.</p>
+<h3 style="margin-top:28px">Spacing (dp)</h3><div class="card scale">
+<div><i style="width:16px"></i><span><code>SP_1</code> 8</span></div>
+<div><i style="width:32px"></i><span><code>SP_2</code> 16</span></div>
+<div><i style="width:48px"></i><span><code>SP_3</code> 24</span></div>
+<div><i style="width:64px"></i><span><code>SP_4</code> 32</span></div>
+<div><i style="width:80px"></i><span><code>SP_5</code> 40</span></div>
+</div>
+<div class="tw" style="margin-top:16px"><table><tr><th>Token</th><th>dp</th><th>Use</th></tr>
+<tr><td><code>EDGE</code></td><td>32</td><td>Screen edge</td></tr>
+<tr><td><code>CARD_M</code></td><td>16</td><td>Card inset</td></tr>
+<tr><td><code>CARD_PAD</code></td><td>16</td><td>Card padding</td></tr>
+<tr><td><code>ROW_MIN</code></td><td>48</td><td>Row minimum height</td></tr>
+<tr><td><code>ROW_PY</code></td><td>12</td><td>Row vertical padding</td></tr>
+<tr><td><code>TRAIL</code></td><td>32</td><td>Trailing slot width (chevron, switch, icon)</td></tr>
+<tr><td><code>CHEV</code></td><td>24</td><td>Chevron box</td></tr>
+<tr><td><code>BAR_X</code></td><td>18</td><td>Title bar side padding</td></tr>
+<tr><td><code>BAR_TOP</code></td><td>50</td><td>Title bar top</td></tr>
+<tr><td><code>BAR_BOX</code></td><td>48</td><td>Back button box</td></tr>
+<tr><td><code>BAR_ICON</code></td><td>32</td><td>Back arrow</td></tr>
+<tr><td><code>BAR_GAP</code></td><td>10</td><td>Gap arrow to title</td></tr>
+<tr><td><code>BODY_TOP</code></td><td>32</td><td>Body top</td></tr>
+<tr><td><code>BODY_BOTTOM</code></td><td>30</td><td>Body bottom</td></tr>
+<tr><td><code>SEARCH_M</code></td><td>24</td><td>Search field margin</td></tr>
+<tr><td><code>LIST_PAD</code></td><td>50</td><td>App list side padding</td></tr>
+<tr><td><code>INDEX_TOP</code></td><td>130</td><td>A-Z index top</td></tr>
+<tr><td><code>SWITCH_W x SWITCH_H</code></td><td>30 x 18</td><td>Switch</td></tr>
+</table></div>
+<h3 style="margin-top:28px">Radii (dp)</h3><div class="card rad">
+<div><i style="border-radius:20px"></i><code>R_FIELD</code> 10</div>
+<div><i style="border-radius:20px"></i><code>R_CARD</code> 10</div>
+<div><i style="border-radius:32px"></i><code>R_SHEET</code> 16</div>
+<div><i style="border-radius:16px"></i><code>R_STROKE_CARD</code> 8</div>
+<div><i style="border-radius:8px"></i><code>R_SMALL</code> 4</div>
+<div><i style="border-radius:4px"></i><code>R_BAR</code> 2</div>
+</div><p class="src"><code>R_SCALE</code> = 1 (set to 0 for square corners). Bars and the battery pill use a 3 dp corner (<code>Bar.java</code>, <code>Batt.java</code>); the bottom sheet rounds its top corners by 16 dp.</p>
+<h3 style="margin-top:28px">Sizes (dp)</h3><div class="tw"><table><tr><th>Token</th><th>dp</th></tr>
+<tr><td><code>BAR_W</code></td><td>140</td></tr>
+<tr><td><code>BAR_H</code></td><td>8</td></tr>
+<tr><td><code>ICON_APP</code></td><td>32</td></tr>
+<tr><td><code>ICON_TOUCH</code></td><td>48</td></tr>
+<tr><td><code>ICON</code></td><td>24</td></tr>
+<tr><td><code>CALL_BTN</code></td><td>40</td></tr>
+<tr><td><code>BATT_ICON</code></td><td>20</td></tr>
+<tr><td><code>dimens.xml bar_w</code></td><td>140</td></tr>
+<tr><td><code>dimens.xml bar_h</code></td><td>6</td></tr>
+</table></div>
+<h3 style="margin-top:28px">Motion</h3><div class="tw"><table><tr><th>Where</th><th>Duration</th></tr><tr><td>Screen snap-back and fade-in</td><td>120 ms</td></tr><tr><td>Sheet drag release</td><td>150 ms</td></tr><tr><td>Sheet open and close, pager slide</td><td>250 ms</td></tr><tr><td>Swipe cue cycle (<code>Cue.java</code>)</td><td>1800 ms, rest 4000 ms, 3 loops</td></tr></table></div><p class="src">All durations go through <code>UI.dur(ms)</code>, which returns 0 when the system animation scale is 0.</p></section>
+<section id="components"><h2>Components</h2><p class="sub">Each crop is a real screenshot of the default build (Ink theme, 1080 x 2400 px phone, no scaling).</p><div class="grid">
+<figure class="shot"><img src="img/titlebar.png" width="700" height="130" alt="Settings title bar with back arrow" loading="lazy"><figcaption><b>Title bar</b>48 dp back box, 32 dp arrow, bold 22 sp title with a 10 dp gap, side padding 18 dp. Same x on every screen. <code>UI.titleBar</code></figcaption></figure>
+<figure class="shot"><img src="img/rows.png" width="1000" height="295" alt="Theme and Icon pack rows with chevrons" loading="lazy"><figcaption><b>Item rows</b>Text column plus a fixed 32 dp trailing slot (chevron, switch, icon or empty). Minimum height 48 dp, vertical padding 12 dp, card radius 10 dp. Chevron points down for groups, to the end for screens. <code>UI.item</code></figcaption></figure>
+<figure class="shot"><img src="img/toggles.png" width="1000" height="315" alt="Home group with five switches" loading="lazy"><figcaption><b>Toggles</b>30 x 18 dp switch in the trailing slot; title 14 sp, sub text 12 sp in the dim colour. <code>Toggle.java</code></figcaption></figure>
+<figure class="shot"><img src="img/slider.png" width="1000" height="315" alt="Font size slider at 100 percent" loading="lazy"><figcaption><b>Font slider</b>Label and value on one line, track below; 75 to 150 percent. Row title 14 sp, value in the dim colour. <code>SettingsScreen</code></figcaption></figure>
+<figure class="shot tall"><img src="img/sheet.png" width="1080" height="994" alt="Home menu bottom sheet" loading="lazy"><figcaption><b>Bottom sheet</b>Surface colour, 16 dp top corners, scrim 0x4D000000, 250 ms slide. Rows divided by the field colour. <code>BottomSheet.java</code></figcaption></figure>
+<figure class="shot"><img src="img/bars.png" width="460" height="230" alt="Year so far and Day so far bars" loading="lazy"><figcaption><b>Bars</b>Year and day bars: 140 dp wide, 3 dp corners, track colour behind a text-colour fill. <code>Bar.java</code></figcaption></figure>
+<figure class="shot"><img src="img/battery.png" width="160" height="110" alt="Charging battery pill" loading="lazy"><figcaption><b>Battery pill with bolt</b>Rounded rectangle at 1.25 scale (26 x 14 units), 3 dp corners, filled to the level, a knocked-out bolt while charging and ! at 15 percent or lower. <code>Batt.java</code></figcaption></figure>
+<figure class="shot"><img src="img/approw.png" width="1020" height="230" alt="App rows with usage badges" loading="lazy"><figcaption><b>App list row</b>Label left, optional usage badge right (pill, text colour on the track colour), row height 47.6 dp, A-Z index to the side. <code>AppListView.java</code></figcaption></figure>
+<figure class="shot tall"><img src="img/index.png" width="100" height="1430" alt="Alphabet index strip" loading="lazy"><figcaption><b>A-Z index</b>Hash plus A to Z, 11 sp, 19.1 dp step, 50 dp wide strip on the end edge. <code>AppListView.java</code></figcaption></figure>
+<figure class="shot"><img src="img/buttons.png" width="1000" height="145" alt="Bottom buttons Back, Permissions, Share, About" loading="lazy"><figcaption><b>Buttons</b>Fixed 72 x 40 dp (wider only when the large font needs it), 18 dp corners; filled text colour when active, track colour otherwise. <code>SetupScreen.btnW</code></figcaption></figure>
+</div></section>
+<section id="icons"><h2>Icons</h2><p class="sub">24 dp vectors from <code>res/drawable</code>, drawn as inline SVG from the same path data. Strokes are 1.5 (art 1.25) with round caps and joins; filled icons have no stroke. Tinted with the theme text or dim colour at run time.</p><div class="icons">
+<div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g><path d="M3 13l3-8h12l3 8v6H3zM3 13h5l1 3h6l1-3h5" fill="none" stroke="currentColor" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span>art_empty</span></div>
+<div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g><path d="M14 7l-5 5l5 5M20 7l-5 5l5 5M4 12h3" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span>art_swipe</span></div>
+<div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g><path d="M12 8V16M8 12H16M12 3A9 9 0 1 0 12 21A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span>ic_add_circle</span></div>
+<div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g><path d="M19 12H5M11 6L5 12L11 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span>ic_back</span></div>
+<div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(0 0.75)"><path d="M8,9h8v6a4,4 0 0,1 -8,0zM9,7a3,3 0 0,1 6,0z" fill="currentColor" stroke="none" stroke-width="1"/><path d="M9.5,3.5L11,5M14.5,3.5L13,5M4,10l3.5,1.5M20,10l-3.5,1.5M4,19l3.8,-2M20,19l-3.8,-2M3.5,14.5H8M20.5,14.5H16" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span>ic_bug</span></div>
+<div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(0 -0.25)"><path d="M5 12.5L9.5 17L19 7.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span>ic_check</span></div>
+<div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(-0.5 -2.3)"><path d="M4,7h13v6a5,5 0 0,1 -5,5h-3a5,5 0 0,1 -5,-5zM17,9h1.5a2.5,2.5 0 0,1 0,5H17v-1.8h1.5a.7,.7 0 0,0 0,-1.4H17zM4,20h13v1.6H4z" fill="currentColor" stroke="none" stroke-width="1"/></g></svg><span>ic_cup</span></div>
+<div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g><path d="M6 9L12 15L18 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span>ic_down</span></div>
+<div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(0.5 -0.5)"><path d="M4 20H8L19 9L15 5L4 16ZM13 7L17 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span>ic_edit</span></div>
+<div class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><g transform="translate(0 0.18)"><path d="M8,0C3.58,0 0,3.58 0,8c0,3.54 2.29,6.53 5.47,7.59 .4,.07 .55,-.17 .55,-.38 0,-.19 -.01,-.82 -.01,-1.49 -2.01,.37 -2.53,-.49 -2.69,-.94 -.09,-.23 -.48,-.94 -.82,-1.13 -.28,-.15 -.68,-.52 -.01,-.53 .63,-.01 1.08,.58 1.23,.82 .72,1.21 1.87,.87 2.33,.66 .07,-.52 .28,-.87 .51,-1.07 -1.78,-.2 -3.64,-.89 -3.64,-3.95 0,-.87 .31,-1.59 .82,-2.15 -.08,-.2 -.36,-1.02 .08,-2.12 0,0 .67,-.21 2.2,.82 .64,-.18 1.32,-.27 2,-.27 .68,0 1.36,.09 2,.27 1.53,-1.04 2.2,-.82 2.2,-.82 .44,1.1 .16,1.92 .08,2.12 .51,.56 .82,1.27 .82,2.15 0,3.07 -1.87,3.75 -3.65,3.95 .29,.25 .54,.73 .54,1.48 0,1.07 -.01,1.93 -.01,2.2 0,.21 .15,.46 .55,.38A8.013,8.013 0 0,0 16,8c0,-4.42 -3.58,-8 -8,-8z" fill="currentColor" stroke="none" stroke-width="1"/></g></svg><span>ic_github</span></div>
+<div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g><path d="M12,21l-1.5,-1.4C5.4,15.4 2,12.3 2,8.5 2,5.4 4.4,3 7.5,3c1.7,0 3.4,.8 4.5,2.1C13.1,3.8 14.8,3 16.5,3 19.6,3 22,5.4 22,8.5c0,3.8 -3.4,6.9 -8.5,11.1z" fill="currentColor" stroke="none" stroke-width="1"/></g></svg><span>ic_heart</span></div>
+<div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g><path d="M3.27 9.1a2.9 2.9 0 1 0 0 5.8a2.9 2.9 0 1 0 0-5.8zM12 9.1a2.9 2.9 0 1 0 0 5.8a2.9 2.9 0 1 0 0-5.8zM20.73 9.1a2.9 2.9 0 1 0 0 5.8a2.9 2.9 0 1 0 0-5.8z" fill="currentColor" stroke="none" stroke-width="1"/></g></svg><span>ic_more</span></div>
+<div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g><path d="M6 3H9.5L11 8L8.7 9.7C9.8 12 12 14.2 14.3 15.3L16 13L21 14.5V18C21 19.7 19.7 21 18 21C10.8 21 3 13.2 3 6C3 4.3 4.3 3 6 3Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span>ic_phone</span></div>
+<div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g><path d="M11,4a7,7 0 1,0 0,14a7,7 0 1,0 0,-14M20,20l-4,-4" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span>ic_search</span></div>
+<div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g><path d="M7 7L17 17M17 7L7 17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span>ic_x</span></div>
+</div><p class="src"><code>ic_back</code> mirrors in right-to-left layouts; the chevron rotates the other way.</p></section>
+<section id="wording"><h2>Wording</h2><p class="sub">Use the standard Android names for anything that exists in the system. Own wording is only for theme names and the Home labels.</p>
+<div class="grid"><div class="card"><h3>Standard names</h3><p>Settings, Hidden apps, Status bar, Permissions, Notifications, Lock screen, All apps, Icon pack, Font size, App info, Open, Back, Share, About, Search apps.</p></div>
+<div class="card"><h3>Own wording</h3><p>Theme names: Ink, Paper, Dusk, Moss, Sand, Cocoa. Home labels: Year so far, Day so far, Year bar, Day bar.</p></div></div></section>
+
+<section id="rules"><h2>Rules</h2><div class="grid">
+<div class="card"><h3>No shadows</h3><p>Depth comes from surface colours, never from elevation or shadow.</p></div>
+<div class="card"><h3>Pure black on Ink</h3><p>The Ink theme background is exactly #000000 so OLED pixels switch off.</p></div>
+<div class="card"><h3>48 dp touch targets</h3><p>Rows are at least 48 dp tall (<code>ROW_MIN</code>) and the back button is a 48 dp box (<code>BAR_BOX</code>), even where the glyph is smaller.</p></div>
+<div class="card"><h3>Reduce motion</h3><p>When the system animation scale is 0, every animation length becomes 0 (<code>UI.dur</code>) and the swipe cue stays still.</p></div>
+</div></section>
+</main>
+</div>
+<!--shell:foot-->
+<footer class="bot"><div class="in">
+<div class="fg"><div class="fb"><a class="brand" href="../index.html"><img src="../favicon.svg" width="32" height="32" alt=""><span>Sukkiri Launcher</span></a><p><a href="https://sukkirilauncher.com">sukkirilauncher.com</a></p></div><div class="fc"><h2>Product</h2><ul><li><a href="../index.html#features">Features</a></li><li><a href="../index.html#compare">Memory use</a></li><li><a href="../index.html#download">Download</a></li><li><a href="../design-system/index.html">Design system</a></li></ul></div><div class="fc"><h2>Compare</h2><ul><li><a href="../compare/index.html">All launchers</a></li><li><a href="../compare/sukkiri-vs-olauncher.html">vs Olauncher</a></li><li><a href="../compare/sukkiri-vs-kiss.html">vs KISS</a></li><li><a href="../compare/sukkiri-vs-kvaesitso.html">vs Kvaesitso</a></li></ul></div><div class="fc"><h2>Guides</h2><ul><li><a href="../guides/launcher-ram-usage.html">Launcher RAM usage</a></li></ul></div><div class="fc"><h2>Project</h2><ul><li><a href="https://github.com/dracu-lah/sukkiri">GitHub</a></li><li><a href="https://github.com/dracu-lah/sukkiri/issues">Support</a></li></ul></div><div class="fc"><h2>Legal</h2><ul><li><a href="../privacy.html">Privacy policy</a></li><li><a href="https://www.gnu.org/licenses/gpl-3.0.html">Licence (GPLv3)</a></li></ul></div></div>
+<p class="fine">Sukkiri Launcher, free software under GPLv3. Copyright 2026 Nevil Krishna K.<br>Google Play and the Google Play logo are trademarks of Google LLC.</p>
+</div></footer>
+<script src="../theme.js"></script>
+<!--/shell:foot--></body>
+</html>

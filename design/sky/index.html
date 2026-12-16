@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kei sky icons</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f6f4;--fg:#1b1b1b;--card:#fff;--mono:#e8e8e4}
+:root[data-t=dark]{--bg:#16171a;--fg:#eee;--card:#222428;--mono:#33353a}
+@media(prefers-color-scheme:dark){:root:not([data-t=light]){--bg:#16171a;--fg:#eee;--card:#222428;--mono:#33353a}}
+body{margin:0;padding:24px;background:var(--bg);color:var(--fg);font:15px system-ui,sans-serif}
+h1{font-size:20px;margin:0 0 4px}p{margin:2px 0 10px;opacity:.75}
+button{font:inherit;padding:4px 12px;margin:8px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:14px}
+section{background:var(--card);border-radius:12px;padding:14px}h2{font-size:16px;margin:0}
+.row{display:flex;gap:14px;align-items:center;margin-top:8px}
+img{display:block}
+.c{border-radius:50%}.q{border-radius:30%}
+.m{background:var(--mono);border-radius:30%;display:block;height:96px}
+.m img{filter:none}
+:root[data-t=dark] .m img{filter:invert(1)}@media(prefers-color-scheme:dark){:root:not([data-t=light]) .m img{filter:invert(1)}}
+small{opacity:.6}
+</style>
+<h1>Kei (軽) sky icons, best first</h1><p>Circle, squircle, monochrome (themed icon), then 48 px and 32 px rows. Adaptive set per icon: NN-name.svg, -foreground, -background, -monochrome.</p>
+<button onclick="var r=document.documentElement;r.dataset.t=(r.dataset.t==='dark'||(!r.dataset.t&&matchMedia('(prefers-color-scheme:dark)').matches))?'light':'dark'">Toggle light/dark</button>
+<div class="grid">
+<section><h2>1. Clear midday</h2><p>Deep blue to pale horizon, white halo, navy ink.</p><div class="row"><img class="c" src="01-midday.svg" width="96" height="96" alt=""><img class="q" src="01-midday.svg" width="96" height="96" alt=""><span class="m"><img src="01-midday-monochrome.svg" width="96" height="96" alt=""></span></div><div class="row s"><img class="c" src="01-midday.svg" width="48" height="48" alt=""><img class="q" src="01-midday.svg" width="48" height="48" alt=""><img class="c" src="01-midday.svg" width="32" height="32" alt=""><img class="q" src="01-midday.svg" width="32" height="32" alt=""><small>48 / 32 px</small></div></section>
+<section><h2>2. Night, moon glow</h2><p>Indigo night, moon glow top right, cream ink on a dark halo.</p><div class="row"><img class="c" src="02-night.svg" width="96" height="96" alt=""><img class="q" src="02-night.svg" width="96" height="96" alt=""><span class="m"><img src="02-night-monochrome.svg" width="96" height="96" alt=""></span></div><div class="row s"><img class="c" src="02-night.svg" width="48" height="48" alt=""><img class="q" src="02-night.svg" width="48" height="48" alt=""><img class="c" src="02-night.svg" width="32" height="32" alt=""><img class="q" src="02-night.svg" width="32" height="32" alt=""><small>48 / 32 px</small></div></section>
+<section><h2>3. Soft overcast</h2><p>Grey-blue stratus, soft halo, midnight ink.</p><div class="row"><img class="c" src="03-overcast.svg" width="96" height="96" alt=""><img class="q" src="03-overcast.svg" width="96" height="96" alt=""><span class="m"><img src="03-overcast-monochrome.svg" width="96" height="96" alt=""></span></div><div class="row s"><img class="c" src="03-overcast.svg" width="48" height="48" alt=""><img class="q" src="03-overcast.svg" width="48" height="48" alt=""><img class="c" src="03-overcast.svg" width="32" height="32" alt=""><img class="q" src="03-overcast.svg" width="32" height="32" alt=""><small>48 / 32 px</small></div></section>
+<section><h2>4. Dawn</h2><p>Periwinkle to peach, plum ink.</p><div class="row"><img class="c" src="04-dawn.svg" width="96" height="96" alt=""><img class="q" src="04-dawn.svg" width="96" height="96" alt=""><span class="m"><img src="04-dawn-monochrome.svg" width="96" height="96" alt=""></span></div><div class="row s"><img class="c" src="04-dawn.svg" width="48" height="48" alt=""><img class="q" src="04-dawn.svg" width="48" height="48" alt=""><img class="c" src="04-dawn.svg" width="32" height="32" alt=""><img class="q" src="04-dawn.svg" width="32" height="32" alt=""><small>48 / 32 px</small></div></section>
+<section><h2>5. Golden sunset</h2><p>Blue to amber to gold, sun glow low, brown ink.</p><div class="row"><img class="c" src="05-sunset.svg" width="96" height="96" alt=""><img class="q" src="05-sunset.svg" width="96" height="96" alt=""><span class="m"><img src="05-sunset-monochrome.svg" width="96" height="96" alt=""></span></div><div class="row s"><img class="c" src="05-sunset.svg" width="48" height="48" alt=""><img class="q" src="05-sunset.svg" width="48" height="48" alt=""><img class="c" src="05-sunset.svg" width="32" height="32" alt=""><img class="q" src="05-sunset.svg" width="32" height="32" alt=""><small>48 / 32 px</small></div></section>
+<section><h2>6. Dusk</h2><p>Indigo to rose, cream ink on a dark halo.</p><div class="row"><img class="c" src="06-dusk.svg" width="96" height="96" alt=""><img class="q" src="06-dusk.svg" width="96" height="96" alt=""><span class="m"><img src="06-dusk-monochrome.svg" width="96" height="96" alt=""></span></div><div class="row s"><img class="c" src="06-dusk.svg" width="48" height="48" alt=""><img class="q" src="06-dusk.svg" width="48" height="48" alt=""><img class="c" src="06-dusk.svg" width="32" height="32" alt=""><img class="q" src="06-dusk.svg" width="32" height="32" alt=""><small>48 / 32 px</small></div></section>
+</div></html>

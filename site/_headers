@@ -1,0 +1,19 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+/*.html
+  Cache-Control: public, max-age=300, must-revalidate
+/
+  Cache-Control: public, max-age=300, must-revalidate
+/compare/*
+  Cache-Control: public, max-age=300, must-revalidate
+/guides/*
+  Cache-Control: public, max-age=300, must-revalidate
+/img/*
+  Cache-Control: public, max-age=31536000, immutable
+/sukkiri.css
+  Cache-Control: public, max-age=2592000
+/favicon.svg
+  Cache-Control: public, max-age=2592000
+/design-system/img/*
+  Cache-Control: public, max-age=31536000, immutable
