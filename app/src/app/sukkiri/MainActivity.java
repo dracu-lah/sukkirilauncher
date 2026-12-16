@@ -170,11 +170,14 @@ public class MainActivity extends Activity {
 
     @Override public void onTrimMemory(int level) {
         super.onTrimMemory(level);
-        if (level < TRIM_MEMORY_UI_HIDDEN) return;
-        Apps.cache.evictAll();
+        // Keep the app list while hidden so the first swipe back is smooth; free it only when memory is really low.
+        if (level < TRIM_MEMORY_RUNNING_LOW) return;
+        boolean hidden = level >= TRIM_MEMORY_UI_HIDDEN;
+        if (!(hidden && level < TRIM_MEMORY_MODERATE)) Apps.cache.evictAll();
         Apps.used = new java.util.HashMap<>();
         Apps.usedText = new java.util.HashMap<>();
         Apps.usedAt = 0;
+        if (hidden && level < TRIM_MEMORY_MODERATE) return;
         if (pager == null || pager.apps == null) return;
         if (pager.open) pager.apps.release();
         else pager.drop();
