@@ -65,7 +65,6 @@ jobs:
       - name: Build and sign with the release key
         if: steps.ver.outputs.skip != 'true'
         env:
-          ANDROID_SDK_ROOT: ${{ env.ANDROID_HOME }}
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}

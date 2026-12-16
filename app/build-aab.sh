@@ -9,7 +9,7 @@
 # github.com/google/bundletool releases); sha256 checked.
 set -euo pipefail
 cd "$(dirname "$0")"
-SDK="${ANDROID_SDK_ROOT:-$HOME/Android/Sdk}"
+SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$HOME/Android/Sdk}}"
 BT="$SDK/build-tools/$(ls "$SDK/build-tools" | sort -V | tail -1)"
 JAR="$SDK/platforms/android-36/android.jar"
 BT_VER=1.18.3

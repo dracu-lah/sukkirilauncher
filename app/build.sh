@@ -2,7 +2,7 @@
 # Sukkiri script build: aapt2 + javac + d8 + zipalign + apksigner. No Gradle.
 set -euo pipefail
 cd "$(dirname "$0")"
-SDK="${ANDROID_SDK_ROOT:-$HOME/Android/Sdk}"
+SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$HOME/Android/Sdk}}"
 BT="$SDK/build-tools/$(ls "$SDK/build-tools" | sort -V | tail -1)"
 JAR="$SDK/platforms/android-36/android.jar"
 KS="${SUKKIRI_KEYSTORE:-build/debug.keystore}"
