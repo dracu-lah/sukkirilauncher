@@ -122,8 +122,8 @@ final class Sys {
     /** Explains the accessibility lock, then opens Accessibility settings. A gesture respects "Don't ask again". */
     static void needA11y(MainActivity a, boolean gesture) {
         if (gesture && Prefs.b(Prefs.NO_LOCK, false)) return;
-        new BottomSheet(a).title(R.string.setup_a11y).msg(a.getString(R.string.a11y_msg))
-                .buttons(new CharSequence[] {a.getString(R.string.dont_ask), a.getString(R.string.not_now), a.getString(R.string.need_go)},
+        new BottomSheet(a).title(S.setup_a11y).msg(S.g(S.a11y_msg))
+                .buttons(new CharSequence[] {S.g(S.dont_ask), S.g(S.not_now), S.g(S.need_go)},
                         new Runnable[] {() -> Prefs.put(Prefs.NO_LOCK, true), null, () -> open(a, Settings.ACTION_ACCESSIBILITY_SETTINGS)}).show();
     }
 
@@ -148,8 +148,8 @@ final class Sys {
     /** Explains the device admin switch in a sheet. A gesture respects "Don't ask again"; a menu tap always explains. */
     static void needAdmin(MainActivity a, boolean gesture) {
         if (gesture && Prefs.b(Prefs.NO_LOCK, false)) return;
-        new BottomSheet(a).title(R.string.need_title).msg(a.getString(R.string.need_lock))
-                .buttons(new CharSequence[] {a.getString(R.string.dont_ask), a.getString(R.string.not_now), a.getString(R.string.need_go)},
+        new BottomSheet(a).title(S.need_title).msg(S.g(S.need_lock))
+                .buttons(new CharSequence[] {S.g(S.dont_ask), S.g(S.not_now), S.g(S.need_go)},
                         new Runnable[] {() -> Prefs.put(Prefs.NO_LOCK, true), null, () -> askAdmin(a)}).show();
     }
 }

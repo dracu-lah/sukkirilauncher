@@ -24,55 +24,55 @@ final class SettingsScreen extends Screen {
     LinearLayout kids;
 
     SettingsScreen(MainActivity a) {
-        super(a, R.string.menu_settings);
-        direct(R.string.set_theme, () -> a.push(new ThemeScreen(a)));
-        direct(R.string.set_iconpack, () -> a.push(new PackScreen(a)));
+        super(a, S.menu_settings);
+        direct(S.set_theme, () -> a.push(new ThemeScreen(a)));
+        direct(S.set_iconpack, () -> a.push(new PackScreen(a)));
 
-        group(R.string.grp_font);
+        group(S.grp_font);
         fontSlider();
-        tog(R.string.set_status, R.string.set_status_d, Prefs.STATUS_BAR, () -> { MainActivity.reopen = "settings"; a.recreate(); });
+        tog(S.set_status, S.set_status_d, Prefs.STATUS_BAR, () -> { MainActivity.reopen = "settings"; a.recreate(); });
 
-        group(R.string.grp_home);
+        group(S.grp_home);
         Runnable ph = () -> a.home.applyPrefs();
-        tog(R.string.h_time, R.string.h_time_d, Prefs.H_TIME, ph);
-        tog(R.string.h_date, R.string.h_date_d, Prefs.H_DATE, ph);
-        tog(R.string.h_day, R.string.h_day_d, Prefs.H_DAY, ph);
-        tog(R.string.h_year, R.string.h_year_d, Prefs.H_YEAR, ph);
-        tog(R.string.h_batt, R.string.h_batt_d, Prefs.H_BATT, ph);
-        tog(R.string.h_call, R.string.h_call_d, Prefs.H_CALL, ph);
+        tog(S.h_time, S.h_time_d, Prefs.H_TIME, ph);
+        tog(S.h_date, S.h_date_d, Prefs.H_DATE, ph);
+        tog(S.h_day, S.h_day_d, Prefs.H_DAY, ph);
+        tog(S.h_year, S.h_year_d, Prefs.H_YEAR, ph);
+        tog(S.h_batt, S.h_batt_d, Prefs.H_BATT, ph);
+        tog(S.h_call, S.h_call_d, Prefs.H_CALL, ph);
 
-        group(R.string.grp_drawer);
-        tog(R.string.set_auto, R.string.set_auto_d, Prefs.AUTO, null);
-        tog(R.string.set_sbot, R.string.set_sbot_d, Prefs.S_BOT, () -> a.appsPlace());
-        tog(R.string.set_kb, R.string.set_kb_d, Prefs.KB_OPEN, null);
-        tog(R.string.set_left, R.string.set_left_d, Prefs.LEFT, () -> a.appsPlace());
-        tog(R.string.set_bact, R.string.set_bact_d, Prefs.B_ACT, null);
-        tog(R.string.set_usage, R.string.set_usage_d, Prefs.USAGE, () -> a.appsPlace());
-        tog(R.string.set_recent, R.string.set_recent_d, Prefs.RECENT, () -> a.appsReload());
-        tog(R.string.set_haptic, R.string.set_haptic_d, Prefs.HAPTIC, null);
+        group(S.grp_drawer);
+        tog(S.set_auto, S.set_auto_d, Prefs.AUTO, null);
+        tog(S.set_sbot, S.set_sbot_d, Prefs.S_BOT, () -> a.appsPlace());
+        tog(S.set_kb, S.set_kb_d, Prefs.KB_OPEN, null);
+        tog(S.set_left, S.set_left_d, Prefs.LEFT, () -> a.appsPlace());
+        tog(S.set_bact, S.set_bact_d, Prefs.B_ACT, null);
+        tog(S.set_usage, S.set_usage_d, Prefs.USAGE, () -> a.appsPlace());
+        tog(S.set_recent, S.set_recent_d, Prefs.RECENT, () -> a.appsReload());
+        tog(S.set_haptic, S.set_haptic_d, Prefs.HAPTIC, null);
 
-        group(R.string.grp_gest);
-        tog(R.string.set_shade, R.string.set_shade_d, Prefs.SHADE, null);
-        tog(R.string.set_lock, R.string.set_lock_d, Prefs.LOCK, null);
-        tog(R.string.set_pinch, R.string.set_pinch_d, Prefs.PINCH, null);
-        tog(R.string.set_long, R.string.set_long_d, Prefs.LONG, null);
+        group(S.grp_gest);
+        tog(S.set_shade, S.set_shade_d, Prefs.SHADE, null);
+        tog(S.set_lock, S.set_lock_d, Prefs.LOCK, null);
+        tog(S.set_pinch, S.set_pinch_d, Prefs.PINCH, null);
+        tog(S.set_long, S.set_long_d, Prefs.LONG, null);
 
-        group(R.string.act_more);
-        sub(R.string.m_device, () -> Sys.open(a, Settings.ACTION_SETTINGS));
-        sub(R.string.set_home, () -> a.push(new ManageScreen(a, ManageScreen.HOME)));
-        sub(R.string.set_hidden, () -> Lock.auth(a, () -> a.push(new ManageScreen(a, ManageScreen.HIDDEN))));
-        sub(R.string.set_renamed, () -> a.push(new ManageScreen(a, ManageScreen.RENAMED)));
-        tog(R.string.set_icons, R.string.set_icons_d, Prefs.ICONS, () -> { a.appsReload(); a.home.rebuildList(); });
-        tog(R.string.set_bio, R.string.set_bio_d, Prefs.BIO, null);
-        if (!Sys.homeHeld(a)) sub(R.string.m_default, () -> Sys.askHome(a));
+        group(S.act_more);
+        sub(S.m_device, () -> Sys.open(a, Settings.ACTION_SETTINGS));
+        sub(S.set_home, () -> a.push(new ManageScreen(a, ManageScreen.HOME)));
+        sub(S.set_hidden, () -> Lock.auth(a, () -> a.push(new ManageScreen(a, ManageScreen.HIDDEN))));
+        sub(S.set_renamed, () -> a.push(new ManageScreen(a, ManageScreen.RENAMED)));
+        tog(S.set_icons, S.set_icons_d, Prefs.ICONS, () -> { a.appsReload(); a.home.rebuildList(); });
+        tog(S.set_bio, S.set_bio_d, Prefs.BIO, null);
+        if (!Sys.homeHeld(a)) sub(S.m_default, () -> Sys.askHome(a));
 
-        group(R.string.grp_support);
+        group(S.grp_support);
         for (View v : Links.rows(a, null, UI.CARD_PAD)) child(v);
 
-        group(R.string.grp_about);
+        group(S.grp_about);
         brand();
-        sub(R.string.ab_privacy, () -> info(R.string.ab_privacy, a.getString(R.string.ab_privacy_text)));
-        sub(R.string.ab_version, () -> info(R.string.ab_version, a.getString(R.string.about_text) + version()));
+        sub(S.ab_privacy, () -> info(S.ab_privacy, S.g(S.ab_privacy_text)));
+        sub(S.ab_version, () -> info(S.ab_version, S.g(S.about_text) + version()));
 
         bottom();
     }
@@ -88,7 +88,7 @@ final class SettingsScreen extends Screen {
 
     /** About bottom sheet: version text, then the support links. */
     void aboutSheet() {
-        BottomSheet s = new BottomSheet(a).title(R.string.grp_about).msg(a.getString(R.string.about_text) + version());
+        BottomSheet s = new BottomSheet(a).title(S.grp_about).msg(S.g(S.about_text) + version());
         for (View v : Links.rows(a, s::dismiss, UI.EDGE)) s.view(v);
         s.show();
     }
@@ -101,7 +101,7 @@ final class SettingsScreen extends Screen {
     }
 
     void info(int title, String msg) {
-        BottomSheet.info(a, a.getString(title), msg);
+        BottomSheet.info(a, S.g(title), msg);
     }
 
     /** Card holding the current group header and its children. */
@@ -141,7 +141,7 @@ final class SettingsScreen extends Screen {
     }
 
     LinearLayout typeRow(int title, float sp) {
-        LinearLayout r = UI.item(a, a.getString(title), null, sp, UI.CARD_PAD);
+        LinearLayout r = UI.item(a, S.g(title), null, sp, UI.CARD_PAD);
         UI.press(r);
         card.addView(r);
         return r;
@@ -149,7 +149,7 @@ final class SettingsScreen extends Screen {
 
     /** Child row with only a title and a chevron. */
     void sub(int title, Runnable go) {
-        LinearLayout r = UI.item(a, a.getString(title), null, UI.TS_ROW, UI.CARD_PAD);
+        LinearLayout r = UI.item(a, S.g(title), null, UI.TS_ROW, UI.CARD_PAD);
         UI.chev(r, false);
         UI.press(r);
         UI.clk(r, v -> go.run());
@@ -162,7 +162,7 @@ final class SettingsScreen extends Screen {
         LinearLayout r = UI.col(a);
         r.setPaddingRelative(UI.dp(UI.CARD_PAD), UI.dp(UI.ROW_PY), UI.dp(UI.CARD_PAD), UI.dp(UI.SP_1));
         LinearLayout h = UI.row(a);
-        h.addView(UI.tv(a, a.getString(R.string.set_font), UI.TS_ROW, Pal.fg), UI.lpw());
+        h.addView(UI.tv(a, S.g(S.set_font), UI.TS_ROW, Pal.fg), UI.lpw());
         TextView val = UI.tv(a, cur + "%", UI.TS_ROW, Pal.dim);
         h.addView(val);
         r.addView(h);
@@ -174,7 +174,7 @@ final class SettingsScreen extends Screen {
         sb.setProgressTintList(ColorStateList.valueOf(Pal.fg));
         sb.setThumbTintList(ColorStateList.valueOf(Pal.fg));
         sb.setProgressBackgroundTintList(ColorStateList.valueOf(Pal.track));
-        sb.setContentDescription(a.getString(R.string.set_font));
+        sb.setContentDescription(S.g(S.set_font));
         sb.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override public void onProgressChanged(SeekBar s, int p, boolean u) { val.setText((75 + p * 5) + "%"); }
             @Override public void onStartTrackingTouch(SeekBar s) { }
@@ -192,7 +192,7 @@ final class SettingsScreen extends Screen {
 
     /** Child row with a name, a 12sp description and a switch. */
     void tog(int title, int desc, String key, Runnable after) {
-        LinearLayout r = UI.item(a, a.getString(title), a.getString(desc), UI.TS_ROW, UI.CARD_PAD);
+        LinearLayout r = UI.item(a, S.g(title), S.g(desc), UI.TS_ROW, UI.CARD_PAD);
         Toggle sw = new Toggle(a, Prefs.b(key, !Prefs.off(key)));
         UI.put(r, sw, UI.SWITCH_W, UI.SWITCH_H);
         UI.press(r);
@@ -212,7 +212,7 @@ final class SettingsScreen extends Screen {
     }
 
     void bottom() {
-        bottomBar(new int[] {R.string.back, R.string.menu_setup, R.string.bar_share, R.string.grp_about}, new Runnable[] {
+        bottomBar(new int[] {S.back, S.menu_setup, S.bar_share, S.grp_about}, new Runnable[] {
             a::back,
             () -> a.push(new SetupScreen(a)),
             () -> {

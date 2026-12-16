@@ -17,10 +17,10 @@ import android.widget.TextView;
 
 final class ThemeScreen extends Screen {
 
-    static final int[] NAMES = {R.string.theme_0, R.string.theme_1, R.string.theme_2, R.string.theme_3, R.string.theme_4, R.string.theme_5};
+    static final int[] NAMES = {S.theme_0, S.theme_1, S.theme_2, S.theme_3, S.theme_4, S.theme_5};
 
     ThemeScreen(MainActivity a) {
-        super(a, R.string.set_theme);
+        super(a, S.set_theme);
         int cur = Prefs.i(Prefs.THEME, Prefs.i(Prefs.MODE, 0) == 1 ? 1 : 0);
         for (int r = 0; r < 3; r++) {
             LinearLayout row = UI.row(a);
@@ -30,13 +30,13 @@ final class ThemeScreen extends Screen {
                 LinearLayout.LayoutParams p = UI.lp(0, -2);
                 p.weight = 1;
                 p.setMargins(UI.dp(8), 0, UI.dp(8), 0);
-                row.addView(card(m, a.getString(NAMES[m]), cur == m, () -> change(() -> Prefs.put(Prefs.THEME, m))), p);
+                row.addView(card(m, S.g(NAMES[m]), cur == m, () -> change(() -> Prefs.put(Prefs.THEME, m))), p);
             }
             body.addView(row);
         }
     }
 
-    static final int[] DEMO = {R.string.demo_app1, R.string.demo_app2, R.string.demo_app3, R.string.demo_app4, R.string.cd_phone};
+    static final int[] DEMO = {S.demo_app1, S.demo_app2, S.demo_app3, S.demo_app4, S.cd_phone};
 
     /** Mini app list in the theme's palette; thick border when selected. */
     View card(int m, String label, boolean sel, Runnable go) {
@@ -45,7 +45,7 @@ final class ThemeScreen extends Screen {
         c.setBackground(UI.box(bg, sel ? Pal.fg : Pal.track, sel ? 2 : 1, UI.R_CARD));
         c.setPaddingRelative(UI.dp(UI.SP_4), UI.dp(UI.SP_2), UI.dp(UI.SP_1), UI.dp(UI.SP_2));
         for (int i = 0; i < DEMO.length; i++) {
-            TextView t = UI.tv(a, a.getString(DEMO[i]), UI.TS_OPTION, fg);
+            TextView t = UI.tv(a, S.g(DEMO[i]), UI.TS_OPTION, fg);
             t.setPadding(0, UI.dp(10), 0, UI.dp(10));
             c.addView(t);
         }

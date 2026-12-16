@@ -80,7 +80,7 @@ final class HomeView extends FrameLayout {
             @Override public void onInitializeAccessibilityNodeInfo(View v, android.view.accessibility.AccessibilityNodeInfo n) {
                 super.onInitializeAccessibilityNodeInfo(v, n);
                 n.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(
-                        android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK, a.getString(R.string.cd_clock)));
+                        android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK, S.g(S.cd_clock)));
             }
         });
         String pat = DateFormat.getBestDateTimePattern(Locale.getDefault(), "EEEEdMMMM");
@@ -141,13 +141,13 @@ final class HomeView extends FrameLayout {
         LinearLayout h = UI.col(a);
         h.setGravity(Gravity.END);
         cue = new Cue(a, R.drawable.art_swipe);
-        cue.setContentDescription(a.getString(R.string.hint_title));
+        cue.setContentDescription(S.g(S.hint_title));
         h.addView(cue);
-        TextView ht = UI.tv(a, a.getString(R.string.hint_title), UI.TS_HINT, Pal.fg);
+        TextView ht = UI.tv(a, S.g(S.hint_title), UI.TS_HINT, Pal.fg);
         ht.setPadding(0, UI.dp(24), 0, UI.dp(4));
         ht.setTypeface(null, android.graphics.Typeface.BOLD);
         h.addView(ht);
-        TextView hs = UI.tv(a, a.getString(R.string.hint_sub), UI.TS_CAPTION, Pal.dim);
+        TextView hs = UI.tv(a, S.g(S.hint_sub), UI.TS_CAPTION, Pal.dim);
         hs.setGravity(Gravity.END);
         ht.setGravity(Gravity.END);
         h.addView(hs);
@@ -166,7 +166,7 @@ final class HomeView extends FrameLayout {
         fab.addView(ph, pl);
         UI.focusRing(fab);
         UI.tap(fab, fab, 0.5f, 1f);
-        fab.setContentDescription(a.getString(R.string.cd_phone));
+        fab.setContentDescription(S.g(S.cd_phone));
         UI.clk(fab, v -> {
             try { a.startActivity(new Intent(Intent.ACTION_DIAL)); } catch (Exception ignored) { }
         });
@@ -181,7 +181,7 @@ final class HomeView extends FrameLayout {
         FrameLayout more = new FrameLayout(a);
         more.addView(UI.icon(a, R.drawable.ic_more, Pal.fg, UI.ICON), new FrameLayout.LayoutParams(UI.dp(UI.ICON), UI.dp(UI.ICON), Gravity.CENTER));
         UI.iconPress(more);
-        more.setContentDescription(a.getString(R.string.act_more));
+        more.setContentDescription(S.g(S.act_more));
         UI.clk(more, v -> menu(v));
         mp = new LayoutParams(UI.dp(48), UI.dp(48), Gravity.START | Gravity.BOTTOM);
         mp.bottomMargin = UI.dp(MORE_UP);
@@ -197,9 +197,9 @@ final class HomeView extends FrameLayout {
         setAccessibilityDelegate(new AccessibilityDelegate() {
             @Override public void onInitializeAccessibilityNodeInfo(View v, android.view.accessibility.AccessibilityNodeInfo i) {
                 super.onInitializeAccessibilityNodeInfo(v, i);
-                int[] n = {R.string.menu_apps, R.string.menu_shade, R.string.menu_lock, R.string.set_hidden, R.string.menu_settings};
+                int[] n = {S.menu_apps, S.menu_shade, S.menu_lock, S.set_hidden, S.menu_settings};
                 for (int k = 0; k < n.length; k++)
-                    i.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(0x7f0000 + k, a.getString(n[k])));
+                    i.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(0x7f0000 + k, S.g(n[k])));
             }
             @Override public boolean performAccessibilityAction(View v, int act, android.os.Bundle b) {
                 switch (act - 0x7f0000) {
@@ -282,8 +282,8 @@ final class HomeView extends FrameLayout {
     }
 
     void menu(View anchor) {
-        BottomSheet.list(a, null, new CharSequence[] {a.getString(R.string.menu_apps), a.getString(R.string.menu_shade),
-                a.getString(R.string.menu_lock), a.getString(R.string.menu_settings), a.getString(R.string.menu_setup), a.getString(R.string.set_hidden)},
+        BottomSheet.list(a, null, new CharSequence[] {S.g(S.menu_apps), S.g(S.menu_shade),
+                S.g(S.menu_lock), S.g(S.menu_settings), S.g(S.menu_setup), S.g(S.set_hidden)},
                 new Runnable[] {
             () -> a.pager.set(true, true),
             () -> Sys.shade(a, false),
@@ -350,7 +350,7 @@ final class HomeView extends FrameLayout {
         Calendar c = Calendar.getInstance();
         float day = (c.get(Calendar.HOUR_OF_DAY) * 60 + c.get(Calendar.MINUTE)) / 1440f;
         float year = (c.get(Calendar.DAY_OF_YEAR) - 1 + day) / c.getActualMaximum(Calendar.DAY_OF_YEAR);
-        String ys = a.getString(R.string.year_label, (int) (year * 100)), ds = a.getString(R.string.day_label, (int) (day * 100));
+        String ys = S.g(S.year_label, (int) (year * 100)), ds = S.g(S.day_label, (int) (day * 100));
         if (!ys.contentEquals(yearT.getText())) yearT.setText(ys);
         if (!ds.contentEquals(dayT.getText())) dayT.setText(ds);
         yearB.set(year);
@@ -367,13 +367,13 @@ final class HomeView extends FrameLayout {
         String ns = level + "%";
         if (!ns.contentEquals(num.getText())) num.setText(ns);
         boolean full = st == BatteryManager.BATTERY_STATUS_FULL;
-        int w = chg ? (full ? 0 : plug == BatteryManager.BATTERY_PLUGGED_WIRELESS ? R.string.chg_wireless : speed())
-                : level <= 15 ? R.string.batt_low : 0;
-        String ws = !chg && w != 0 ? a.getString(w) : "";
+        int w = chg ? (full ? 0 : plug == BatteryManager.BATTERY_PLUGGED_WIRELESS ? S.chg_wireless : speed())
+                : level <= 15 ? S.batt_low : 0;
+        String ws = !chg && w != 0 ? S.g(w) : "";
         if (!ws.contentEquals(pct.getText())) pct.setText(ws);
         pct.setVisibility(ws.isEmpty() ? GONE : VISIBLE);
         String line = "";
-        if (chg) line = ns + " \u2022 " + a.getString(full ? R.string.chg_full : w);
+        if (chg) line = ns + " \u2022 " + S.g(full ? S.chg_full : w);
         if (!line.contentEquals(chgLine.getText())) chgLine.setText(line);
         boolean show = chg && Prefs.b(Prefs.H_BATT, true);
         chgLine.setVisibility(show ? VISIBLE : GONE);
@@ -391,7 +391,7 @@ final class HomeView extends FrameLayout {
             ma = Math.abs(((BatteryManager) a.getSystemService(Context.BATTERY_SERVICE))
                     .getIntProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW)) / 1000;
         } catch (Exception ignored) { }
-        return speedRes = ma < 500 ? R.string.chg_slow : ma < 1500 ? R.string.chg_norm : ma < 3000 ? R.string.chg_fast : R.string.chg_rapid;
+        return speedRes = ma < 500 ? S.chg_slow : ma < 1500 ? S.chg_norm : ma < 3000 ? S.chg_fast : S.chg_rapid;
     }
 
     private long speedAt;

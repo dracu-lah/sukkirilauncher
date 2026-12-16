@@ -26,7 +26,10 @@ mkdir -p $B/gen/app/sukkiri $B/classes $B/dex
 # Compile-time constant: when false, javac drops the FrameMeter call and R8 removes the class from release builds.
 printf 'package app.sukkiri;\nfinal class Dbg { static final boolean ON = %s; }\n' "$([ "${DEBUG:-0}" = 1 ] && echo true || echo false)" > $B/gen/app/sukkiri/Dbg.java
 
-"$BT/aapt2" compile --dir res -o $B/res.zip
+# UI strings live in the dex (S.java), not resources.arsc, which is stored uncompressed.
+rm -rf $B/res; mkdir -p $B/res
+java ../tools/GenStrings.java res src $B/res $B/gen
+"$BT/aapt2" compile --dir $B/res -o $B/res.zip
 if [ "${DEBUG:-0}" = 1 ]; then "$BT/aapt2" compile --dir $B/dbg -o $B/dbg.zip; EXTRA=(-R $B/dbg.zip); fi
 "$BT/aapt2" link -I "$JAR" --manifest AndroidManifest.xml --java $B/gen \
   --rename-manifest-package $PKG --min-sdk-version 21 --target-sdk-version 36 --version-code "$VERSION_CODE" --version-name "$VERSION_NAME" \
@@ -39,6 +42,8 @@ printf '%s\n' '-allowaccessmodification' "-repackageclasses ''" '-overloadaggres
 # R8 ships inside d8.jar: shrink and optimize with no extra dependency. Resource shrinking needs Gradle, so it is not done.
 java -cp "$BT/lib/d8.jar" com.android.tools.r8.R8 --release --min-api 21 --lib "$JAR" --pg-conf $B/rules.pro --pg-conf $B/extra.pro \
   --output $B/dex $(find $B/classes -name '*.class')
+# Blank R8's marker string (about 130 B deflated); fixes the dex checksum and signature.
+java ../tools/DexMark.java $B/dex/classes.dex
 
 "$BT/aapt2" optimize --collapse-resource-names --shorten-resource-paths -o $B/opt.apk $B/base.apk
 # Repack at 7z's maximum deflate (smaller than zip -9); resources.arsc stays stored (API 30+ needs it uncompressed).

@@ -22,9 +22,9 @@ final class A11y {
         v.setAccessibilityDelegate(new View.AccessibilityDelegate() {
             @Override public void onInitializeAccessibilityNodeInfo(View h, AccessibilityNodeInfo i) {
                 super.onInitializeAccessibilityNodeInfo(h, i);
-                i.addAction(new AccessibilityAction(HIDE, a.getString(R.string.act_hide)));
-                i.addAction(new AccessibilityAction(RENAME, a.getString(R.string.act_rename)));
-                i.addAction(new AccessibilityAction(MENU, a.getString(R.string.act_more)));
+                i.addAction(new AccessibilityAction(HIDE, S.g(S.act_hide)));
+                i.addAction(new AccessibilityAction(RENAME, S.g(S.act_rename)));
+                i.addAction(new AccessibilityAction(MENU, S.g(S.act_more)));
             }
 
             @Override public boolean performAccessibilityAction(View h, int act, Bundle args) {

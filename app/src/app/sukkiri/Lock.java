@@ -28,7 +28,7 @@ final class Lock {
         KeyguardManager km = (KeyguardManager) a.getSystemService(Context.KEYGUARD_SERVICE);
         if (!Prefs.b(Prefs.BIO, true) || !secure(a)) { ok.run(); return; }
         if (Build.VERSION.SDK_INT >= 29) {
-            BiometricPrompt.Builder b = new BiometricPrompt.Builder(a).setTitle(a.getString(R.string.unlock_title));
+            BiometricPrompt.Builder b = new BiometricPrompt.Builder(a).setTitle(S.g(S.unlock_title));
             if (Build.VERSION.SDK_INT >= 30) b.setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_WEAK | BiometricManager.Authenticators.DEVICE_CREDENTIAL);
             else b.setDeviceCredentialAllowed(true);
             BiometricPrompt bp = b.build();
@@ -36,7 +36,7 @@ final class Lock {
                 @Override public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult r) { ok.run(); }
             });
         } else {
-            Intent i = km.createConfirmDeviceCredentialIntent(a.getString(R.string.unlock_title), null);
+            Intent i = km.createConfirmDeviceCredentialIntent(S.g(S.unlock_title), null);
             if (i == null) { ok.run(); return; }
             a.authOk = ok;
             a.startActivityForResult(i, 8);

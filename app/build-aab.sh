@@ -53,7 +53,10 @@ printf 'package app.sukkiri;\nfinal class Dbg { static final boolean ON = false;
 mkdir -p $B/play/values
 printf '<resources><bool name="play_build">true</bool></resources>\n' > $B/play/values/bools.xml
 sed '/<service/,/<\/service>/{/<service/{h;d};H;/<\/service>/{x;/\.LockService/d;p};d}' AndroidManifest.xml > $B/AndroidManifest.xml
-"$BT/aapt2" compile --dir res -o $B/res.zip
+# UI strings live in the dex (S.java), not resources.arsc, which is stored uncompressed.
+rm -rf $B/res; mkdir -p $B/res
+java ../tools/GenStrings.java res src $B/res $B/gen
+"$BT/aapt2" compile --dir $B/res -o $B/res.zip
 "$BT/aapt2" compile --dir $B/play -o $B/play.zip
 "$BT/aapt2" link --proto-format -I "$JAR" --manifest $B/AndroidManifest.xml --java $B/gen \
   --rename-manifest-package com.sukkirilauncher --min-sdk-version 21 --target-sdk-version 36 --version-code "$VERSION_CODE" --version-name "$VERSION_NAME" \
@@ -64,6 +67,8 @@ javac -Xlint:-options -XDstringConcat=inline -source 8 -target 8 -g:none -bootcl
 printf '%s\n' '-allowaccessmodification' "-repackageclasses ''" '-overloadaggressively' > $B/extra.pro
 java -cp "$BT/lib/d8.jar" com.android.tools.r8.R8 --release --min-api 21 --lib "$JAR" --pg-conf $B/rules.pro --pg-conf $B/extra.pro \
   --output $B/dex $(find $B/classes -name '*.class')
+# Blank R8's marker string (about 130 B deflated); fixes the dex checksum and signature.
+java ../tools/DexMark.java $B/dex/classes.dex
 
 # base module layout: manifest/AndroidManifest.xml, dex/, res/, resources.pb
 unzip -q $B/proto.apk -d $B/proto

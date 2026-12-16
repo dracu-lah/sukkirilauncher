@@ -45,7 +45,7 @@ final class AppListView extends LinearLayout {
         this.a = a;
         setOrientation(VERTICAL);
         setClickable(true);
-        q = UI.search(a, R.string.search_hint);
+        q = UI.search(a, S.search_hint);
         q.addTextChangedListener(new TextWatcher() {
             public void beforeTextChanged(CharSequence s, int x, int y, int z) { }
             public void onTextChanged(CharSequence s, int x, int y, int z) {
@@ -90,7 +90,7 @@ final class AppListView extends LinearLayout {
         fl.addView(idx, new FrameLayout.LayoutParams(UI.dp(UI.LIST_PAD), -1, Gravity.END));
         idxLp = (FrameLayout.LayoutParams) idx.getLayoutParams();
         flv = fl;
-        empty = UI.tv(a, a.getString(R.string.nothing_found), UI.TS_OPTION, Pal.dim);
+        empty = UI.tv(a, S.g(S.nothing_found), UI.TS_OPTION, Pal.dim);
         empty.setVisibility(GONE);
         fl.addView(empty, new FrameLayout.LayoutParams(-2, -2, Gravity.CENTER_HORIZONTAL | Gravity.TOP));
         addTopButton(fl);
@@ -139,7 +139,7 @@ final class AppListView extends LinearLayout {
         if (r.isEmpty()) return null;
         LinearLayout h = new LinearLayout(a);
         h.setOrientation(VERTICAL);
-        TextView t = UI.tv(a, a.getString(R.string.recent_head), UI.TS_CAPTION, Pal.dim);
+        TextView t = UI.tv(a, S.g(S.recent_head), UI.TS_CAPTION, Pal.dim);
         boolean lh = Prefs.b(Prefs.LEFT, false);
         t.setPadding(UI.dp(lh ? 74 : 30), UI.dp(8), UI.dp(30), UI.dp(4));
         h.addView(t, UI.lp(-1, -2));
@@ -254,7 +254,7 @@ final class AppListView extends LinearLayout {
         top.addView(up, new FrameLayout.LayoutParams(UI.dp(UI.ICON), UI.dp(UI.ICON), Gravity.CENTER));
         UI.focusRing(top);
         UI.tap(top, top, 0.5f, 1f);
-        top.setContentDescription(a.getString(R.string.cd_top));
+        top.setContentDescription(S.g(S.cd_top));
         UI.clk(top, v -> {
             if (lv.getFirstVisiblePosition() > 20) lv.setSelection(10);
             lv.smoothScrollToPosition(0);

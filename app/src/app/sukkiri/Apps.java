@@ -105,9 +105,9 @@ final class Apps {
 
     private static String fmtUsage(Context c, long s) {
         if (s <= 1) return "";
-        if (s >= 3600) return c.getString(R.string.usage_hm, s / 3600, s % 3600 / 60);
-        if (s >= 60) return c.getString(R.string.usage_m, s / 60);
-        return c.getString(R.string.usage_s, s);
+        if (s >= 3600) return S.g(S.usage_hm, s / 3600, s % 3600 / 60);
+        if (s >= 60) return S.g(S.usage_m, s / 60);
+        return S.g(S.usage_s, s);
     }
 
     static final String[] PACK_ACTIONS = {"org.adw.launcher.THEMES", "com.novalauncher.THEME",
@@ -189,7 +189,7 @@ final class Apps {
                     for (LauncherActivityInfo i : la.getActivityList(null, u)) {
                         String k = i.getComponentName().getPackageName() + "/" + i.getComponentName().getClassName() + "@" + ser;
                         String o = lb.get(k, i.getApplicationInfo().sourceDir);
-                        if (o == null) o = lb.put(i.getLabel() + c.getString(R.string.work_suffix));
+                        if (o == null) o = lb.put(i.getLabel() + S.g(S.work_suffix));
                         l.add(new App(i, u, ser, o));
                     }
                 } catch (Exception ignored) { }

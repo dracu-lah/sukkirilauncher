@@ -63,7 +63,7 @@ public class MainActivity extends Activity {
         l.setPadding(Math.round(16 * dn), Math.round(16 * dn), Math.round(16 * dn), Math.round(16 * dn));
         l.setBackgroundColor(0xFF202020);
         android.widget.TextView t = new android.widget.TextView(this);
-        t.setText(R.string.safe_msg);
+        t.setText(S.g(S.safe_msg));
         t.setTextColor(0xFFFFFFFF);
         t.setTextSize(18);
         l.addView(t);
@@ -75,7 +75,7 @@ public class MainActivity extends Activity {
             d.setTextSize(10);
             l.addView(d);
         }
-        String[] n = {getString(R.string.safe_other), getString(R.string.safe_retry)};
+        String[] n = {S.g(S.safe_other), S.g(S.safe_retry)};
         for (int i = 0; i < 2; i++) {
             final int k = i;
             android.widget.Button bt = new android.widget.Button(this);
@@ -357,9 +357,9 @@ public class MainActivity extends Activity {
 
     void appMenu(App x) {
         boolean onHome = Prefs.set(Prefs.HOME).contains(x.key);
-        BottomSheet.list(this, x.label, new CharSequence[] {getString(R.string.act_rename), getString(R.string.act_hide),
-                getString(onHome ? R.string.act_remove_home : R.string.act_add_home),
-                getString(R.string.act_info), getString(R.string.act_uninstall)}, new Runnable[] {
+        BottomSheet.list(this, x.label, new CharSequence[] {S.g(S.act_rename), S.g(S.act_hide),
+                S.g(onHome ? S.act_remove_home : S.act_add_home),
+                S.g(S.act_info), S.g(S.act_uninstall)}, new Runnable[] {
             () -> rename(x, null),
             () -> hide(x),
             () -> { Prefs.toggle(Prefs.HOME, x.key, !onHome); reloadApps(); },
@@ -379,7 +379,7 @@ public class MainActivity extends Activity {
     void rename(App x, Runnable done) {
         EditText e = new EditText(this);
         e.setSingleLine();
-        e.setHint(R.string.rename_hint);
+        e.setHint(S.g(S.rename_hint));
         e.setTextColor(Pal.fg);
         e.setHintTextColor(Pal.dim);
         e.setText(x.label.equals(x.orig) ? "" : x.label);
@@ -392,8 +392,8 @@ public class MainActivity extends Activity {
             reloadApps();
             if (done != null) done.run();
         };
-        BottomSheet b = new BottomSheet(this).title(R.string.rename_title).view(e)
-                .buttons(new CharSequence[] {getString(R.string.cancel), getString(R.string.ok)}, new Runnable[] {null, ok});
+        BottomSheet b = new BottomSheet(this).title(S.rename_title).view(e)
+                .buttons(new CharSequence[] {S.g(S.cancel), S.g(S.ok)}, new Runnable[] {null, ok});
         e.setOnEditorActionListener((v, id, ev) -> { b.dismiss(); ok.run(); return true; });
         b.show();
         e.requestFocus();

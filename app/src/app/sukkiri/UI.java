@@ -218,7 +218,7 @@ final class UI {
         bar.setPaddingRelative(dp(BAR_X), dp(top), dp(BAR_X), 0);
         LinearLayout hit = row(c);
         hit.setGravity(Gravity.CENTER);
-        hit.setContentDescription(c.getString(R.string.back));
+        hit.setContentDescription(S.g(S.back));
         hit.addView(icon(c, R.drawable.ic_back, Pal.fg, BAR_ICON));
         iconPress(hit);
         UI.clk(hit, back);

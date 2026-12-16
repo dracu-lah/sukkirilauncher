@@ -29,7 +29,7 @@ abstract class Screen extends LinearLayout {
         setOrientation(VERTICAL);
         setBackgroundColor(Pal.bg);
         setClickable(true);
-        bar = UI.titleBar(a, a.getString(title), v -> a.back(), 0);
+        bar = UI.titleBar(a, S.g(title), v -> a.back(), 0);
         addView(bar, UI.lp(-1, -2));
         sv = new ScrollView(a);
         fade(sv);
@@ -107,7 +107,7 @@ abstract class Screen extends LinearLayout {
     /** Opt-in: a Back button at the bottom, reachable with a thumb. */
     void addBottomBack() {
         if (!Prefs.b(Prefs.B_ACT, false)) return;
-        bottomBar(new int[] {R.string.back}, new Runnable[] {a::back});
+        bottomBar(new int[] {S.back}, new Runnable[] {a::back});
     }
 
     /** One bar of equal-width, equal-height cells (48dp min) with a 1dp top border and 1dp dividers. */
@@ -116,7 +116,7 @@ abstract class Screen extends LinearLayout {
         b.setGravity(Gravity.CENTER);
         b.setPadding(UI.dp(14), 0, UI.dp(14), 0);
         for (int i = 0; i < labels.length; i++) {
-            TextView t = UI.tv(a, a.getString(labels[i]), UI.TS_LABEL, Pal.fg);
+            TextView t = UI.tv(a, S.g(labels[i]), UI.TS_LABEL, Pal.fg);
             t.setGravity(Gravity.CENTER);
             t.setSingleLine();
             t.setMinHeight(UI.dp(48));
@@ -142,7 +142,7 @@ abstract class Screen extends LinearLayout {
 
     @android.annotation.SuppressLint("NewApi")
     void state(View row, boolean on) {
-        if (android.os.Build.VERSION.SDK_INT >= 30) row.setStateDescription(a.getString(on ? R.string.on : R.string.off));
+        if (android.os.Build.VERSION.SDK_INT >= 30) row.setStateDescription(S.g(on ? S.on : S.off));
         // Announce the row as a switch (role + checked) on every API level.
         row.setAccessibilityDelegate(new View.AccessibilityDelegate() {
             @Override public void onInitializeAccessibilityNodeInfo(View v, android.view.accessibility.AccessibilityNodeInfo n) {

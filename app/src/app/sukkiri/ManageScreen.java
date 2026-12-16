@@ -35,13 +35,13 @@ final class ManageScreen extends Screen {
     String query = "";
 
     ManageScreen(MainActivity a, int mode) {
-        super(a, mode == HIDDEN ? R.string.set_hidden : mode == HOME ? R.string.set_home
-                : mode == RENAMED ? R.string.set_renamed : R.string.pick_title);
+        super(a, mode == HIDDEN ? S.set_hidden : mode == HOME ? S.set_home
+                : mode == RENAMED ? S.set_renamed : S.pick_title);
         this.mode = mode;
         removeView(sv);
         boolean pick = mode >= PICK_HIDDEN;
         if (pick) {
-            EditText q = UI.search(a, R.string.search_hint);
+            EditText q = UI.search(a, S.search_hint);
             q.addTextChangedListener(new TextWatcher() {
                 public void beforeTextChanged(CharSequence s, int i, int c, int n) { }
                 public void onTextChanged(CharSequence s, int i, int b, int c) { }
@@ -86,7 +86,7 @@ final class ManageScreen extends Screen {
             add.setGravity(Gravity.CENTER);
             add.setBackgroundColor(Pal.bg);
             add.addView(UI.icon(a, R.drawable.ic_add_circle, Pal.fg, UI.ICON));
-            TextView t = UI.tv(a, a.getString(R.string.add_more), UI.TS_CAPTION, Pal.fg);
+            TextView t = UI.tv(a, S.g(S.add_more), UI.TS_CAPTION, Pal.fg);
             t.setPaddingRelative(UI.dp(8), 0, 0, 0);
             add.addView(t);
             UI.press(add);
@@ -118,8 +118,8 @@ final class ManageScreen extends Screen {
             t.addView(nn);
         }
         row.addView(t, UI.lpw());
-        if (mode == RENAMED) row.addView(glyph(R.drawable.ic_edit, R.string.act_rename, v -> a.rename(x, this::refresh)), UI.lp(UI.dp(48), UI.dp(48)));
-        View c = glyph(R.drawable.ic_x, R.string.cd_remove, v -> remove(x));
+        if (mode == RENAMED) row.addView(glyph(R.drawable.ic_edit, S.act_rename, v -> a.rename(x, this::refresh)), UI.lp(UI.dp(48), UI.dp(48)));
+        View c = glyph(R.drawable.ic_x, S.cd_remove, v -> remove(x));
         row.addView(c, UI.lp(UI.dp(48), UI.dp(48)));
         ((LinearLayout.LayoutParams) c.getLayoutParams()).setMarginEnd(-UI.dp(12));
         FrameLayout w = new FrameLayout(a);
@@ -133,7 +133,7 @@ final class ManageScreen extends Screen {
     View glyph(int res, int cd, View.OnClickListener l) {
         FrameLayout w = new FrameLayout(a);
         w.addView(UI.icon(a, res, Pal.fg, 24), new FrameLayout.LayoutParams(UI.dp(24), UI.dp(24), Gravity.CENTER));
-        w.setContentDescription(a.getString(cd));
+        w.setContentDescription(S.g(cd));
         UI.iconPress(w);
         UI.clk(w, l);
         return w;
@@ -178,10 +178,10 @@ final class ManageScreen extends Screen {
             boolean in = s != null ? s.contains(x.key) : !x.label.equals(x.orig);
             if (mode >= PICK_HIDDEN ? x.low.contains(query) : in) items.add(x);
         }
-        int msg = mode == HIDDEN ? R.string.none_hidden : mode == HOME ? R.string.none_home : R.string.none_renamed;
-        empty.setText(msg == 0 ? "" : a.getString(msg));
+        int msg = mode == HIDDEN ? S.none_hidden : mode == HOME ? S.none_home : S.none_renamed;
+        empty.setText(msg == 0 ? "" : S.g(msg));
         emptyBox.setVisibility(items.isEmpty() && mode < PICK_HIDDEN ? View.VISIBLE : View.GONE);
-        if (mode == HIDDEN && !Lock.secure(a)) empty.setText(empty.getText() + "\n\n" + a.getString(R.string.hidden_nolock));
+        if (mode == HIDDEN && !Lock.secure(a)) empty.setText(empty.getText() + "\n\n" + S.g(S.hidden_nolock));
         ((BaseAdapter) lv.getAdapter()).notifyDataSetChanged();
     }
 

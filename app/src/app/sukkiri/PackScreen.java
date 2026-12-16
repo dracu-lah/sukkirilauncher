@@ -18,17 +18,17 @@ import java.util.List;
 
 final class PackScreen extends Screen {
     PackScreen(MainActivity a) {
-        super(a, R.string.set_iconpack);
+        super(a, S.set_iconpack);
         build();
     }
 
     void build() {
         body.removeAllViews();
                 String cur = Prefs.s(Prefs.PACK);
-        row(a.getString(R.string.pack_none), cur == null, null, null);
+        row(S.g(S.pack_none), cur == null, null, null);
         PackageManager pm = a.getPackageManager();
         List<ResolveInfo> l = Apps.packs(a);
-        if (l.isEmpty()) note(a.getString(R.string.pack_empty));
+        if (l.isEmpty()) note(S.g(S.pack_empty));
         for (ResolveInfo ri : l) {
             String pk = ri.activityInfo.packageName;
             row(ri.loadLabel(pm).toString(), pk.equals(cur), pk, ri.loadIcon(pm));

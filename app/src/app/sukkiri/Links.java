@@ -33,28 +33,28 @@ final class Links {
 
     /** Website, source and issue rows; coffee and sponsor rows except in the Play build. */
     static View[] rows(MainActivity a, Runnable before, int padX) {
-        View web = row(a, R.drawable.ic_web, R.string.sup_website, SITE, before, padX);
-        View src = row(a, R.drawable.ic_github, R.string.sup_source, REPO, before, padX);
-        View bug = row(a, R.drawable.ic_bug, R.string.sup_issue, ISSUES, before, padX);
+        View web = row(a, R.drawable.ic_web, S.sup_website, SITE, before, padX);
+        View src = row(a, R.drawable.ic_github, S.sup_source, REPO, before, padX);
+        View bug = row(a, R.drawable.ic_bug, S.sup_issue, ISSUES, before, padX);
         if (a.getResources().getBoolean(R.bool.play_build)) return new View[] {web, src, bug};
         return new View[] {
-            row(a, R.drawable.ic_cup, R.string.sup_coffee, COFFEE, before, padX),
-            row(a, R.drawable.ic_heart, R.string.sup_sponsors, SPONSORS, before, padX), web, src, bug};
+            row(a, R.drawable.ic_cup, S.sup_coffee, COFFEE, before, padX),
+            row(a, R.drawable.ic_heart, S.sup_sponsors, SPONSORS, before, padX), web, src, bug};
     }
 
     static LinearLayout row(MainActivity a, int icon, int label, String url, Runnable before, int padX) {
-        LinearLayout r = UI.item(a, a.getString(label), null, UI.TS_ROW, padX);
+        LinearLayout r = UI.item(a, S.g(label), null, UI.TS_ROW, padX);
         ImageView i = UI.icon(a, icon, Pal.fg, 24);
         i.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         UI.put(r, i, 24, 24);
-        String name = a.getString(label);
-        r.setContentDescription(a.getString(R.string.sup_open, name));
+        String name = S.g(label);
+        r.setContentDescription(S.g(S.sup_open, name));
         UI.press(r);
         r.setAccessibilityDelegate(new View.AccessibilityDelegate() {
             @Override public void onInitializeAccessibilityNodeInfo(View v, AccessibilityNodeInfo n) {
                 super.onInitializeAccessibilityNodeInfo(v, n);
                 n.addAction(new AccessibilityNodeInfo.AccessibilityAction(
-                        AccessibilityNodeInfo.ACTION_CLICK, a.getString(R.string.sup_act)));
+                        AccessibilityNodeInfo.ACTION_CLICK, S.g(S.sup_act)));
             }
         });
         UI.clk(r, v -> { if (before != null) before.run(); open(a, url); });

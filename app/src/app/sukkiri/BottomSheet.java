@@ -115,7 +115,7 @@ final class BottomSheet extends FrameLayout {
         setPadding(Ins.l, 0, Ins.r, Ins.b);
     }
 
-    BottomSheet title(int res) { return title(a.getString(res)); }
+    BottomSheet title(int res) { return title(S.g(res)); }
 
     /** Header row: back arrow (closes the sheet) and a 20sp bold title. */
     BottomSheet title(CharSequence t) {
@@ -251,6 +251,6 @@ final class BottomSheet extends FrameLayout {
     /** Message with one OK button. */
     static void info(MainActivity a, CharSequence title, CharSequence msg) {
         new BottomSheet(a).title(title).msg(msg)
-                .buttons(new CharSequence[] {a.getString(R.string.ok)}, new Runnable[] {null}).show();
+                .buttons(new CharSequence[] {S.g(S.ok)}, new Runnable[] {null}).show();
     }
 }
