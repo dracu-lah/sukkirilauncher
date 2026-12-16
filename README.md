@@ -1,8 +1,10 @@
 # Sukkiri Launcher
 
+![Sukkiri Launcher: minimal launcher](store/graphics/out/og.png)
+
 A minimal, lightweight Android launcher with low RAM use. No ads, no analytics, no internet permission.
 
-Website: [sukkirilauncher.com](https://sukkirilauncher.com)
+Website: [sukkirilauncher.com](https://sukkirilauncher.com) · Download: [latest release](https://github.com/dracu-lah/sukkiri/releases/latest)
 
 ## Screenshots
 
