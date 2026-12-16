@@ -1,0 +1,11 @@
+# Sukkiri Launcher
+
+> A minimal, lightweight Android launcher in a 90 KB APK (under 100 KB). Free software (GPLv3), no ads, no analytics, no internet permission.
+
+Measured on one phone against five open-source launchers: Sukkiri APK 90 KB, RAM about 18.6 MB at rest. The next smallest APK measured is 2.5 MB. Numbers and method are public.
+
+- [Home](https://sukkirilauncher.com/): features, download, FAQ
+- [Launcher comparison](https://sukkirilauncher.com/compare/): APK size, RAM, permissions next to Olauncher, KISS, uLauncher, Kvaesitso, Unlauncher
+- [How to measure launcher RAM](https://sukkirilauncher.com/guides/launcher-ram-usage): adb steps
+- [Privacy policy](https://sukkirilauncher.com/privacy)
+- [Source and releases](https://github.com/dracu-lah/sukkirilauncher)

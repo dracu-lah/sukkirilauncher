@@ -4,12 +4,12 @@
 Sukkiri Launcher
 
 ## Short description (max 80)
-Minimal, lightweight launcher. Low RAM, no ads, offline.
+Minimal launcher under 100 KB. Low RAM, no ads, offline.
 
-(55 characters)
+(56 characters)
 
 ## Full description (max 4000)
-Sukkiri Launcher is a minimal launcher: a lightweight Android launcher with low RAM use.
+Sukkiri Launcher is a minimal launcher in a 90 KB APK, under 100 KB. A small, lightweight Android launcher with low RAM use.
 
 Your home shows a clock and the few apps you pick. Type a few letters to find anything else.
 

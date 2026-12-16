@@ -37,7 +37,7 @@ def foot(up):
     ])
     return f"""<!--shell:foot-->
 <footer class="bot"><div class="in">
-<div class="fg"><div class="fb"><a class="brand" href="{up}index.html"><img src="{up}favicon.svg" width="32" height="32" alt=""><span>Sukkiri Launcher</span></a><p><a href="https://sukkirilauncher.com">sukkirilauncher.com</a></p></div>{cols}</div>
+<div class="fg"><div class="fb"><a class="brand" href="{up}index.html"><img src="{up}favicon.svg" width="32" height="32" alt=""><span>Sukkiri Launcher</span></a><p>A minimal Android launcher in a 90 KB APK, under 100 KB.<br><a href="https://sukkirilauncher.com">sukkirilauncher.com</a></p></div>{cols}</div>
 <p class="fine">Sukkiri Launcher, free software under GPLv3. Copyright 2026 Nevil Krishna K.{"<br>Google Play and the Google Play logo are trademarks of Google LLC." if PLAY_LIVE else ""}</p>
 </div></footer>
 <!--/shell:foot-->"""

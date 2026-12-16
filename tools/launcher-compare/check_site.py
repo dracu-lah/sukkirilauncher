@@ -60,4 +60,13 @@ try:
 except ImportError: pass
 try: json.loads((SITE / "site.webmanifest").read_text())["icons"]
 except Exception as e: bad.append(f"site.webmanifest invalid {e}")
+_i = (SITE / "index.html").read_text(encoding="utf-8")
+_ld = [json.loads(m) for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>', _i, re.S)]
+_app = next((d for d in _ld if d.get("@type") == "SoftwareApplication"), None)
+if not _app: bad.append("index.html: no SoftwareApplication JSON-LD")
+else:
+    for k in ("fileSize", "downloadUrl", "operatingSystem", "applicationCategory", "offers"):
+        if k not in _app: bad.append(f"index.html: SoftwareApplication missing {k}")
+if not any(d.get("@type") == "FAQPage" for d in _ld): bad.append("index.html: no FAQPage JSON-LD")
+if "<h1>" not in _i or _i.count("<h1") != 1: bad.append("index.html: need exactly one h1")
 print("\n".join(bad) or "site OK"); sys.exit(1 if bad else 0)

@@ -54,7 +54,7 @@
     <string name="set_shade">Swipe down for notifications</string>
     <string name="set_bio">Lock hidden apps</string>
     <string name="set_font">Font size</string>
-    <string name="about_text">A small independent home screen.</string>
+    <string name="about_text">A small independent home screen, under 100 KB.</string>
 
     <string name="theme_0">Ink</string>
     <string name="theme_1">Paper</string>
