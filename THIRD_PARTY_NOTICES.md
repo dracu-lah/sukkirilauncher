@@ -61,3 +61,7 @@ Lawnchair was considered and left out: it is not on F-Droid.
 ## Google Play badge
 
 `site/img/google-play-badge.png` is the official English "Get it on Google Play" badge, the original file from https://play.google.com/intl/en_us/badges/ (`en_badge_web_generic.png`), unmodified. It is used under the Google Play badge guidelines: no recolouring, no opacity change, no cropping, its clear space kept and shown at least 40 px high. It is shown without a link until the app is live on Google Play. Google Play and the Google Play logo are trademarks of Google LLC.
+
+## Adwaita Sans
+
+`store/graphics/fonts/AdwaitaSans-Regular.ttf` is Adwaita Sans by the GNOME Project, based on Inter by Rasmus Andersson, licensed under the SIL Open Font License 1.1. It is used only to render the store and social graphics; the app does not ship it.

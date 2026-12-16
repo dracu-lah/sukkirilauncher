@@ -9,22 +9,20 @@ RAW = "../../shots/raw/"  # relative to src/*.html
 CHROME = "chromium-browser"
 
 CSS = """
+@font-face{font-family:"Adwaita Sans Local";src:url(../fonts/AdwaitaSans-Regular.ttf);font-weight:100 900}
 *{box-sizing:border-box;margin:0}
 html,body{width:%(w)dpx;height:%(h)dpx;overflow:hidden}
-body{position:relative;background:#fff;font-family:"DejaVu Sans","Verdana","Arial",sans-serif;-webkit-font-smoothing:antialiased}
-.split{position:absolute;inset:0;background:linear-gradient(%(ang)ddeg,#fff 0 %(cut)d%%,#000 %(cut)d%%)}
-.circle{position:absolute;border-radius:50%%;background:#fff;mix-blend-mode:difference}
+body{position:relative;background:#000;font-family:"Adwaita Sans Local",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .grid{position:absolute;display:flex;gap:%(gap)dpx;transform:translate(-50%%,-50%%) rotate(-30deg)}
 .col{display:flex;flex-direction:column;gap:%(gap)dpx;flex:none}
-.card{position:relative;width:%(cw)dpx;border-radius:%(cr)dpx;overflow:hidden;flex:none;border:3px solid #8a8a8a;background:#000}
+.card{position:relative;width:%(cw)dpx;border-radius:%(cr)dpx;overflow:hidden;flex:none;border:1px solid #3a3a3a;background:#000}
 .card i{position:absolute;inset:0;background-repeat:no-repeat}
 .hd{display:flex;align-items:center;justify-content:flex-start;padding:0 %(hp)dpx;font-weight:800;text-transform:uppercase;letter-spacing:.04em;line-height:1.02}
-.hd.w{background:#fff;color:#000}.hd.b{background:#000;color:#fff;border-color:#4a4a4a}
-.cap{position:absolute;display:flex;align-items:center;gap:%(lg)dpx;background:#000;color:#fff;border:2px solid #fff;border-radius:999px;padding:%(cp)dpx %(cq)dpx;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:%(fs)dpx;white-space:nowrap}
+.hd.w{background:#fff;color:#000}.hd.b{background:#000;color:#fff;}
+.cap{position:absolute;display:flex;align-items:center;gap:%(lg)dpx;color:#fff;font-weight:400;letter-spacing:.14em;text-transform:uppercase;font-size:%(fs)dpx;white-space:nowrap}
 .cap.bare{background:none;border:0;padding:0}
-.cap.bare span{mix-blend-mode:difference}
 .cap img{width:%(lo)dpx;height:%(lo)dpx;border-radius:22%%;display:block}
-.h1{position:absolute;color:#fff;mix-blend-mode:difference;font-weight:800;text-transform:uppercase;letter-spacing:.03em;line-height:1.02}
+.h1{position:absolute;color:#fff;font-weight:400;text-transform:uppercase;letter-spacing:.06em;line-height:1.05}
 """
 
 SITE_IMG = "../../../site/img/"  # public site screens, used by the og target
@@ -55,7 +53,7 @@ def corners(w, h, m, fs, bottom_left=False, bare=True, badge=True):
     side = "left" if bottom_left else "right"
     b = f'<div class="cap{" bare" if bare else ""}" style="left:{m}px;top:{m}px"><img src="../../../site/favicon.svg" alt=""><span>Sukkiri Launcher</span></div>' if badge else ""
     return (b +
-            f'<div class="cap" style="{side}:{m}px;bottom:{m}px;text-transform:none;letter-spacing:.06em">sukkirilauncher.com</div>')
+            f'<div class="cap" style="{side}:{m}px;{"bottom" if bottom_left else "top"}:{m}px;{"" if bottom_left else "height:%dpx;"%(fs*2+10)}text-transform:none;letter-spacing:.05em;font-weight:400;opacity:.7">sukkirilauncher.com</div>')
 
 def grid(cols, cx, cy, offs):
     cs = "".join(f'<div class="col" style="margin-top:{o}px">{"".join(c)}</div>' for c, o in zip(cols, offs))
@@ -69,8 +67,7 @@ def collage1():
         [c("apps-dark", 140, 1500), c("settings-light", 300, 1400)],
         [c("menu-light", 1340, 1060), c("theme-light", 330, 1500)],
     ]
-    body = ('<div class="split"></div><div class="circle" style="width:900px;height:900px;left:-330px;top:980px"></div>'
-            '<div class="h1" style="left:80px;top:190px;font-size:84px">Sukkiri<br>launcher</div>'
+    body = ('<div class="h1" style="left:80px;top:190px;font-size:84px">Sukkiri<br>launcher</div>'
             + grid(cols, 690, 1320, [-90, 150]) + corners(1080, 1920, 64, 26))
     page("screenshot-1-collage", 1080, 1920, body, cw=CW, gap=40, cr=46, hp=36)
 
@@ -80,9 +77,7 @@ def collage2():
         [c("settings-dark", 300, 1500), c("apps-light", 140, 1400)],
         [c("home-light", 150, 1300), c("theme-dark", 330, 1500)],
     ]
-    body = ('<div class="split" style="background:linear-gradient(120deg,#fff 0 58%,#000 58%)"></div>'
-            '<div class="circle" style="width:900px;height:900px;left:-330px;top:980px"></div>'
-            '<div class="h1" style="left:80px;top:190px;font-size:84px">Lightweight<br>low RAM</div>'
+    body = ('<div class="h1" style="left:80px;top:190px;font-size:84px">Lightweight<br>low RAM</div>'
             + grid(cols, 690, 1320, [-90, 150]) + corners(1080, 1920, 64, 26))
     page("screenshot-2-collage", 1080, 1920, body, cw=CW, gap=40, cr=46, hp=36)
 
@@ -91,11 +86,8 @@ def upright(n, name, shot, line1, line2, tone="a", crop=(100, 2000)):
     pw = 700
     y0, hh = crop
     ph = round(hh * pw / 1080)
-    split = "120deg,#fff 0 46%,#000 46%" if tone == "a" else "120deg,#000 0 46%,#fff 46%"
-    body = (f'<div class="split" style="background:linear-gradient({split})"></div>'
-            f'<div class="circle" style="width:1000px;height:1000px;left:-260px;top:1000px"></div>'
-            f'<div class="h1" style="left:80px;top:210px;font-size:84px">{line1}<br>{line2}</div>'
-            f'<div style="position:absolute;right:90px;top:520px;width:{pw}px;height:{ph}px;border-radius:64px;overflow:hidden;border:3px solid #8a8a8a;background:#000">'
+    body = (f'<div class="h1" style="left:80px;top:210px;font-size:84px">{line1}<br>{line2}</div>'
+            f'<div style="position:absolute;right:90px;top:520px;width:{pw}px;height:{ph}px;border-radius:64px;overflow:hidden;border:1px solid #3a3a3a;background:#000">'
             f'<img src="{RAW}{shot}.png" style="width:100%;display:block;margin-top:-{round(y0*pw/1080)}px"></div>'
             + corners(1080, 1920, 64, 26))
     page(f"screenshot-{n}-{name}", 1080, 1920, body)
@@ -105,12 +97,10 @@ def feature():
     cw = 250
     c = lambda s, y, h: card(s, y, h, cw)
     cols = [
-        [c("apps-dark", 140, 1500), c("settings-light", 300, 1300)],
-        [c("theme-light", 330, 1500), c("home-light", 150, 1100)],
+        [c("apps-dark", 140, 1500), c("settings-light", 300, 1900)],
+        [c("theme-light", 330, 1500), c("home-light", 150, 1900)],
     ]
-    body = ('<div class="split" style="background:linear-gradient(120deg,#fff 0 36%,#000 36%)"></div>'
-            '<div class="circle" style="width:760px;height:760px;left:-330px;top:-120px"></div>'
-            '<img src="../../../site/favicon.svg" alt="" style="position:absolute;left:48px;top:96px;width:76px;height:76px;border-radius:22%">'
+    body = ('<img src="../../../site/favicon.svg" alt="" style="position:absolute;left:48px;top:96px;width:76px;height:76px;border-radius:22%">'
             '<div class="h1" style="left:48px;top:192px;font-size:50px">Sukkiri<br>launcher</div>'
             + grid(cols, 790, 250, [-50, 60]) + corners(1024, 500, 28, 14, True, False, False))
     page("feature-graphic", 1024, 500, body, cw=cw, gap=24, cr=30, hp=22)
@@ -120,14 +110,12 @@ def og():
     cw = 300
     c = lambda s, y, h: card(s, y, h, cw, SITE_IMG)
     cols = [
-        [c("apps-light", 140, 1500), c("settings", 300, 1300)],
-        [c("theme-light", 330, 1500), c("home", 150, 1100)],
+        [c("apps-light", 140, 1500), c("settings", 300, 1900)],
+        [c("theme-light", 330, 1500), c("home", 150, 1900)],
     ]
-    body = ('<div class="split" style="background:linear-gradient(120deg,#fff 0 38%,#000 38%)"></div>'
-            '<div class="circle" style="width:900px;height:900px;left:-350px;top:-220px"></div>'
-            '<img src="../../../site/favicon.svg" alt="" style="position:absolute;left:56px;top:120px;width:140px;height:140px;border-radius:22%">'
-            '<div class="h1" style="left:56px;top:290px;font-size:60px">Sukkiri<br>launcher</div>'
-            + grid(cols, 890, 300, [-60, 70]) + corners(1200, 630, 34, 17, True, False, False))
+    body = ('<img src="../../../site/favicon.svg" alt="" style="position:absolute;left:56px;top:120px;width:140px;height:140px;border-radius:22%">'
+            '<div class="h1" style="left:56px;top:290px;font-size:64px">Sukkiri<br>launcher</div>'
+            + grid(cols, 1010, 330, [-40, 20]) + corners(1200, 630, 34, 17, True, False, False))
     page("og", 1200, 630, body, cw=cw, gap=28, cr=34, hp=26)
     import shutil
     shutil.copyfile(os.path.join(HERE, "out", "og.png"), os.path.join(HERE, "..", "..", "site", "img", "og.png"))
