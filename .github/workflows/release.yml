@@ -62,6 +62,11 @@ jobs:
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;36.0.0" "platforms;android-36"
+      # zopfli makes the release APK match the local size. Installed in its own step, with no
+      # secrets in the environment and wheels only, so no package code runs next to the keystore.
+      - name: Install zopfli
+        run: |
+          python3 -m pip install --quiet --only-binary=:all: --target "$RUNNER_TEMP/zp" zopfli==0.4.3
       - name: Build and sign with the release key
         if: steps.ver.outputs.skip != 'true'
         env:
@@ -73,8 +78,6 @@ jobs:
           ks="$RUNNER_TEMP/release.keystore"
           printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$ks"
           export SUKKIRI_KEYSTORE="$ks" SUKKIRI_KS_PASS="$KEYSTORE_PASSWORD" SUKKIRI_KS_ALIAS="$KEY_ALIAS"
-          # zopfli makes the release APK match the local size (build.sh uses it when importable)
-          python3 -m pip install --quiet --target "$RUNNER_TEMP/zp" zopfli==0.4.3
           export ZOPFLI_PATH="$RUNNER_TEMP/zp"
           app/build.sh
           app/build-aab.sh
