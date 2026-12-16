@@ -43,7 +43,7 @@
 <p class="crumbs"><a href="../index.html">Sukkiri</a> / <a href="index.html">Compare</a> / µLauncher</p>
 <h1>Sukkiri vs µLauncher</h1>
 <p class="lead">Two Android launchers, same phone, same method. µLauncher is free software (MIT). Sukkiri is not affiliated with it.</p>
-<p class="sub" data-k="ulauncher.summary">Measurements have not been added yet.</p>
+<p class="sub" data-k="ulauncher.summary">On the test phone, Sukkiri's settled memory use was 18.6 MB and µLauncher's was 41.2 MB. Sukkiri used 22.6 MB (55%) less. One phone and one run, so read small gaps with care.</p>
 <section class="vs" aria-label="The two launchers">
 <div class="card"><img class="aic" src="../favicon.svg" width="72" height="72" alt="Sukkiri icon"><b>Sukkiri</b><span>Minimal launcher</span></div>
 <div class="card"><img class="aic" src="../img/launchers/ulauncher.png" width="72" height="72" alt="µLauncher icon"><b>µLauncher</b><span class="mono">de.jrpie.android.launcher</span></div>
@@ -52,18 +52,18 @@
 <div class="tw"><table>
 <thead><tr><th scope="col">Measure</th><th scope="col">Sukkiri</th><th scope="col">µLauncher</th></tr></thead>
 <tbody>
-<tr><th scope="row">RAM, TOTAL PSS</th><td class="num"><span data-k="sukkiri.pss_mb">—</span></td><td class="num"><span data-k="ulauncher.pss_mb">—</span></td></tr>
-<tr><th scope="row">APK size</th><td class="num"><span data-k="sukkiri.apk_kb">—</span></td><td class="num"><span data-k="ulauncher.apk_kb">—</span></td></tr>
-<tr><th scope="row">Installed size</th><td class="num"><span data-k="sukkiri.installed_mb">—</span></td><td class="num"><span data-k="ulauncher.installed_mb">—</span></td></tr>
-<tr><th scope="row">Cold start</th><td class="num"><span data-k="sukkiri.cold_ms">—</span></td><td class="num"><span data-k="ulauncher.cold_ms">—</span></td></tr>
-<tr><th scope="row">Licence</th><td class="num"><span data-k="sukkiri.licence">—</span></td><td class="num"><span data-k="ulauncher.licence">—</span></td></tr>
-<tr><th scope="row">Internet permission</th><td class="num"><span data-k="sukkiri.internet">—</span></td><td class="num"><span data-k="ulauncher.internet">—</span></td></tr>
-<tr><th scope="row">Trackers (F-Droid)</th><td class="num"><span data-k="sukkiri.trackers">—</span></td><td class="num"><span data-k="ulauncher.trackers">—</span></td></tr>
-<tr><th scope="row">Version tested</th><td class="num"><span data-k="sukkiri.version">—</span></td><td class="num"><span data-k="ulauncher.version">—</span></td></tr>
+<tr><th scope="row">RAM, TOTAL PSS</th><td class="num"><span data-k="sukkiri.pss_mb">18.6 MB</span></td><td class="num"><span data-k="ulauncher.pss_mb">41.2 MB</span></td></tr>
+<tr><th scope="row">APK size</th><td class="num"><span data-k="sukkiri.apk_kb">86 KB</span></td><td class="num"><span data-k="ulauncher.apk_kb">3.9 MB</span></td></tr>
+<tr><th scope="row">Installed size</th><td class="num"><span data-k="sukkiri.installed_mb">0.1 MB</span></td><td class="num"><span data-k="ulauncher.installed_mb">3.9 MB</span></td></tr>
+<tr><th scope="row">Cold start</th><td class="num"><span data-k="sukkiri.cold_ms">108 ms</span></td><td class="num"><span data-k="ulauncher.cold_ms">239 ms</span></td></tr>
+<tr><th scope="row">Licence</th><td class="num"><span data-k="sukkiri.licence">GPL-3.0-or-later</span></td><td class="num"><span data-k="ulauncher.licence">MIT</span></td></tr>
+<tr><th scope="row">Internet permission</th><td class="num"><span data-k="sukkiri.internet">No</span></td><td class="num"><span data-k="ulauncher.internet">No</span></td></tr>
+<tr><th scope="row">Trackers (F-Droid)</th><td class="num"><span data-k="sukkiri.trackers">0</span></td><td class="num"><span data-k="ulauncher.trackers">0</span></td></tr>
+<tr><th scope="row">Version tested</th><td class="num"><span data-k="sukkiri.version">—</span></td><td class="num"><span data-k="ulauncher.version">0.2.13</span></td></tr>
 </tbody></table></div>
 <p class="src">Lower is smaller for RAM, size and start time. A dash means that number has not been measured yet.</p></section>
 <section id="method"><h2>How we measured</h2>
-<div class="card prose"><p>Device: <span data-k="meta.device">—</span>, Android <span data-k="meta.android">—</span>. Measured on <span data-k="meta.date">—</span>.</p>
+<div class="card prose"><p>Device: <span data-k="meta.device">23049PCD8I</span>, Android <span data-k="meta.android">17</span>. Measured on <span data-k="meta.date">2026-12-16</span>.</p>
 <p>Each launcher was installed from its F-Droid APK, set as the home app, and the Home key was pressed. After 10 seconds we read TOTAL PSS from <code>dumpsys meminfo</code> three times, 5 seconds apart. Each read is the second call: the first call on a fresh process reports a short-lived spike that the call itself causes. PSS is the app's share of memory, with shared pages split between the processes that use them.</p>
 <p>Then each launcher is cold started 5 times: another app in front, <code>am force-stop</code>, then the Home intent through <code>am start -W</code>. Cold start is the median of the 5 times <code>am</code> reports. Launch RAM is the median of 5 PSS reads, 3 seconds after each cold start. The whole run was repeated 3 times and the table shows the median of the 3 runs. Installed size is the size of the app's code folder. All launchers ran with default settings and no widgets or icon packs. One device: treat small differences as noise. The script is <code>tools/launcher-compare/measure.sh</code> and you can run it yourself; see the <a href="../guides/launcher-ram-usage.html">guide</a>.</p></div></section>
 <section><h2>More comparisons</h2><p class="sub"><a href="index.html">All launchers</a> &middot; <a href="sukkiri-vs-olauncher.html">Olauncher</a> &middot; <a href="sukkiri-vs-kiss.html">KISS launcher</a> &middot; <a href="sukkiri-vs-kvaesitso.html">Kvaesitso</a> &middot; <a href="sukkiri-vs-unlauncher.html">Unlauncher</a></p></section>

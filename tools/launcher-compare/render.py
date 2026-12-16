@@ -63,7 +63,7 @@ def fmt(key, v):
     if key == "pss_mb" or key == "installed_mb":
         return f"{v:.1f} MB"
     if key == "apk_kb":
-        return f"{v:,} KB"
+        return f"{v / 1024:.1f} MB" if v >= 1024 else f"{v} KB"
     if key == "cold_ms":
         return f"{v} ms"
     return str(v)
