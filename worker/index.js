@@ -52,7 +52,7 @@ export default {
       .on('script[type="application/ld+json"]', {
         text(t) {
           t.replace(
-            t.text.replace(/"fileSize":"\d+ B"/, `"fileSize":"${apk.size} B"`).replace(/"softwareVersion":\s*"[^"]*"/, `"softwareVersion":"${apk.version}"`),
+            t.text.replace(/data-apk-size>[^<]*</g, `data-apk-size>${label}<`).replace(/"fileSize":"\d+ B"/, `"fileSize":"${apk.size} B"`).replace(/"softwareVersion":\s*"[^"]*"/, `"softwareVersion":"${apk.version}"`),
             { html: true },
           );
         },
