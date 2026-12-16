@@ -9,3 +9,6 @@ See store/release-1.0.2/whats-new.txt.
 ## Template for later releases
 - What changed (one line each)
 - Fixes
+
+## 1.0.3
+See store/release-1.0.3/whats-new.txt.

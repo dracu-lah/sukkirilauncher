@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3 - 2026-12-17
+
+- Smaller APK: about 4 KB less than 1.0.2 (signed with APK signature schemes v1 and v2 only). Same app, no feature changes.
+
 ## 1.0.2 - 2026-12-16
 
 - Double-tap to lock keeps fingerprint unlock working on Android 9 and newer. It uses an optional accessibility service that you turn on yourself. It reads nothing from your screen.
