@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1 - 2026-12-16
+
+- New app icon: soft white kanji over clouds.
+- Opening an app uses the system open animation.
+- Pressing Home from an app keeps you on the app drawer.
+- Package id is now com.sukkirilauncher (the Play Store id). Install this as a new app; uninstall 1.0.0 afterwards.
+
 ## 1.0.0 - 2026-12-16
 
 First stable release.
