@@ -19,7 +19,7 @@ mkdir -p $B/gen $B/classes $B/dex
 
 "$BT/aapt2" compile --dir res -o $B/res.zip
 "$BT/aapt2" link -I "$JAR" --manifest AndroidManifest.xml --java $B/gen \
-  --min-sdk-version 21 --target-sdk-version 36 --version-code "$VERSION_CODE" --version-name "$VERSION_NAME" \
+  --rename-manifest-package com.sukkirilauncher --min-sdk-version 21 --target-sdk-version 36 --version-code "$VERSION_CODE" --version-name "$VERSION_NAME" \
   --proguard $B/rules.pro --no-auto-version -o $B/base.apk $B/res.zip
 
 javac -Xlint:-options -XDstringConcat=inline -source 8 -target 8 -g:none -bootclasspath "$JAR:$BT/core-lambda-stubs.jar" \
