@@ -2,10 +2,13 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "sukkiri",
   "compatibility_date": "2026-12-10",
+  "main": "worker/index.js",
   "workers_dev": false,
   "preview_urls": false,
   "assets": {
     "directory": "site",
+    "binding": "ASSETS",
+    "run_worker_first": ["/", "/index.html", "/download", "/download.apk"],
     "not_found_handling": "404-page"
   },
   "routes": [

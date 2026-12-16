@@ -26,7 +26,7 @@ for f in sorted(SITE.rglob("*.html")):
     p = P(); p.feed(f.read_text(encoding="utf-8"))
     rel = f.relative_to(SITE)
     for r in p.refs:
-        if re.match(r"(https?:|mailto:|#|data:)", r) or r == "":
+        if re.match(r"(https?:|mailto:|#|data:)", r) or r in ("", "/download"):  # /download is a Worker route
             continue
         path = r.split("#")[0].split("?")[0]
         tgt = (SITE / path.lstrip("/")) if path.startswith("/") else (f.parent / path)

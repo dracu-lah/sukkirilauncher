@@ -1,0 +1,52 @@
+// Fronts the static site: /download redirects to the latest release APK, and
+// the home page shows the live APK size. Static HTML values are the fallback.
+const API = "https://api.github.com/repos/dracu-lah/sukkirilauncher/releases/latest";
+const RELEASES = "https://github.com/dracu-lah/sukkirilauncher/releases/latest";
+const TTL = 600;
+
+async function latestApk(ctx) {
+  const key = new Request(API);
+  const cache = caches.default;
+  let res = await cache.match(key);
+  if (!res) {
+    res = await fetch(API, { headers: { "User-Agent": "sukkiri-site", Accept: "application/vnd.github+json" } });
+    if (!res.ok) return null;
+    res = new Response(res.body, res);
+    res.headers.set("Cache-Control", `public, max-age=${TTL}`);
+    ctx.waitUntil(cache.put(key, res.clone()));
+  }
+  const rel = await res.json();
+  const apk = (rel.assets || []).find((a) => a.name.endsWith(".apk"));
+  return apk ? { url: apk.browser_download_url, size: apk.size, version: String(rel.tag_name || "").replace(/^v/, "") } : null;
+}
+
+export default {
+  async fetch(request, env, ctx) {
+    const { pathname } = new URL(request.url);
+    if (pathname === "/download" || pathname === "/download.apk") {
+      let apk = null;
+      try { apk = await latestApk(ctx); } catch {}
+      return new Response(null, {
+        status: 302,
+        headers: { Location: apk ? apk.url : RELEASES, "Cache-Control": "public, max-age=300" },
+      });
+    }
+    const res = await env.ASSETS.fetch(request);
+    if (!res.headers.get("Content-Type")?.includes("text/html")) return res;
+    let apk = null;
+    try { apk = await latestApk(ctx); } catch {}
+    if (!apk) return res;
+    const label = `${apk.size.toLocaleString("en-US")} bytes`;
+    return new HTMLRewriter()
+      .on("[data-apk-size]", { element(e) { e.setInnerContent(label); } })
+      .on('script[type="application/ld+json"]', {
+        text(t) {
+          t.replace(
+            t.text.replace(/"fileSize":"\d+ B"/, `"fileSize":"${apk.size} B"`).replace(/"softwareVersion":\s*"[^"]*"/, `"softwareVersion":"${apk.version}"`),
+            { html: true },
+          );
+        },
+      })
+      .transform(res);
+  },
+};
