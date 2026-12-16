@@ -71,7 +71,15 @@ mv $B/proto/resources.pb $B/base/
 cp $B/dex/classes.dex $B/base/dex/
 (cd $B/base && zip -q -r -X ../base.zip .)
 
-java -jar "$BTJAR" build-bundle --modules=$B/base.zip --output=$B/unsigned.aab --overwrite
+# Baseline profile (same wildcard rules as build.sh), shipped as bundle metadata so Play installs it with the app.
+MD=()
+PG="$SDK/cmdline-tools/latest/bin/profgen"
+if [ -x "$PG" ]; then
+  (cd $B/dex && zip -q -X dex.apk classes.dex)
+  "$PG" bin baseline-prof.txt --apk $B/dex/dex.apk --output $B/baseline.prof --output-meta $B/baseline.profm
+  MD=(--metadata-file=com.android.tools.build.profiles/baseline.prof:$B/baseline.prof --metadata-file=com.android.tools.build.profiles/baseline.profm:$B/baseline.profm)
+fi
+java -jar "$BTJAR" build-bundle --modules=$B/base.zip --output=$B/unsigned.aab --overwrite "${MD[@]}"
 cp $B/unsigned.aab $B/sukkiri.aab
 jarsigner -keystore "$KS" -storepass "$KPASS" -keypass "${SUKKIRI_KEY_PASS:-$KPASS}" \
   -sigalg SHA256withRSA -digestalg SHA-256 $B/sukkiri.aab "$KALIAS" >/dev/null
