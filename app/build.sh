@@ -39,9 +39,12 @@ java -cp "$BT/lib/d8.jar" com.android.tools.r8.R8 --release --min-api 21 --lib "
   --output $B/dex $(find $B/classes -name '*.class')
 
 "$BT/aapt2" optimize --collapse-resource-names --shorten-resource-paths -o $B/opt.apk $B/base.apk
-cp $B/opt.apk $B/unsigned.apk
-touch -d '2026-01-01 00:00:00' $B/dex/classes.dex
-(cd $B/dex && zip -q -X -j ../unsigned.apk classes.dex)
+# Repack at 7z's maximum deflate (smaller than zip -9); resources.arsc stays stored (API 30+ needs it uncompressed).
+rm -rf $B/pack $B/unsigned.apk; mkdir $B/pack
+unzip -q $B/opt.apk -d $B/pack; cp $B/dex/classes.dex $B/pack/
+find $B/pack -exec touch -d '2026-01-01 00:00:00' {} +
+(cd $B/pack && 7z a -tzip -mx9 -mpass=15 -mfb=258 -mtc=off ../unsigned.apk AndroidManifest.xml classes.dex res >/dev/null \
+  && 7z a -tzip -mx0 -mtc=off ../unsigned.apk resources.arsc >/dev/null)
 "$BT/zipalign" -f -p 4 $B/unsigned.apk $B/aligned.apk
 
 # A missing keystore is only auto-created for the local debug default; a custom keystore must exist.
