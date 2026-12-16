@@ -78,7 +78,7 @@ def collage2():
     c = lambda s, y, h: card(s, y, h, CW)
     cols = [
         [c("settings-dark", 300, 1500), c("apps-light", 140, 1400)],
-        [c("hidden-light", 300, 1300), c("theme-dark", 330, 1500)],
+        [c("home-light", 150, 1300), c("theme-dark", 330, 1500)],
     ]
     body = ('<div class="split" style="background:linear-gradient(120deg,#fff 0 58%,#000 58%)"></div>'
             '<div class="circle" style="width:900px;height:900px;left:-330px;top:980px"></div>'
@@ -109,7 +109,7 @@ def feature():
         [c("theme-light", 330, 1500), c("home-light", 150, 1100)],
     ]
     body = ('<div class="split" style="background:linear-gradient(120deg,#fff 0 36%,#000 36%)"></div>'
-            '<div class="circle" style="width:520px;height:520px;left:-210px;top:-130px"></div>'
+            '<div class="circle" style="width:760px;height:760px;left:-330px;top:-120px"></div>'
             '<img src="../../../site/favicon.svg" alt="" style="position:absolute;left:48px;top:96px;width:76px;height:76px;border-radius:22%">'
             '<div class="h1" style="left:48px;top:192px;font-size:50px">Sukkiri<br>launcher</div>'
             + grid(cols, 790, 250, [-50, 60]) + corners(1024, 500, 28, 14, True, False, False))
@@ -124,7 +124,7 @@ def og():
         [c("theme-light", 330, 1500), c("home", 150, 1100)],
     ]
     body = ('<div class="split" style="background:linear-gradient(120deg,#fff 0 38%,#000 38%)"></div>'
-            '<div class="circle" style="width:620px;height:620px;left:-250px;top:-160px"></div>'
+            '<div class="circle" style="width:900px;height:900px;left:-350px;top:-220px"></div>'
             '<img src="../../../site/favicon.svg" alt="" style="position:absolute;left:56px;top:120px;width:140px;height:140px;border-radius:22%">'
             '<div class="h1" style="left:56px;top:290px;font-size:60px">Sukkiri<br>launcher</div>'
             + grid(cols, 890, 300, [-60, 70]) + corners(1200, 630, 34, 17, True, False, False))
