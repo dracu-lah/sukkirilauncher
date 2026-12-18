@@ -8,6 +8,10 @@ Measured on one phone against five open-source launchers: Sukkiri APK under 100 
 - [Home](https://sukkirilauncher.com/): features, download, FAQ
 - [Launcher comparison](https://sukkirilauncher.com/compare/): APK size, RAM, permissions next to Olauncher, KISS, uLauncher, Kvaesitso, Unlauncher
 - [How to measure launcher RAM](https://sukkirilauncher.com/guides/launcher-ram-usage): adb steps
+- [What is an Android launcher](https://sukkirilauncher.com/guides/what-is-an-android-launcher): what a launcher does and why people change it
+- [How to change the default launcher](https://sukkirilauncher.com/guides/change-default-launcher): Home app setting on Pixel, Samsung, Xiaomi
+- [How to set up a minimal Android phone](https://sukkirilauncher.com/guides/minimal-android-phone-setup): notifications, timers, grayscale, plain launcher
+- [How to hide apps on Android](https://sukkirilauncher.com/guides/hide-apps-on-android): Samsung, Private space, launchers, disabling
 - [Privacy policy](https://sukkirilauncher.com/privacy)
 - [Source and releases](https://github.com/dracu-lah/sukkirilauncher)
 

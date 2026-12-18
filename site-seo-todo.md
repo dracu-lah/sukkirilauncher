@@ -13,7 +13,7 @@ Auto mode blocked reading Google credentials, so nothing was submitted from this
 Key file: site/01f3fc9aa2cb64075148fafe5a772112.txt (served at https://sukkirilauncher.com/01f3fc9aa2cb64075148fafe5a772112.txt). Deploy first, then run:
 
 ```sh
-curl -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json' -d '{"host":"sukkirilauncher.com","key":"01f3fc9aa2cb64075148fafe5a772112","keyLocation":"https://sukkirilauncher.com/01f3fc9aa2cb64075148fafe5a772112.txt","urlList":["https://sukkirilauncher.com/","https://sukkirilauncher.com/compare/","https://sukkirilauncher.com/guides/launcher-ram-usage","https://sukkirilauncher.com/privacy"]}'
+curl -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json' -d '{"host":"sukkirilauncher.com","key":"01f3fc9aa2cb64075148fafe5a772112","keyLocation":"https://sukkirilauncher.com/01f3fc9aa2cb64075148fafe5a772112.txt","urlList":["https://sukkirilauncher.com/","https://sukkirilauncher.com/compare/","https://sukkirilauncher.com/guides/launcher-ram-usage","https://sukkirilauncher.com/guides/","https://sukkirilauncher.com/guides/what-is-an-android-launcher","https://sukkirilauncher.com/guides/change-default-launcher","https://sukkirilauncher.com/guides/minimal-android-phone-setup","https://sukkirilauncher.com/guides/hide-apps-on-android","https://sukkirilauncher.com/privacy"]}'
 ```
 
 Also add the site in Bing Webmaster Tools (import from Search Console). Resubmit the sitemap after each deploy.

@@ -34,3 +34,7 @@ APK on GitHub releases: https://github.com/dracu-lah/sukkirilauncher/releases . 
 - Sukkiri vs Kvaesitso: https://sukkirilauncher.com/compare/sukkiri-vs-kvaesitso
 - Sukkiri vs Unlauncher: https://sukkirilauncher.com/compare/sukkiri-vs-unlauncher
 - How to measure launcher RAM: https://sukkirilauncher.com/guides/launcher-ram-usage
+- What is an Android launcher: https://sukkirilauncher.com/guides/what-is-an-android-launcher
+- How to change the default launcher on Android: https://sukkirilauncher.com/guides/change-default-launcher
+- How to set up a minimal Android phone: https://sukkirilauncher.com/guides/minimal-android-phone-setup
+- How to hide apps on Android: https://sukkirilauncher.com/guides/hide-apps-on-android
