@@ -1,6 +1,7 @@
 // Fronts the static site: /download serves the latest release APK from this domain
-// (redirects to GitHub if that fails), and the home page shows the live APK size.
-const API = "https://api.github.com/repos/dracu-lah/sukkirilauncher/releases/latest";
+// (redirects to GitHub if that fails), and the home page shows the live APK size,
+// version and total downloads.
+const API = "https://api.github.com/repos/dracu-lah/sukkirilauncher/releases?per_page=100";
 const RELEASES = "https://github.com/dracu-lah/sukkirilauncher/releases/latest";
 const TTL = 600;
 
@@ -15,9 +16,13 @@ async function latestApk(ctx) {
     res.headers.set("Cache-Control", `public, max-age=${TTL}`);
     ctx.waitUntil(cache.put(key, res.clone()));
   }
-  const rel = await res.json();
-  const apk = (rel.assets || []).find((a) => a.name.endsWith(".apk"));
-  return apk ? { url: apk.browser_download_url, size: apk.size, version: String(rel.tag_name || "").replace(/^v/, "") } : null;
+  const rels = (await res.json()).filter((r) => !r.draft && !r.prerelease);
+  const apkOf = (r) => (r.assets || []).find((a) => a.name.endsWith(".apk"));
+  const rel = rels.find(apkOf);
+  if (!rel) return null;
+  const apk = apkOf(rel);
+  const downloads = rels.reduce((n, r) => n + (apkOf(r)?.download_count || 0), 0);
+  return { url: apk.browser_download_url, size: apk.size, version: String(rel.tag_name || "").replace(/^v/, ""), downloads };
 }
 
 export default {
@@ -27,7 +32,8 @@ export default {
       let apk = null;
       try { apk = await latestApk(ctx); } catch {}
       if (apk) {
-        const file = await fetch(apk.url, { cf: { cacheEverything: true, cacheTtl: 86400 } }).catch(() => null);
+        // Not edge-cached: each download must reach GitHub so its download count stays true.
+        const file = await fetch(apk.url).catch(() => null);
         if (file && file.ok) {
           return new Response(file.body, {
             headers: {
@@ -49,6 +55,8 @@ export default {
     const label = `${Math.round(apk.size / 1000)} KB`;
     return new HTMLRewriter()
       .on("[data-apk-size]", { element(e) { e.setInnerContent(label); } })
+      .on("[data-apk-version]", { element(e) { e.setInnerContent(`v${apk.version}`); } })
+      .on("[data-downloads]", { element(e) { e.setInnerContent(apk.downloads.toLocaleString("en-US")); } })
       .on('script[type="application/ld+json"]', {
         text(t) {
           t.replace(
