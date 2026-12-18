@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Sukkiri privacy policy"
+  description="Privacy policy for the Sukkiri Android launcher: no data collected, no ads, no analytics and no internet permission."
+  canonical="https://sukkirilauncher.com/privacy">
+<Fragment slot="head">
+<script is:inline type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sukkiri Launcher","item":"https://sukkirilauncher.com/"},{"@type":"ListItem","position":2,"name":"Privacy policy","item":"https://sukkirilauncher.com/privacy"}]}</script>
+</Fragment>
+<div class="wrap">
+<main id="main" class="narrow">
+<h1>Privacy policy</h1>
+<p class="lead">Effective date: 2026-12-16</p>
+<section><h2>Summary</h2>
+<div class="card"><p>Sukkiri does not collect, store on a server, share or sell any personal data. It has no ads and no analytics, and it does not ask for the INTERNET permission, so it cannot send data anywhere.</p></div></section>
+<section><h2>Data on your device</h2>
+<div class="card"><p>Your settings (theme, hidden apps, renamed apps, home apps, gestures) are stored only in the app's private storage on your device. They never leave it.</p></div></section>
+<section><h2>Permissions</h2>
+<div class="card"><ul>
+<li><strong>Usage access:</strong> optional. Lets Sukkiri show per-app screen time. The numbers are read from Android and shown only on your device.</li>
+<li><strong>Biometric:</strong> used to unlock your hidden apps list. Sukkiri never sees or stores your fingerprint or face data; Android handles it.</li>
+<li><strong>Package visibility:</strong> lets Sukkiri list the apps installed on your device so you can open them. The list is not stored outside your device.</li>
+<li><strong>Uninstall request:</strong> lets you remove an app from the launcher. Android asks you to confirm each removal.</li>
+<li><strong>Accessibility service (lock screen):</strong> optional, Android 9 and newer. Used only to press the lock screen action when you double-tap, so fingerprint unlock keeps working. It reads no screen content, taps or typing, and collects nothing. You can turn it off any time in Accessibility settings.</li>
+<li><strong>Device admin (lock screen):</strong> optional, only in the GitHub build, on Android 8 and older or when Advanced Protection blocks the accessibility service. The Play build has no device admin. Used only to lock the screen when you double-tap; Android then asks for your PIN once instead of fingerprint. It declares the force-lock policy only: Sukkiri cannot read your screen, wipe data, or change passwords. You can turn it off any time in Android settings; the launcher keeps working.</li>
+<li><strong>Expand status bar:</strong> lets a swipe down open the notification shade. It reads no notifications.</li>
+</ul></div></section>
+<section><h2>Ads, analytics and third parties</h2>
+<div class="card"><p>There are no ads, no analytics, no trackers, no crash reporters and no third-party code. This page loads no external fonts or scripts.</p></div></section>
+<section><h2>Deleting your data</h2>
+<div class="card"><p>Clear the app's data in Android Settings, Apps, Sukkiri, Storage, or uninstall Sukkiri. Both remove all settings it holds.</p></div></section>
+<section><h2>Changes and contact</h2>
+<div class="card"><p>If this policy changes, the new version and its date will be posted on this page.</p><p>Questions: open an issue at <a href="https://github.com/dracu-lah/sukkirilauncher/issues">github.com/dracu-lah/sukkirilauncher/issues</a>.</p></div></section>
+</main>
+</div>
+</BaseLayout>

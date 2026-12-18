@@ -45,7 +45,7 @@ The version comes from [VERSION](VERSION). To sign with your own key set `SUKKIR
 ## Privacy
 
 Sukkiri collects and shares no data and has no internet permission. Settings stay on your device.
-Read the [privacy policy](site/privacy.html).
+Read the [privacy policy](web/src/pages/privacy.astro).
 
 ## Support
 

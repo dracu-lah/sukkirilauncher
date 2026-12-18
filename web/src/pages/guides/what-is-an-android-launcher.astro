@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout title="What is an Android launcher? Home screen apps explained"
+  description="An Android launcher is the app that draws your home screen, app list and widgets. What it does, how it differs from Android, and why people swap it."
+  canonical="https://sukkirilauncher.com/guides/what-is-an-android-launcher"
+  current="guides">
+<Fragment slot="head">
+<script is:inline type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What is an Android launcher? Home screen apps explained","description":"An Android launcher is the app that draws your home screen, app list and widgets. What it does, how it differs from Android, and why people swap it.","datePublished":"2026-12-19","dateModified":"2026-12-19","inLanguage":"en","mainEntityOfPage":"https://sukkirilauncher.com/guides/what-is-an-android-launcher","author":{"@type":"Person","name":"Nevil Krishna K"},"publisher":{"@type":"Organization","name":"Sukkiri Launcher","logo":{"@type":"ImageObject","url":"https://sukkirilauncher.com/favicon.svg"}},"image":"https://sukkirilauncher.com/img/og.png"}</script>
+<script is:inline type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sukkiri","item":"https://sukkirilauncher.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://sukkirilauncher.com/guides/"},{"@type":"ListItem","position":3,"name":"What is an Android launcher","item":"https://sukkirilauncher.com/guides/what-is-an-android-launcher"}]}</script>
+<script is:inline type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is a launcher the same as Android?","acceptedAnswer":{"@type":"Answer","text":"No. Android is the operating system. A launcher is one app that draws the home screen and app list. You can replace it without changing Android."}},{"@type":"Question","name":"Does a launcher use a lot of battery or RAM?","acceptedAnswer":{"@type":"Answer","text":"It depends on the launcher. One with feeds, animations and live widgets uses more than a plain list. Measure on your own phone to be sure."}},{"@type":"Question","name":"Can I have two launchers installed?","acceptedAnswer":{"@type":"Answer","text":"Yes. Only one is the Home app at a time. You choose it in Settings, Apps, Default apps."}}]}</script>
+</Fragment>
+<div class="wrap">
+<main id="main" class="narrow">
+<p class="crumbs"><a href="../index.html">Sukkiri</a> / <a href="index.html">Guides</a> / What is an Android launcher</p>
+<h1>What is an Android launcher? Home screen apps explained</h1>
+<p class="lead">An Android launcher is the app that shows your home screen, your app list and your widgets. It is not the operating system. It is one app, and you can replace it.</p>
+<div class="prose">
+<section id="does"><h2>What a launcher does</h2>
+<ul><li>Draws the home screen: icons, folders, widgets and the wallpaper behind them.</li><li>Shows the list of installed apps, often called the app drawer.</li><li>Starts apps when you tap an icon.</li><li>Handles home screen gestures such as swipe up, double tap and long press.</li><li>Applies icon shapes and icon packs.</li></ul>
+<p>It does not run your apps, manage files or control the battery. Android does that.</p></section>
+<section id="builtin"><h2>The one that came with your phone</h2>
+<p>Every phone ships with one: Pixel Launcher on Pixel phones, One UI Home on Samsung, the system launcher or POCO Launcher on Xiaomi devices. Makers add features such as search, news feeds or app suggestions. Those features use memory and sometimes network access.</p></section>
+<section id="why"><h2>Why people change it</h2>
+<ul><li>A simpler or quieter home screen with fewer distractions.</li><li>Different layout: a list of apps instead of a grid, or an A to Z index.</li><li>Less memory use on an old or low RAM phone. A launcher runs all the time, so its size matters. See <a href="launcher-ram-usage.html">how to measure launcher RAM</a>.</li><li>Control over what is shown: hidden apps, icon packs, no feeds.</li></ul></section>
+<section id="kinds"><h2>Kinds of launcher</h2>
+<ul><li><strong>Full featured:</strong> grids, widgets, themes and many settings. Kvaesitso is an open source example.</li><li><strong>Minimal:</strong> a text list of apps and little else. Olauncher and KISS are open source examples.</li><li><strong>Search first:</strong> type to find an app. KISS works this way.</li></ul>
+<p>Our <a href="../compare/index.html">comparison</a> lists size, RAM and permissions for several open source launchers. Sukkiri is another small one.</p></section>
+<section id="safe"><h2>Is it safe to change?</h2>
+<p>Yes. A launcher is a normal app. It can be installed, replaced and uninstalled, and your apps and data stay put. Check what permissions it asks for: a launcher does not need internet access to show your apps. To switch, follow <a href="change-default-launcher.html">how to change the default launcher</a>.</p></section>
+<section id="faq"><h2>Questions</h2>
+<h3>Is a launcher the same as Android?</h3><p>No. Android is the operating system. A launcher is one app that draws the home screen and app list. You can replace it without changing Android.</p>
+<h3>Does a launcher use a lot of battery or RAM?</h3><p>It depends on the launcher. One with feeds, animations and live widgets uses more than a plain list. Measure on your own phone to be sure.</p>
+<h3>Can I have two launchers installed?</h3><p>Yes. Only one is the Home app at a time. You choose it in Settings, Apps, Default apps.</p></section>
+<section id="related"><h2>Related guides</h2><ul><li><a href="change-default-launcher.html">Change the default launcher</a></li><li><a href="hide-apps-on-android.html">Hide apps on Android</a></li><li><a href="launcher-ram-usage.html">Launcher RAM usage</a></li></ul></section>
+</div>
+</main>
+</div>
+</BaseLayout>

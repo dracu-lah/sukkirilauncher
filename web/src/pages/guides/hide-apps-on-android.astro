@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout title="How to hide apps on Android"
+  description="Hide apps on Android: Samsung Hide apps, Private space, launcher settings and disabling. What each method does and does not do."
+  canonical="https://sukkirilauncher.com/guides/hide-apps-on-android"
+  current="guides">
+<Fragment slot="head">
+<script is:inline type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to hide apps on Android","description":"Hide apps on Android: Samsung Hide apps, Private space, launcher settings and disabling. What each method does and does not do.","datePublished":"2026-12-19","dateModified":"2026-12-19","inLanguage":"en","mainEntityOfPage":"https://sukkirilauncher.com/guides/hide-apps-on-android","author":{"@type":"Person","name":"Nevil Krishna K"},"publisher":{"@type":"Organization","name":"Sukkiri Launcher","logo":{"@type":"ImageObject","url":"https://sukkirilauncher.com/favicon.svg"}},"image":"https://sukkirilauncher.com/img/og.png"}</script>
+<script is:inline type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sukkiri","item":"https://sukkirilauncher.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://sukkirilauncher.com/guides/"},{"@type":"ListItem","position":3,"name":"Hide apps on Android","item":"https://sukkirilauncher.com/guides/hide-apps-on-android"}]}</script>
+<script is:inline type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I hide an app on Android without a launcher?","acceptedAnswer":{"@type":"Answer","text":"On Samsung use Settings, Home screen, Hide apps on Home and Apps screens. On Android 15 use Private space. Elsewhere, disable the app or use a launcher with hiding."}},{"@type":"Question","name":"Are hidden apps still running?","acceptedAnswer":{"@type":"Answer","text":"Yes, unless you also disable or uninstall them. Hiding only removes the icon from view."}},{"@type":"Question","name":"Can I lock a hidden app with a fingerprint?","acceptedAnswer":{"@type":"Answer","text":"Private space uses your screen lock. Some launchers lock their hidden list with a fingerprint. Plain hiding on Samsung does not lock anything."}}]}</script>
+</Fragment>
+<div class="wrap">
+<main id="main" class="narrow">
+<p class="crumbs"><a href="../index.html">Sukkiri</a> / <a href="index.html">Guides</a> / Hide apps on Android</p>
+<h1>How to hide apps on Android</h1>
+<p class="lead">There is no single "hide app" switch on every Android phone. The method depends on the maker and the launcher. Hiding removes an app from view. It does not lock or encrypt it.</p>
+<div class="prose">
+<section id="samsung"><h2>Samsung: Hide apps</h2>
+<p>Open <strong>Settings</strong>, then <strong>Home screen</strong>, then <strong>Hide apps on Home and Apps screens</strong>. Tick the apps. They disappear from the home screen and app list but stay installed. You can find them again in Settings, Apps.</p></section>
+<section id="pixel"><h2>Pixel and Android 15: Private space</h2>
+<p>On Android 15 and newer, <strong>Settings</strong>, <strong>Security and privacy</strong>, <strong>Private space</strong> creates a locked area. Apps installed there are hidden from the app list, Recents and notifications while it is locked, and you unlock it with your screen lock or a separate one. Older Pixel phones have no built in hide option, so use a launcher.</p></section>
+<section id="xiaomi"><h2>Xiaomi, Redmi and POCO</h2>
+<p>Look in <strong>Settings</strong>, then <strong>Home screen</strong>, for Hidden apps or App lock options. Names and places differ between versions, so search Settings for "hide".</p></section>
+<section id="launcher"><h2>In a launcher</h2>
+<p>Many third party launchers let you long press an app and choose Hide. The app leaves the list and shows only in the launcher's hidden list. Some launchers put that list behind a fingerprint, face or PIN. <a href="change-default-launcher.html">Changing the Home app</a> to one with this feature is the way to get it on a phone without a built in option. Sukkiri has hidden apps behind a fingerprint or face prompt.</p></section>
+<section id="disable"><h2>Disable a system app</h2>
+<p>For preinstalled apps you do not use, open <strong>Settings</strong>, then <strong>Apps</strong>, tap the app and choose <strong>Disable</strong>. It leaves the list and stops running. Some apps only offer Uninstall updates. User installed apps can be uninstalled instead.</p></section>
+<section id="limits"><h2>What hiding does not do</h2>
+<ul><li>The app still runs and can send notifications unless you turn them off.</li><li>It still shows in Settings, Apps and in the Play Store list of installed apps.</li><li>Someone with your unlocked phone can find it by searching Settings or the Play Store. Use a locked space such as Private space or Secure Folder for anything sensitive.</li></ul></section>
+<section id="faq"><h2>Questions</h2>
+<h3>How do I hide an app on Android without a launcher?</h3><p>On Samsung use Settings, Home screen, Hide apps on Home and Apps screens. On Android 15 use Private space. Elsewhere, disable the app or use a launcher with hiding.</p>
+<h3>Are hidden apps still running?</h3><p>Yes, unless you also disable or uninstall them. Hiding only removes the icon from view.</p>
+<h3>Can I lock a hidden app with a fingerprint?</h3><p>Private space uses your screen lock. Some launchers lock their hidden list with a fingerprint. Plain hiding on Samsung does not lock anything.</p></section>
+<section id="related"><h2>Related guides</h2><ul><li><a href="minimal-android-phone-setup.html">Set up a minimal phone</a></li><li><a href="what-is-an-android-launcher.html">What is an Android launcher</a></li><li><a href="change-default-launcher.html">Change the default launcher</a></li></ul></section>
+</div>
+</main>
+</div>
+</BaseLayout>

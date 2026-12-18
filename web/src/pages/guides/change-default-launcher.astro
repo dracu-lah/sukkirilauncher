@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout title="How to change the default launcher on Android"
+  description="Set a new home app on Android: Settings, Default apps, Home app. Steps for Pixel, Samsung and Xiaomi, how to switch back, and an adb command."
+  canonical="https://sukkirilauncher.com/guides/change-default-launcher"
+  current="guides">
+<Fragment slot="head">
+<script is:inline type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to change the default launcher on Android","description":"Set a new home app on Android: Settings, Default apps, Home app. Steps for Pixel, Samsung and Xiaomi, how to switch back, and an adb command.","datePublished":"2026-12-19","dateModified":"2026-12-19","inLanguage":"en","mainEntityOfPage":"https://sukkirilauncher.com/guides/change-default-launcher","author":{"@type":"Person","name":"Nevil Krishna K"},"publisher":{"@type":"Organization","name":"Sukkiri Launcher","logo":{"@type":"ImageObject","url":"https://sukkirilauncher.com/favicon.svg"}},"image":"https://sukkirilauncher.com/img/og.png"}</script>
+<script is:inline type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sukkiri","item":"https://sukkirilauncher.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://sukkirilauncher.com/guides/"},{"@type":"ListItem","position":3,"name":"Change the default launcher","item":"https://sukkirilauncher.com/guides/change-default-launcher"}]}</script>
+<script is:inline type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to change the default launcher on Android","step":[{"@type":"HowToStep","position":1,"text":"Install the launcher you want."},{"@type":"HowToStep","position":2,"text":"Open Settings, then Apps, then Default apps, and tap Home app."},{"@type":"HowToStep","position":3,"text":"Pick the new launcher."},{"@type":"HowToStep","position":4,"text":"Press Home to check that it opens."}]}</script>
+<script is:inline type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where do I change the default launcher on Android?","acceptedAnswer":{"@type":"Answer","text":"Open Settings, Apps, Default apps, Home app, then pick the launcher. On Samsung the path is Settings, Apps, Choose default apps, Home app."}},{"@type":"Question","name":"Can I go back to the original launcher?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pick the original launcher in the same Home app setting, or uninstall the new launcher. The built in launcher cannot be removed."}},{"@type":"Question","name":"Does changing the launcher delete my apps or data?","acceptedAnswer":{"@type":"Answer","text":"No. Apps, files and accounts stay. Only the home screen layout, widgets and icon arrangement belong to the launcher, and each launcher keeps its own."}}]}</script>
+</Fragment>
+<div class="wrap">
+<main id="main" class="narrow">
+<p class="crumbs"><a href="../index.html">Sukkiri</a> / <a href="index.html">Guides</a> / Change the default launcher</p>
+<h1>How to change the default launcher on Android</h1>
+<p class="lead">The launcher is the app behind your Home button. To change it, install a new one, then pick it as the Home app in Android settings. You can switch back at any time.</p>
+<div class="prose">
+<section id="steps"><h2>Steps</h2>
+<p>1. Install the launcher from Google Play, F-Droid or an APK file.</p>
+<p>2. Open <strong>Settings</strong>, then <strong>Apps</strong>, then <strong>Default apps</strong>, and tap <strong>Home app</strong>. Pick the new launcher.</p>
+<p>3. Press Home. The new launcher opens. Many launchers also show a short prompt on first start that takes you to the same setting.</p>
+<p>Some phones ask you each time you press Home after you install a second launcher. Choose the launcher and tap <strong>Always</strong> to keep it.</p></section>
+<section id="oem"><h2>Where the setting is on common phones</h2>
+<ul><li><strong>Pixel and most stock Android:</strong> Settings, Apps, Default apps, Home app.</li><li><strong>Samsung One UI:</strong> Settings, Apps, Choose default apps, Home app.</li><li><strong>Xiaomi, Redmi and POCO:</strong> Settings, Apps, Default apps, Home screen (older MIUI builds: Settings, Apps, Manage apps, Default apps).</li><li><strong>Other brands:</strong> search Settings for "Default apps" or "Home app".</li></ul>
+<p>Menu names change between versions. If you cannot find it, use the search box at the top of Settings.</p></section>
+<section id="back"><h2>Switch back to the old launcher</h2>
+<p>Go to the same setting and choose the launcher that came with the phone. You cannot remove the built in launcher, so it is always there as a fallback. Uninstalling the new launcher also returns you to the old one.</p></section>
+<section id="adb"><h2>With adb</h2>
+<p>If the settings screen is hard to reach, use <code>adb</code> with USB debugging on. This works on Android 10 and newer. The command names the package of the launcher you want; <code>0</code> is the user id.</p>
+<pre>adb shell cmd role get-role-holders android.app.role.HOME
+adb shell cmd role add-role-holder android.app.role.HOME com.example.launcher 0</pre>
+<p>The first line prints the current home app. Write it down so you can set it back.</p></section>
+<section id="problems"><h2>If something breaks</h2>
+<ul><li><strong>Gestures or Recents act differently.</strong> Some phones tie the swipe up gesture to the built in launcher. Switch to three button navigation in Settings, System, Navigation mode, or go back to the old launcher.</li><li><strong>Widgets disappear.</strong> Each launcher keeps its own home screen layout. Add the widgets again.</li><li><strong>The old home screen is gone.</strong> It is still stored by the old launcher. Switching back restores it.</li></ul></section>
+<section id="faq"><h2>Questions</h2>
+<h3>Where do I change the default launcher on Android?</h3><p>Open Settings, Apps, Default apps, Home app, then pick the launcher. On Samsung the path is Settings, Apps, Choose default apps, Home app.</p>
+<h3>Can I go back to the original launcher?</h3><p>Yes. Pick the original launcher in the same Home app setting, or uninstall the new launcher. The built in launcher cannot be removed.</p>
+<h3>Does changing the launcher delete my apps or data?</h3><p>No. Apps, files and accounts stay. Only the home screen layout, widgets and icon arrangement belong to the launcher, and each launcher keeps its own.</p></section>
+<section id="related"><h2>Related guides</h2><ul><li><a href="what-is-an-android-launcher.html">What is an Android launcher</a></li><li><a href="minimal-android-phone-setup.html">Set up a minimal phone</a></li><li><a href="launcher-ram-usage.html">Launcher RAM usage</a></li></ul></section>
+</div>
+</main>
+</div>
+</BaseLayout>

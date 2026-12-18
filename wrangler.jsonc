@@ -3,10 +3,11 @@
   "name": "sukkiri",
   "compatibility_date": "2026-12-10",
   "main": "worker/index.js",
+  "build": { "command": "pnpm --dir web install --frozen-lockfile && pnpm --dir web build" },
   "workers_dev": false,
   "preview_urls": false,
   "assets": {
-    "directory": "site",
+    "directory": "web/dist",
     "binding": "ASSETS",
     "run_worker_first": ["/", "/index.html", "/download", "/download.apk"],
     "not_found_handling": "404-page"

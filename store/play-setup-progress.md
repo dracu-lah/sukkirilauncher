@@ -10,6 +10,6 @@ Mouse wheel and PageDown barely scroll the Console; navigate by URL instead. Inv
 | Create app (App, Free, declarations ticked, automatic protection ON) | Done |
 | Privacy policy https://sukkirilauncher.com/privacy | Done |
 | App access, Ads, Content rating, Target audience, Data safety, other declarations | Todo (answers in content-rating.md, data-safety.md) |
-| Main store listing + graphics (site/icon-512.png, graphics/out/*) | Todo (text in listing.md) |
+| Main store listing + graphics (web/public/icon-512.png, graphics/out/*) | Todo (text in listing.md) |
 | Closed testing track, testers list, countries, AAB, notes (release-notes.md) | Todo; stop before "Send for review" (user does it) |
 | AAB as com.sukkirilauncher | Built via aapt2 --rename-manifest-package, but debug-signed: needs upload keystore + SUKKIRI_KEYSTORE / SUKKIRI_KS_PASS / SUKKIRI_KS_ALIAS, then app/build-aab.sh |

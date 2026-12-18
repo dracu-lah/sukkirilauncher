@@ -1,42 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sukkiri design system</title>
-<meta name="description" content="Colour, type, spacing, components and icons of the Sukkiri launcher, taken from its source.">
-<meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<link rel="canonical" href="https://sukkirilauncher.com/design-system/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Sukkiri Launcher">
-<meta property="og:title" content="Sukkiri design system">
-<meta property="og:description" content="Colour, type, spacing, components and icons of the Sukkiri launcher, taken from its source.">
-<meta property="og:url" content="https://sukkirilauncher.com/design-system/">
-<meta property="og:image" content="https://sukkirilauncher.com/img/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Sukkiri Launcher: tilted grid of real launcher screens in black and white">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Sukkiri design system">
-<meta name="twitter:description" content="Colour, type, spacing, components and icons of the Sukkiri launcher, taken from its source.">
-<meta name="twitter:image" content="https://sukkirilauncher.com/img/og.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sukkiri Launcher","item":"https://sukkirilauncher.com/"},{"@type":"ListItem","position":2,"name":"Design system","item":"https://sukkirilauncher.com/design-system/"}]}</script>
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png" sizes="180x180">
-<link rel="manifest" href="../site.webmanifest">
-<link rel="stylesheet" href="../sukkiri.css">
-</head>
-<body>
-<!--shell:top-->
-<a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="in">
-<a class="brand" href="../index.html"><img src="../favicon.svg" width="32" height="32" alt=""><span>Sukkiri Launcher</span></a>
-<nav class="mn" aria-label="Site"><a href="../compare/index.html">Compare</a><a href="../guides/index.html">Guides</a><a href="../design-system/index.html" aria-current="page">Design system</a><a href="https://github.com/dracu-lah/sukkirilauncher" rel="noopener">GitHub</a></nav>
-</div></header>
-<!--/shell:top-->
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Sukkiri design system"
+  description="Colour, type, spacing, components and icons of the Sukkiri launcher, taken from its source."
+  canonical="https://sukkirilauncher.com/design-system/"
+  current="design-system">
+<Fragment slot="head">
+<script is:inline type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sukkiri Launcher","item":"https://sukkirilauncher.com/"},{"@type":"ListItem","position":2,"name":"Design system","item":"https://sukkirilauncher.com/design-system/"}]}</script>
+</Fragment>
 <div class="wrap">
 <main id="main">
 <h1>Design system</h1>
@@ -164,10 +135,4 @@
 </div></section>
 </main>
 </div>
-<!--shell:foot-->
-<footer class="bot"><div class="in">
-<div class="fg"><div class="fb"><a class="brand" href="../index.html"><img src="../favicon.svg" width="32" height="32" alt=""><span>Sukkiri Launcher</span></a><p>A minimal Android launcher in an APK under 100 KB.<br><a href="https://sukkirilauncher.com">sukkirilauncher.com</a></p></div><div class="fc"><h2>Product</h2><ul><li><a href="../index.html#features">Features</a></li><li><a href="../index.html#compare">Memory use</a></li><li><a href="../index.html#download">Download</a></li><li><a href="../design-system/index.html">Design system</a></li></ul></div><div class="fc"><h2>Compare</h2><ul><li><a href="../compare/index.html">All launchers</a></li><li><a href="../compare/sukkiri-vs-olauncher.html">vs Olauncher</a></li><li><a href="../compare/sukkiri-vs-kiss.html">vs KISS</a></li><li><a href="../compare/sukkiri-vs-kvaesitso.html">vs Kvaesitso</a></li></ul></div><div class="fc"><h2>Guides</h2><ul><li><a href="../guides/what-is-an-android-launcher.html">What is an Android launcher</a></li><li><a href="../guides/change-default-launcher.html">Change the default launcher</a></li><li><a href="../guides/minimal-android-phone-setup.html">Minimal phone setup</a></li><li><a href="../guides/hide-apps-on-android.html">Hide apps on Android</a></li><li><a href="../guides/launcher-ram-usage.html">Launcher RAM usage</a></li></ul></div><div class="fc"><h2>Project</h2><ul><li><a href="https://github.com/dracu-lah/sukkirilauncher">GitHub</a></li><li><a href="https://github.com/dracu-lah/sukkirilauncher/issues">Support</a></li></ul></div><div class="fc"><h2>Legal</h2><ul><li><a href="../privacy.html">Privacy policy</a></li><li><a href="https://www.gnu.org/licenses/gpl-3.0.html">Licence (GPLv3)</a></li></ul></div></div>
-<p class="fine">Sukkiri Launcher, free software under GPLv3. Copyright 2026 Nevil Krishna K.</p>
-</div></footer>
-<!--/shell:foot--></body>
-</html>
+</BaseLayout>

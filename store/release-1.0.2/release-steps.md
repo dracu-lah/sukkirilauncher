@@ -3,8 +3,8 @@
 Run from the repo root on `main`, after the size loop ends and this branch is merged. The date in CHANGELOG.md says 2026-12-16: change it if you ship later.
 
 ## Blockers to clear first
-1. The privacy policy is wrong for the Play build. site/privacy.html line 55 says the Play build uses device admin; 1.0.2 Play uses the accessibility service only. Edit lines 54 and 55 (accessibility: GitHub and Play builds, Android 9 and newer; device admin: GitHub build on Android 8 and older only), then deploy the site yourself. Play reviewers compare the policy with the declaration.
-2. The site FAQ in site/index.html ("Does double tap to lock keep fingerprint unlock?") has the same stale device admin text. Same fix. Size wording now says "under 100 KB" everywhere.
+1. The privacy policy is wrong for the Play build. web/src/pages/privacy.astro line 55 says the Play build uses device admin; 1.0.2 Play uses the accessibility service only. Edit lines 54 and 55 (accessibility: GitHub and Play builds, Android 9 and newer; device admin: GitHub build on Android 8 and older only), then deploy the site yourself. Play reviewers compare the policy with the declaration.
+2. The site FAQ in web/src/pages/index.astro ("Does double tap to lock keep fingerprint unlock?") has the same stale device admin text. Same fix. Size wording now says "under 100 KB" everywhere.
 3. Done: the accessibility declaration is saved with the demo video https://youtu.be/aAAF63fYmsw (see play-forms.md).
 4. Personal developer account: production needs a closed test with 12 testers for 14 days first. Started, see "State in Play Console" below.
 5. Checked, no blocker: targetSdk 36 (build-aab.sh), minSdk 21, no native code so 16 KB page size is fine, no INTERNET, no QUERY_ALL_PACKAGES, AAB package com.sukkirilauncher. Play App Signing needs your upload key: GitHub secrets KEYSTORE_BASE64, KEYSTORE_PASSWORD and KEY_ALIAS must be set. Re-check Play's target API deadline on the day.
@@ -39,7 +39,7 @@ Check: the App content page shows every item complete, no warnings.
 Check: status "In review". The accessibility declaration is the item most likely to be questioned; answer with the play-forms.md text.
 
 ## Screenshots
-Existing files in store/graphics/out (screenshot-1 to 6, feature-graphic.png, og.png) are still accurate: the look did not change. The home hint only shows while Sukkiri is not the default home app, so screenshot-3-home.png stays right. None of them mentions a size or device admin. Optional new shot: the app list with the scroll to top button (needs a phone; not required). Play needs at least 2 phone screenshots (you have 6), the 512 icon (site/icon-512.png) and the 1024x500 feature graphic (feature-graphic.png).
+Existing files in store/graphics/out (screenshot-1 to 6, feature-graphic.png, og.png) are still accurate: the look did not change. The home hint only shows while Sukkiri is not the default home app, so screenshot-3-home.png stays right. None of them mentions a size or device admin. Optional new shot: the app list with the scroll to top button (needs a phone; not required). Play needs at least 2 phone screenshots (you have 6), the 512 icon (web/public/icon-512.png) and the 1024x500 feature graphic (feature-graphic.png).
 
 ## After release
 - Update the site FAQ "Where do I get it?" and the README when Play goes live.

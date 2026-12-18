@@ -1,6 +1,6 @@
 # Sukkiri design system
 
-Single source of truth for the look of the app and the website. Derived from code only: `app/src/app/sukkiri/UI.java`, `Pal.java`, `app/res/values/pal.xml`, `dimens.xml`, `styles.xml`, `app/res/drawable`. Units: dp for sizes, sp for type (scaled by the font size pref, 75 to 150 percent). The website maps 1dp = 1px, 1sp = 1px (`site/sukkiri.css`).
+Single source of truth for the look of the app and the website. Derived from code only: `app/src/app/sukkiri/UI.java`, `Pal.java`, `app/res/values/pal.xml`, `dimens.xml`, `styles.xml`, `app/res/drawable`. Units: dp for sizes, sp for type (scaled by the font size pref, 75 to 150 percent). The website maps 1dp = 1px, 1sp = 1px (`web/public/sukkiri.css`).
 
 ## 1. Colour roles
 
@@ -111,7 +111,7 @@ Haptics: light tick on touch, user can turn it off.
 
 ## 9. Website mapping
 
-`site/sukkiri.css` holds one CSS variable per slot (`--bg --surf --field --track --text --dim --card`, plus `--press`), the radii, type and spacing tokens above. `site/design-system/index.html` swaps the slot variables between the six themes. Pages use the title bar, item rows, buttons, toggle, bar and sheet shapes defined in CSS, with no shadows and no gradients.
+`web/public/sukkiri.css` holds one CSS variable per slot (`--bg --surf --field --track --text --dim --card`, plus `--press`), the radii, type and spacing tokens above. `web/src/pages/design-system/index.astro` swaps the slot variables between the six themes. Pages use the title bar, item rows, buttons, toggle, bar and sheet shapes defined in CSS, with no shadows and no gradients.
 
 ## 10. Conflicts
 

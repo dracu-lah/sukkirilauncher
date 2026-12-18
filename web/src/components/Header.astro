@@ -1,0 +1,14 @@
+---
+interface Props { current?: 'compare' | 'guides' | 'design-system' }
+const { current } = Astro.props;
+const links = [
+  ['compare', '/compare/index.html', 'Compare'],
+  ['guides', '/guides/index.html', 'Guides'],
+  ['design-system', '/design-system/index.html', 'Design system'],
+] as const;
+---
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in">
+<a class="brand" href="/index.html"><img src="/favicon.svg" width="32" height="32" alt=""><span>Sukkiri Launcher</span></a>
+<nav class="mn" aria-label="Site">{links.map(([key, href, label]) => <a href={href} aria-current={current === key ? 'page' : undefined}>{label}</a>)}<a href="https://github.com/dracu-lah/sukkirilauncher" rel="noopener">GitHub</a></nav>
+</div></header>
