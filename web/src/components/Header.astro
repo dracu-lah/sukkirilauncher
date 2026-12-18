@@ -11,4 +11,12 @@ const links = [
 <header class="top"><div class="in">
 <a class="brand" href="/index.html"><img src="/favicon.svg" width="32" height="32" alt=""><span>Sukkiri Launcher</span></a>
 <nav class="mn" aria-label="Site">{links.map(([key, href, label]) => <a href={href} aria-current={current === key ? 'page' : undefined}>{label}</a>)}<a href="https://github.com/dracu-lah/sukkirilauncher" rel="noopener">GitHub</a></nav>
+<details class="more"><summary>More</summary><nav aria-label="Site menu">{links.map(([key, href, label]) => <a href={href} aria-current={current === key ? 'page' : undefined}>{label}</a>)}<a href="https://github.com/dracu-lah/sukkirilauncher" rel="noopener">GitHub</a></nav></details>
 </div></header>
+<script is:inline>
+document.querySelectorAll('.more').forEach(function(d){
+  d.addEventListener('click',function(e){if(e.target.closest('a'))d.open=false});
+  d.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus()}});
+  document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false});
+});
+</script>
