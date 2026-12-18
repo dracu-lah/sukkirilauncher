@@ -56,7 +56,7 @@ export default {
     return new HTMLRewriter()
       .on("[data-apk-size]", { element(e) { e.setInnerContent(label); } })
       .on("[data-apk-version]", { element(e) { e.setInnerContent(`v${apk.version}`); } })
-      .on("[data-downloads]", { element(e) { e.setInnerContent(apk.downloads.toLocaleString("en-US")); } })
+      .on("[data-downloads]", { element(e) { e.setInnerContent(new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 }).format(apk.downloads)); } })
       .on('script[type="application/ld+json"]', {
         text(t) {
           t.replace(
