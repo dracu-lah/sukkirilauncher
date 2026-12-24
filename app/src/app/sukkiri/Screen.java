@@ -104,14 +104,17 @@ abstract class Screen extends LinearLayout {
         v.setOverScrollMode(View.OVER_SCROLL_NEVER);
     }
 
+    private boolean hasBar;
+
     /** Opt-in: a Back button at the bottom, reachable with a thumb. */
     void addBottomBack() {
-        if (!Prefs.b(Prefs.B_ACT, false)) return;
+        if (hasBar || !Prefs.b(Prefs.B_ACT, false)) return;
         bottomBar(new int[] {S.back}, new Runnable[] {new Act(19, a)});
     }
 
     /** One bar of equal-width, equal-height cells (48dp min) with a 1dp top border and 1dp dividers. */
     void bottomBar(int[] labels, Runnable[] acts) {
+        hasBar = true;
         LinearLayout b = UI.row(a);
         b.setGravity(Gravity.CENTER);
         b.setPadding(UI.dp(14), 0, UI.dp(14), 0);

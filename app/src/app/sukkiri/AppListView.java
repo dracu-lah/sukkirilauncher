@@ -120,7 +120,7 @@ final class AppListView extends LinearLayout {
     void bind(Row t, App x) {
         boolean lh = Prefs.b(Prefs.LEFT, false);
         t.lh = lh;
-        t.setUsage(Apps.usageText(a, x.cn.getPackageName()));
+        t.setUsage(x.user == null ? Apps.usageText(a, x.cn.getPackageName()) : "");
         t.setContentDescription(t.use.isEmpty() ? null : x.label + ", " + t.use);
         t.setTag(x);
         t.setText(x.label);
@@ -318,8 +318,8 @@ final class AppListView extends LinearLayout {
 
     void filter() {
         shown.clear();
-        String t = q.getText().toString().trim().toLowerCase();
-        for (App x : all) if (t.isEmpty() || x.low.contains(t)) shown.add(x);
+        String t = App.fold(q.getText().toString().trim());
+        for (int r = 0; r < 3; r++) for (App x : all) if (x.rank(t) == r) shown.add(x);
         if (recentHead != null) { lv.removeHeaderView(recentHead); recentHead = null; }
         if (t.isEmpty() && Prefs.b(Prefs.RECENT, false)) {
             recentHead = recentView();

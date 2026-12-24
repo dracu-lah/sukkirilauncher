@@ -22,7 +22,7 @@
     <string name="cd_phone">Phone</string>
     <string name="cd_top">Scroll to top</string>
     <string name="cd_clock">open clock</string>
-    <string name="work_suffix"> (work)</string>
+    <string name="work_suffix">" (work)"</string>
     <string name="set_auto">Auto-open single result</string>
     <string name="hidden_nolock">No screen lock set. Hidden apps are not protected.</string>
     <string name="safe_msg">Sukkiri hit a problem.</string>

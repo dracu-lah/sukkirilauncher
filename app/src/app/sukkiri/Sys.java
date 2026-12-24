@@ -19,6 +19,7 @@ import android.content.pm.ResolveInfo;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Process;
+import android.os.UserManager;
 import android.provider.Settings;
 
 final class Sys {
@@ -30,6 +31,19 @@ final class Sys {
         ResolveInfo ri = c.getPackageManager().resolveActivity(
                 new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), 0);
         return ri != null && c.getPackageName().equals(ri.activityInfo.packageName);
+    }
+
+    /** False on devices with no dialer app (many tablets), where the phone button would do nothing. */
+    static boolean dials(Context c) {
+        return c.getPackageManager().resolveActivity(new Intent(Intent.ACTION_DIAL), 0) != null;
+    }
+
+    /** False for system apps and where a device or parental policy blocks uninstalling. */
+    static boolean canUninstall(Context c, App x) {
+        if (x.sys) return false;
+        UserManager um = (UserManager) c.getSystemService(Context.USER_SERVICE);
+        return x.user != null || !um.hasUserRestriction(UserManager.DISALLOW_UNINSTALL_APPS)
+                && !um.hasUserRestriction(UserManager.DISALLOW_APPS_CONTROL);
     }
 
     static void askHome(Activity a) {

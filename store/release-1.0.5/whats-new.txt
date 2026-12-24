@@ -1,0 +1,7 @@
+New solid phone button on the home screen.
+Fixed crashes on Android 5 when opening an app or the Theme page.
+Search ignores accents and lists names starting with your text first.
+Home key closes an open menu.
+Uninstall no longer shows for system apps, and removes the work copy for work apps.
+Newly installed work apps, updated icons and renamed apps now show up.
+Settings no longer shows two Back bars.

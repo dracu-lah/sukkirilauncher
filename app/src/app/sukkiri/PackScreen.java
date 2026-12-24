@@ -24,10 +24,12 @@ final class PackScreen extends Screen {
 
     void build() {
         body.removeAllViews();
-                String cur = Prefs.s(Prefs.PACK);
-        row(S.g(S.pack_none), cur == null, null, null);
+        String cur = Prefs.s(Prefs.PACK);
         PackageManager pm = a.getPackageManager();
         List<ResolveInfo> l = Apps.packs(a);
+        boolean found = false;
+        for (ResolveInfo ri : l) found |= ri.activityInfo.packageName.equals(cur);
+        row(S.g(S.pack_none), !found, null, null);
         if (l.isEmpty()) note(S.g(S.pack_empty));
         for (ResolveInfo ri : l) {
             String pk = ri.activityInfo.packageName;

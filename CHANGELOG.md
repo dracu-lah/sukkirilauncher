@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.0.5 - 2026-12-24
+
+- App menu: Uninstall no longer shows for system apps, or where a device policy blocks uninstalling.
+- App menu: uninstalling a work profile app now targets the work copy, not the personal one.
+- Home: the phone button is now a solid circle with the phone cut out of it. It is hidden on devices without a dialer.
+- Home key closes an open menu.
+- Search ignores accents and lists names starting with your text first.
+- App list: Sukkiri no longer lists itself.
+- App names update right away after you change the system language.
+- Android 5: fixed a crash when opening an app from a list and when opening the Theme page.
+- Renamed apps: the list updates right after a rename or removal.
+- Work profile: apps installed while you were away from the home screen now show up.
+- Updated apps get their new icon. Screen time of a personal app no longer shows on its work copy.
+- Settings no longer shows two Back bars when Bottom bar is on.
+- Icon pack page shows Default as selected after the chosen pack is removed.
+
 ## 1.0.4 - 2026-12-17
 
 - App list: the A to Z letter bar sits lower, so it is easier to reach.

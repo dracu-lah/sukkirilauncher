@@ -155,6 +155,7 @@ public class MainActivity extends Activity {
         long k = key(c);
         if (k == cfgKey) { if (root != null) root.requestApplyInsets(); return; }
         cfgKey = k;
+        Apps.dirty = true; // app names follow the system language
         if (!stack.isEmpty()) reopen = "settings";
         recreate();
     }
@@ -163,7 +164,7 @@ public class MainActivity extends Activity {
 
     static long key(android.content.res.Configuration c) {
         return c.densityDpi * 31L + Math.round(c.fontScale * 100) * 100003L + c.smallestScreenWidthDp * 7L
-                + (c.screenWidthDp >= 600 ? 1 : 0);
+                + (c.screenWidthDp >= 600 ? 1 : 0) + c.locale.hashCode() * 1000003L;
     }
 
     @Override public void onTrimMemory(int level) {
@@ -219,6 +220,7 @@ public class MainActivity extends Activity {
         int n = ((android.os.UserManager) getSystemService(Context.USER_SERVICE)).getUserProfiles().size();
         if (profiles >= 0 && n != profiles) Apps.dirty = true;
         profiles = n;
+        if (n > 1) Apps.dirty = true; // ChangedPackages covers only this profile
         if (Build.VERSION.SDK_INT < 26) return;
         try {
             android.content.pm.ChangedPackages cp = getPackageManager().getChangedPackages(Math.max(pkgSeq, 0));
@@ -266,6 +268,7 @@ public class MainActivity extends Activity {
         Apps.load(this, () -> {
             if (apps != null && apps.loaded) apps.reload();
             home.rebuildList();
+            for (Screen s : stack) if (s instanceof ManageScreen) s.refresh();
         });
     }
 
@@ -273,6 +276,7 @@ public class MainActivity extends Activity {
         super.onNewIntent(i);
         // Home from another app returns to where the user was; Home while the launcher is in front goes to the Home screen.
         if (home != null && foreground && ((i.getFlags() & Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED) != 0 || Intent.ACTION_MAIN.equals(i.getAction()))) {
+            if (sheet != null) sheet.dismiss();
             while (!stack.isEmpty()) pop(false);
             if (pager.open) pager.set(false, false);
         }
@@ -343,7 +347,7 @@ public class MainActivity extends Activity {
             from.getLocationOnScreen(at);
             src = new android.graphics.Rect(at[0], at[1], at[0] + from.getWidth(), at[1] + from.getHeight());
             i.setSourceBounds(src);
-            if (UI.dur(1) > 0) opts = android.app.ActivityOptions.makeClipRevealAnimation(from, from.getWidth() / 2, from.getPaddingTop(), 0, 0).toBundle();
+            if (Build.VERSION.SDK_INT >= 23 && UI.dur(1) > 0) opts = android.app.ActivityOptions.makeClipRevealAnimation(from, from.getWidth() / 2, from.getPaddingTop(), 0, 0).toBundle();
         }
         try {
             if (x.user != null) {
@@ -358,18 +362,23 @@ public class MainActivity extends Activity {
 
     void appMenu(App x) {
         boolean onHome = Prefs.set(Prefs.HOME).contains(x.key);
-        BottomSheet.list(this, x.label, new CharSequence[] {S.g(S.act_rename), S.g(S.act_hide),
+        CharSequence[] labels = {S.g(S.act_rename), S.g(S.act_hide),
                 S.g(onHome ? S.act_remove_home : S.act_add_home),
-                S.g(S.act_info), S.g(S.act_uninstall)}, new Runnable[] {
+                S.g(S.act_info), S.g(S.act_uninstall)};
+        Runnable[] acts = {
             new Act(16, this, x),
             new Act(17, this, x),
             () -> { Prefs.toggle(Prefs.HOME, x.key, !onHome); reloadApps(); },
             new Act(18, this, x),
             () -> {
                 try {
-                    startActivity(new Intent(Intent.ACTION_DELETE, Uri.parse("package:" + x.cn.getPackageName())));
+                    Intent d = new Intent(Intent.ACTION_DELETE, Uri.parse("package:" + x.cn.getPackageName()));
+                    if (x.user != null) d.putExtra(Intent.EXTRA_USER, x.user); // else the personal copy would be removed
+                    startActivity(d);
                 } catch (Exception ignored) { }
-            }});
+            }};
+        // Uninstall is last, so the menu ends one row earlier when Android would refuse it.
+        BottomSheet.list(this, x.label, Sys.canUninstall(this, x) ? labels : java.util.Arrays.copyOf(labels, labels.length - 1), acts);
     }
 
     void hide(App x) {

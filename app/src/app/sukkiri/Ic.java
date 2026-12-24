@@ -34,7 +34,7 @@ final class Ic extends Drawable {
         "",
         "",
         "24,0,0;FM12 21l-1.5-1.4C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4 .8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.5 11.1z",
-        "24,0,0;S1.5:M6 3H9.5L11 8 8.7 9.7C9.8 12 12 14.2 14.3 15.3L16 13 21 14.5V18C21 19.7 19.7 21 18 21 10.8 21 3 13.2 3 6 3 4.3 4.3 3 6 3Z",
+        "40,8,8;FM-8 12A20 20 0 1 1 32 12A20 20 0 1 1 -8 12ZM6 3H9.5L11 8 8.7 9.7C9.8 12 12 14.2 14.3 15.3L16 13 21 14.5V18C21 19.7 19.7 21 18 21 10.8 21 3 13.2 3 6 3 4.3 4.3 3 6 3Z",
         "",
         "",
         "",
@@ -64,6 +64,7 @@ final class Ic extends Drawable {
                 d = d.substring(c + 1);
             }
             path[i - 1] = parse(d);
+            path[i - 1].setFillType(Path.FillType.EVEN_ODD); // a shape inside another is a hole (phone button)
         }
         ink.setColor(0xFFFFFFFF);
         ink.setStrokeCap(Paint.Cap.ROUND);

@@ -156,6 +156,7 @@ final class Apps {
             ArrayList<App> l = new ArrayList<>();
             Labels lb = new Labels(c);
             for (ResolveInfo ri : pm.queryIntentActivities(i, 0)) {
+                if (ri.activityInfo.packageName.equals(c.getPackageName())) continue;
                 ComponentName cn = new ComponentName(ri.activityInfo.packageName, ri.activityInfo.name);
                 String o = lb.get(cn.getPackageName() + "/" + cn.getClassName(), ri.activityInfo.applicationInfo.sourceDir);
                 if (o == null) o = lb.put(ri.loadLabel(pm).toString());
@@ -166,7 +167,7 @@ final class Apps {
             for (App a : l) {
                 String r = Prefs.s("r:" + a.key);
                 a.label = r != null ? r : a.orig;
-                a.low = a.label.toLowerCase();
+                a.low = App.fold(a.label);
             }
             Collections.sort(l, new Comparator<App>() {
                 public int compare(App x, App y) { return x.low.compareTo(y.low); }
@@ -246,6 +247,7 @@ final class Apps {
 
         void save() {
             if (!miss && n == old.size()) return;
+            resetIcons(); // an app was installed, updated or removed
             try (java.io.FileWriter w = new java.io.FileWriter(f)) { w.write(out.toString()); } catch (Exception ignored) { }
         }
     }

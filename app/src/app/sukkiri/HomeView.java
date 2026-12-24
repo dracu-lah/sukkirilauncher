@@ -165,12 +165,8 @@ final class HomeView extends FrameLayout {
         if (Prefs.b(Prefs.HINT, false)) h.setVisibility(GONE);
 
         FrameLayout fab = new FrameLayout(a);
-        FrameLayout disc = new FrameLayout(a);
-        disc.setBackground(UI.oval(Pal.fg));
-        fab.addView(disc, new FrameLayout.LayoutParams(UI.dp(UI.CALL_BTN), UI.dp(UI.CALL_BTN), Gravity.CENTER));
-        ImageView ph = UI.icon(a, Ic.PHONE, Pal.bg, UI.ICON);
-        FrameLayout.LayoutParams pl = new FrameLayout.LayoutParams(UI.dp(UI.ICON), UI.dp(UI.ICON), Gravity.CENTER);
-        fab.addView(ph, pl);
+        // A solid disc with the handset cut out of it, so whatever is behind shows through the glyph.
+        fab.addView(UI.icon(a, Ic.PHONE, Pal.fg, UI.CALL_BTN), new FrameLayout.LayoutParams(UI.dp(UI.CALL_BTN), UI.dp(UI.CALL_BTN), Gravity.CENTER));
         UI.focusRing(fab);
         UI.tap(fab, fab, 0.5f, 1f);
         fab.setContentDescription(S.g(S.cd_phone));
@@ -233,7 +229,7 @@ final class HomeView extends FrameLayout {
         dateV.setVisibility(Prefs.b(Prefs.H_DATE, true) ? VISIBLE : GONE);
         battV.setVisibility(Prefs.b(Prefs.H_BATT, true) ? VISIBLE : GONE);
         if (!Prefs.b(Prefs.H_BATT, true)) chgLine.setVisibility(GONE);
-        callV.setVisibility(Prefs.b(Prefs.H_CALL, true) ? VISIBLE : GONE);
+        callV.setVisibility(Prefs.b(Prefs.H_CALL, true) && Sys.dials(a) ? VISIBLE : GONE);
         boolean y = Prefs.b(Prefs.H_YEAR, true), d = Prefs.b(Prefs.H_DAY, true);
         yearT.setVisibility(y ? VISIBLE : GONE);
         yearB.setVisibility(y ? VISIBLE : GONE);
@@ -331,6 +327,7 @@ final class HomeView extends FrameLayout {
 
     void start() {
         on = true;
+        applyPrefs(); // a dialer can be disabled while the launcher runs
         registerRx();
         progress();
         if (!Prefs.b(Prefs.HINT, false) && hint.getVisibility() == VISIBLE) cue.go();

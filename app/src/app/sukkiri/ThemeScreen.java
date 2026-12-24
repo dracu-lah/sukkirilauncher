@@ -55,7 +55,7 @@ final class ThemeScreen extends Screen {
         c.setFocusable(true);
         android.graphics.drawable.StateListDrawable fs = new android.graphics.drawable.StateListDrawable();
         fs.addState(new int[] {android.R.attr.state_focused}, new android.graphics.drawable.ColorDrawable(UI.overlay()));
-        c.setForeground(fs); // D-pad focus only, same overlay as UI.focusRing
+        if (android.os.Build.VERSION.SDK_INT >= 23) c.setForeground(fs); // D-pad focus only, same overlay as UI.focusRing
         UI.clk(c, go);
         return c;
     }

@@ -45,7 +45,7 @@ final class ManageScreen extends Screen {
             q.addTextChangedListener(new TextWatcher() {
                 public void beforeTextChanged(CharSequence s, int i, int c, int n) { }
                 public void onTextChanged(CharSequence s, int i, int b, int c) { }
-                public void afterTextChanged(Editable e) { query = e.toString().trim().toLowerCase(); refresh(); }
+                public void afterTextChanged(Editable e) { query = App.fold(e.toString().trim()); refresh(); }
             });
             LinearLayout.LayoutParams p = UI.lp(-1, -2);
             p.setMargins(UI.dp(UI.SEARCH_M), UI.dp(UI.BODY_TOP), UI.dp(UI.SEARCH_M), UI.dp(UI.SP_2));
