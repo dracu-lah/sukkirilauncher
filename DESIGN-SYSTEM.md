@@ -98,6 +98,7 @@ All durations go through `UI.dur(ms)`, which returns 0 when the system animator 
 | Screen snap-back and fade-in, A-Z wave in and out | 120 |
 | Sheet drag release | 150 |
 | Sheet open and close, pager slide | 250 |
+| Scroll to top glide | 450 |
 | Swipe cue (`Cue.java`) | cycle 1800, rest 4000, 3 loops |
 
 Haptics: light tick on touch, user can turn it off.

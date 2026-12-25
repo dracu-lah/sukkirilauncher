@@ -268,10 +268,7 @@ final class AppListView extends LinearLayout {
         UI.focusRing(top);
         UI.tap(top, top, 0.5f, 1f);
         top.setContentDescription(S.g(S.cd_top));
-        UI.clk(top, v -> {
-            if (lv.getFirstVisiblePosition() > 20) lv.setSelection(10);
-            lv.smoothScrollToPosition(0);
-        });
+        UI.clk(top, v -> toTop());
         top.setVisibility(GONE);
         FrameLayout.LayoutParams tp = new FrameLayout.LayoutParams(UI.dp(50), UI.dp(50), Gravity.END | Gravity.BOTTOM);
         tp.setMarginEnd(UI.dp(30));
@@ -283,6 +280,15 @@ final class AppListView extends LinearLayout {
                 showTop(first > 0 || count > 0 && v.getChildAt(0).getTop() < UI.dp(FADE - 24));
             }
         });
+    }
+
+    /** Glides to the first row in one eased move, however far down the list is; jumps when animations are off. */
+    void toTop() {
+        int n = lv.getChildCount(), ms = UI.dur(450);
+        if (n == 0 || ms == 0) { lv.setSelection(0); return; }
+        int far = lv.getFirstVisiblePosition() * lv.getChildAt(n - 1).getHeight() + lv.getPaddingTop() - lv.getChildAt(0).getTop();
+        if (recentHead != null) far += recentHead.getHeight(); // taller than a row; the list stops at its top edge
+        lv.smoothScrollBy(-far, ms);
     }
 
     void showTop(boolean on) {
