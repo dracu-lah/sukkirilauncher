@@ -24,7 +24,7 @@ import android.widget.TextView;
 final class UI {
     /** Base text sizes (sp), scaled by the font size pref. Index letters (TS_INDEX) are drawn in dp, so the system font scale does not move them. */
     static final float TS_CAPTION = 12, TS_LABEL = 13, TS_ROW = 14, TS_HINT = 15, TS_OPTION = 16, TS_TITLE = 20,
-            TS_CLOCK = 19.4f, TS_DATE = 10.2f, TS_BAR = 22, TS_INDEX = 11;
+            TS_CLOCK = 19.4f, TS_DATE = 10.2f, TS_BAR = 22, TS_INDEX = 10;
     /** Spacing (dp). */
     static final int SP_1 = 8, SP_2 = 16, SP_4 = 32, LIST_PAD = 50;
     /** Radii (dp) before R_SCALE; set R_SCALE to 0 for square corners. */

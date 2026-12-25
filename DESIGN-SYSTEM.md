@@ -35,7 +35,7 @@ System font (no custom font). Title bar text is bold; everything else regular.
 | TS_TITLE | 20 | Home app names |
 | TS_CLOCK | 19.4 | Home clock |
 | TS_BAR | 22 bold | Title bar |
-| TS_INDEX | 11 | A-Z index letters, drawn in dp so the system font scale does not move them |
+| TS_INDEX | 10 | A-Z index letters, drawn in dp so the system font scale does not move them |
 
 ## 3. Spacing
 
@@ -83,7 +83,9 @@ Card list gap: 4 dp margin above and below each item card (8 dp between cards).
 - **Progress bar** (`Bar.java`): 140 x 6 dp from `dimens.xml` (`bar_w`, `bar_h`), `R_BAR` corners, track colour behind a text-colour fill.
 - **Battery pill and bolt** (`Batt.java`): rounded rectangle, `R_BAR` corner (same as bars), filled to level; knocked-out bolt while charging; "!" at 15 percent or lower.
 - **App row** (`AppListView.java`): label left, optional usage badge right (pill, text on track), row min height 47.6 dp (documented exception: 0.4 dp under 48, raising it would shift every row), list side padding 50 dp.
-- **A-Z index**: hash plus A to Z, `TS_INDEX` in dp, 19.1 dp step, 50 dp strip on the end edge.
+- **A-Z index**: hash plus A to Z, `TS_INDEX` in dp, 19 dp step, centred on the page, letters 35 dp from the end edge, 60 dp touch strip. While touched, letters within 5.3 steps of the finger bow 70 dp into the list and grow to 1.9x, with the current letter in a 46 dp track-colour bubble.
+- **App list ends**: rows dissolve over 50 dp at the top and bottom (alpha fade, no overlay); 50 dp list padding keeps the first and last row clear of it.
+- **Scroll to top**: 50 dp outlined disc, 30 dp from the end edge, shown once the list is scrolled by half a row.
 - **Buttons** (`UI.btn`, `UI.btnBg`): 40 dp pill (`R_BTN`) drawn inside a 48 dp touch target (4 dp inset above and below); primary = text colour fill with bg text, others = track fill with text colour. Permissions rows: the whole row is the target (title and reason left, 72 x 40 visual right, wider only when the font needs it). Bottom bar cells: weight 1, 48 dp min, `TS_LABEL`, surf fill, `R_CELL`.
 - **Search field** (`UI.search`): 48 dp, `R_FIELD`, surf fill, search icon, regular weight; shared by the app list and the picker.
 
@@ -93,7 +95,7 @@ All durations go through `UI.dur(ms)`, which returns 0 when the system animator 
 
 | Where | ms |
 |---|---|
-| Screen snap-back and fade-in | 120 |
+| Screen snap-back and fade-in, A-Z wave in and out | 120 |
 | Sheet drag release | 150 |
 | Sheet open and close, pager slide | 250 |
 | Swipe cue (`Cue.java`) | cycle 1800, rest 4000, 3 loops |
@@ -102,7 +104,7 @@ Haptics: light tick on touch, user can turn it off.
 
 ## 8. Rules
 
-- No shadows or elevation (`styles.xml` sets window elevation 0); depth is surface colour only. No gradients.
+- No shadows or elevation (`styles.xml` sets window elevation 0); depth is surface colour only. No gradients, except the fade at both ends of the app list.
 - Ink bg is exactly `#000000` (OLED off).
 - Touch targets are at least 48 dp even when the glyph is smaller.
 - Pressed and focused states are a flat translucent overlay, never a ripple, scale or lift.

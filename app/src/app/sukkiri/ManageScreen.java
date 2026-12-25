@@ -104,6 +104,11 @@ final class ManageScreen extends Screen {
         row.setMinimumHeight(UI.dp(75));
         android.graphics.drawable.GradientDrawable g = UI.round(Pal.surf, UI.R_CARD);
         row.setBackground(g);
+        if (mode == HIDDEN) {
+            UI.press(row);
+            row.setBackground(new android.graphics.drawable.LayerDrawable(new android.graphics.drawable.Drawable[] {g, row.getBackground()}));
+            UI.clk(row, v -> a.launch(x, row));
+        }
         LinearLayout t = UI.col(a);
         t.setGravity(Gravity.CENTER_VERTICAL);
         TextView n = UI.tv(a, mode == RENAMED ? x.orig : x.label, UI.TS_OPTION, Pal.fg);

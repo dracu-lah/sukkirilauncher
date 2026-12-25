@@ -65,3 +65,9 @@ Lawnchair was considered and left out: it is not on F-Droid.
 ## Adwaita Sans
 
 `store/graphics/fonts/AdwaitaSans-Regular.ttf` is Adwaita Sans by the GNOME Project, based on Inter by Rasmus Andersson, licensed under the SIL Open Font License 1.1. It is used only to render the store and social graphics; the app does not ship it.
+
+## Material Symbols: call
+
+The handset in the Home phone button (`PHONE` in `app/src/app/sukkiri/Ic.java`) uses the rounded
+`call` path of Google's Material icons (<https://github.com/google/material-design-icons>),
+Apache License, Version 2.0 (<https://www.apache.org/licenses/LICENSE-2.0>).
