@@ -61,6 +61,19 @@
     <string name="theme_4">Sand</string>
     <string name="theme_5">Cocoa</string>
 
+    <string name="color_bg">Background color</string>
+    <string name="color_fg">Text color</string>
+    <string name="color_demo">Sample text</string>
+    <string name="color_hex">Hex color</string>
+    <string name="color_hue">Hue</string>
+    <string name="color_sat">Saturation</string>
+    <string name="color_val">Brightness</string>
+    <string name="set_wall">Show wallpaper</string>
+    <string name="set_wall_d">Behind home and the app list.</string>
+    <string name="choose_wall">Choose wallpaper</string>
+    <string name="set_themed">Themed icons</string>
+    <string name="set_themed_d">Match icons to the theme colors.</string>
+
     <string name="pack_none">Default</string>
     <string name="pack_empty">No icon packs installed.</string>
 

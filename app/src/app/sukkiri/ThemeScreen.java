@@ -8,11 +8,20 @@
 // distributed WITHOUT ANY WARRANTY. See the LICENSE file or <https://www.gnu.org/licenses/>.
 package app.sukkiri;
 
+import android.content.Context;
 import android.content.Intent;
-import android.provider.MediaStore;
+import android.graphics.Color;
+import android.text.Editable;
+import android.text.InputType;
+import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.View;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.SeekBar;
 import android.widget.TextView;
 
 final class ThemeScreen extends Screen {
@@ -34,6 +43,122 @@ final class ThemeScreen extends Screen {
             }
             body.addView(row);
         }
+        kids = newCard();
+        sub(S.color_bg, () -> pick(false));
+        sub(S.color_fg, () -> pick(true));
+        kids = newCard();
+        tog(S.set_wall, S.set_wall_d, Prefs.WALL, new Act(34, a));
+        sub(S.choose_wall, () -> {
+            try {
+                a.startActivity(Intent.createChooser(new Intent(Intent.ACTION_SET_WALLPAPER), S.g(S.choose_wall)));
+            } catch (Exception ignored) { }
+        });
+    }
+
+    /**
+     * Colour sheet for the text or background colour: preview, hex field and HSV sliders, kept in step.
+     * If the pair would be hard to read, the other colour becomes black or white.
+     */
+    void pick(boolean text) {
+        final int other = text ? Pal.bg : Pal.fg;
+        final int[] c = {text ? Pal.fg : Pal.bg, other}; // picked, other
+        final boolean[] busy = {false};
+
+        LinearLayout col = UI.col(a);
+        col.setPadding(UI.dp(UI.EDGE), 0, UI.dp(UI.EDGE), UI.dp(8));
+        TextView demo = UI.tv(a, S.g(S.color_demo), UI.TS_OPTION, 0);
+        demo.setGravity(Gravity.CENTER);
+        demo.setPadding(0, UI.dp(16), 0, UI.dp(16));
+        col.addView(demo, UI.lp(-1, -2));
+        EditText hex = new EditText(a);
+        hex.setSingleLine();
+        hex.setHint(S.g(S.color_hex));
+        hex.setContentDescription(S.g(S.color_hex));
+        hex.setTextColor(Pal.fg);
+        hex.setHintTextColor(Pal.dim);
+        hex.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD); // no autocorrect
+        hex.setImeOptions(EditorInfo.IME_ACTION_DONE | EditorInfo.IME_FLAG_NO_EXTRACT_UI);
+        col.addView(hex, UI.lp(-1, -2));
+        SeekBar[] bars = new SeekBar[3];
+        int[] names = {S.color_hue, S.color_sat, S.color_val};
+
+        Runnable preview = () -> {
+            c[1] = Pal.ratio(c[0], other) >= 3 ? other
+                    : Pal.ratio(c[0], 0xFF000000) >= Pal.ratio(c[0], 0xFFFFFFFF) ? 0xFF000000 : 0xFFFFFFFF;
+            demo.setTextColor(c[text ? 0 : 1]);
+            demo.setBackground(UI.box(c[text ? 1 : 0], Pal.track, 1, UI.R_CARD));
+        };
+        Runnable slide = () -> {
+            float[] v = new float[3];
+            Color.colorToHSV(c[0], v);
+            bars[0].setProgress(Math.round(v[0]));
+            bars[1].setProgress(Math.round(v[1] * 100));
+            bars[2].setProgress(Math.round(v[2] * 100));
+        };
+        SeekBar.OnSeekBarChangeListener drag = new SeekBar.OnSeekBarChangeListener() {
+            @Override public void onProgressChanged(SeekBar s, int p, boolean user) {
+                if (!user) return;
+                c[0] = Color.HSVToColor(new float[] {bars[0].getProgress(), bars[1].getProgress() / 100f, bars[2].getProgress() / 100f});
+                busy[0] = true;
+                hex.setText(hex(c[0]));
+                busy[0] = false;
+                preview.run();
+            }
+            @Override public void onStartTrackingTouch(SeekBar s) { }
+            @Override public void onStopTrackingTouch(SeekBar s) { }
+        };
+        for (int i = 0; i < 3; i++) {
+            col.addView(UI.tv(a, S.g(names[i]), UI.TS_ROW, Pal.dim));
+            SeekBar sb = bars[i] = new SeekBar(a);
+            sb.setMax(i == 0 ? 360 : 100);
+            tint(sb);
+            sb.setContentDescription(S.g(names[i]));
+            sb.setOnSeekBarChangeListener(drag);
+            col.addView(sb, UI.lp(-1, -2));
+        }
+        hex.setText(hex(c[0]));
+        hex.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int st, int n, int after) { }
+            @Override public void onTextChanged(CharSequence s, int st, int before, int n) { }
+            @Override public void afterTextChanged(Editable e) {
+                int v = busy[0] ? 0 : parse(e.toString());
+                if (v == 0) return;
+                c[0] = v;
+                slide.run();
+                preview.run();
+            }
+        });
+        slide.run();
+        preview.run();
+
+        ScrollView scroll = new ScrollView(a); // shrinks when the keyboard takes the room
+        fade(scroll);
+        scroll.addView(col);
+        LinearLayout.LayoutParams p = UI.lp(-1, -2);
+        p.weight = 1;
+        scroll.setLayoutParams(p);
+        BottomSheet b = new BottomSheet(a).title(text ? S.color_fg : S.color_bg).view(scroll)
+                .buttons(new CharSequence[] {S.g(S.cancel), S.g(S.ok)}, new Runnable[] {null, () -> change(() -> {
+                    Prefs.put(Prefs.C_BG, c[text ? 1 : 0]);
+                    Prefs.put(Prefs.C_FG, c[text ? 0 : 1]);
+                    Prefs.put(Prefs.THEME, Pal.CUSTOM);
+                })});
+        hex.setOnEditorActionListener((v, id, ev) -> {
+            ((InputMethodManager) a.getSystemService(Context.INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(v.getWindowToken(), 0);
+            return true;
+        });
+        b.show();
+    }
+
+    static String hex(int c) { return String.format("#%06X", c & 0xFFFFFF); }
+
+    /** RRGGBB or RGB, with or without #; 0 when it is not a colour (yet). */
+    static int parse(String s) {
+        s = s.trim();
+        if (s.startsWith("#")) s = s.substring(1);
+        if (!s.matches("[0-9a-fA-F]{3}|[0-9a-fA-F]{6}")) return 0;
+        if (s.length() == 3) s = s.replaceAll("(.)", "$1$1");
+        return 0xFF000000 | Integer.parseInt(s, 16);
     }
 
     static final int[] DEMO = {S.demo_app1, S.demo_app2, S.demo_app3, S.demo_app4, S.cd_phone};

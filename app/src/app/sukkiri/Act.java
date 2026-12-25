@@ -66,6 +66,8 @@ final class Act implements Runnable, View.OnClickListener {
             case 30: a.root.removeView((View) x); break;
             case 31: ((View) x).setLayerType(View.LAYER_TYPE_NONE, null); break;
             case 32: Crash.clear(); break;
+            case 33: Apps.resetIcons(); a.appsReload(); a.home.rebuildList(); break;
+            case 34: a.paint(); break;
             default: break;
         }
     }

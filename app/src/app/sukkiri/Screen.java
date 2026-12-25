@@ -157,6 +157,57 @@ abstract class Screen extends LinearLayout {
         });
     }
 
+    /** Card holding the current group header and its children. */
+    LinearLayout card, kids;
+
+    /** Gray surface card with side margins; rows inside have no divider lines. */
+    LinearLayout newCard() {
+        LinearLayout c = UI.col(a);
+        c.setBackground(UI.round(Pal.surf, UI.R_CARD));
+        LinearLayout.LayoutParams p = UI.lp(-1, -2);
+        p.setMargins(UI.dp(UI.CARD_M), UI.dp(4), UI.dp(UI.CARD_M), UI.dp(4));
+        body.addView(c, p);
+        return c;
+    }
+
+    /** Child row with only a title and a chevron. */
+    void sub(int title, Runnable go) {
+        LinearLayout r = UI.item(a, S.g(title), null, UI.TS_ROW, UI.CARD_PAD);
+        UI.chev(r, false);
+        UI.press(r);
+        UI.clk(r, go);
+        child(r);
+    }
+
+    /** Child row with a name, a 12sp description and a switch. */
+    void tog(int title, int desc, String key, Runnable after) {
+        LinearLayout r = UI.item(a, S.g(title), S.g(desc), UI.TS_ROW, UI.CARD_PAD);
+        Toggle sw = new Toggle(a, Prefs.b(key, !Prefs.off(key)));
+        UI.put(r, sw, UI.SWITCH_W, UI.SWITCH_H);
+        UI.press(r);
+        state(r, sw.on);
+        UI.clk(r, v -> {
+            sw.on = !sw.on;
+            state(r, sw.on);
+            Prefs.put(key, sw.on);
+            sw.invalidate();
+            if (after != null) after.run();
+        });
+        child(r);
+    }
+
+    void child(View r) {
+        kids.addView(r, UI.lp(-1, -2));
+    }
+
+    static void tint(android.widget.SeekBar sb) {
+        sb.setMinimumHeight(UI.dp(UI.ICON_TOUCH));
+        sb.setPadding(0, 0, 0, 0);
+        sb.setProgressTintList(android.content.res.ColorStateList.valueOf(Pal.fg));
+        sb.setThumbTintList(android.content.res.ColorStateList.valueOf(Pal.fg));
+        sb.setProgressBackgroundTintList(android.content.res.ColorStateList.valueOf(Pal.track));
+    }
+
     void note(String s) {
         TextView t = UI.tv(a, s, UI.TS_ROW, Pal.dim);
         t.setPadding(UI.dp(UI.EDGE), UI.dp(8), UI.dp(UI.EDGE), UI.dp(8));

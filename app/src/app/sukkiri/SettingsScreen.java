@@ -9,7 +9,6 @@
 package app.sukkiri;
 
 import android.content.Intent;
-import android.content.res.ColorStateList;
 import android.content.pm.PackageInfo;
 import android.provider.Settings;
 import android.view.Gravity;
@@ -21,8 +20,6 @@ import android.widget.TextView;
 
 /** Grouped settings: two direct rows, then expandable groups, and a three-part bottom bar. */
 final class SettingsScreen extends Screen {
-    LinearLayout kids;
-
     SettingsScreen(MainActivity a) {
         super(a, S.menu_settings);
         direct(S.set_theme, new Act(7, a));
@@ -63,6 +60,7 @@ final class SettingsScreen extends Screen {
         sub(S.set_hidden, new Act(5, a));
         sub(S.set_renamed, new Act(10, a));
         tog(S.set_icons, S.set_icons_d, Prefs.ICONS, new Act(29, a));
+        tog(S.set_themed, S.set_themed_d, Prefs.THEMED, new Act(33, a));
         sub(S.set_default, new Act(12, a));
 
         group(S.grp_support);
@@ -103,19 +101,6 @@ final class SettingsScreen extends Screen {
         BottomSheet.info(a, S.g(title), msg);
     }
 
-    /** Card holding the current group header and its children. */
-    LinearLayout card;
-
-    /** Gray surface card with side margins; rows inside have no divider lines. */
-    LinearLayout newCard() {
-        LinearLayout c = UI.col(a);
-        c.setBackground(UI.round(Pal.surf, UI.R_CARD));
-        LinearLayout.LayoutParams p = UI.lp(-1, -2);
-        p.setMargins(UI.dp(UI.CARD_M), UI.dp(4), UI.dp(UI.CARD_M), UI.dp(4));
-        body.addView(c, p);
-        return c;
-    }
-
     /** Row that opens another screen, in its own card. */
     void direct(int title, Runnable go) {
         card = newCard();
@@ -146,15 +131,6 @@ final class SettingsScreen extends Screen {
         return r;
     }
 
-    /** Child row with only a title and a chevron. */
-    void sub(int title, Runnable go) {
-        LinearLayout r = UI.item(a, S.g(title), null, UI.TS_ROW, UI.CARD_PAD);
-        UI.chev(r, false);
-        UI.press(r);
-        UI.clk(r, go);
-        child(r);
-    }
-
     /** Text size slider, 75 to 150 percent in steps of 5; applies on release. */
     void fontSlider() {
         int cur = Prefs.fontPct();
@@ -168,11 +144,7 @@ final class SettingsScreen extends Screen {
         SeekBar sb = new SeekBar(a);
         sb.setMax(15);
         sb.setProgress((cur - 75) / 5);
-        sb.setMinimumHeight(UI.dp(UI.ICON_TOUCH));
-        sb.setPadding(0, 0, 0, 0);
-        sb.setProgressTintList(ColorStateList.valueOf(Pal.fg));
-        sb.setThumbTintList(ColorStateList.valueOf(Pal.fg));
-        sb.setProgressBackgroundTintList(ColorStateList.valueOf(Pal.track));
+        tint(sb);
         sb.setContentDescription(S.g(S.set_font));
         sb.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override public void onProgressChanged(SeekBar s, int p, boolean u) { val.setText((75 + p * 5) + "%"); }
@@ -187,27 +159,6 @@ final class SettingsScreen extends Screen {
         });
         r.addView(sb, UI.lp(-1, -2));
         child(r);
-    }
-
-    /** Child row with a name, a 12sp description and a switch. */
-    void tog(int title, int desc, String key, Runnable after) {
-        LinearLayout r = UI.item(a, S.g(title), S.g(desc), UI.TS_ROW, UI.CARD_PAD);
-        Toggle sw = new Toggle(a, Prefs.b(key, !Prefs.off(key)));
-        UI.put(r, sw, UI.SWITCH_W, UI.SWITCH_H);
-        UI.press(r);
-        state(r, sw.on);
-        UI.clk(r, v -> {
-            sw.on = !sw.on;
-            state(r, sw.on);
-            Prefs.put(key, sw.on);
-            sw.invalidate();
-            if (after != null) after.run();
-        });
-        child(r);
-    }
-
-    void child(View r) {
-        kids.addView(r, UI.lp(-1, -2));
     }
 
     void bottom() {

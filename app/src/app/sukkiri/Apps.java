@@ -17,6 +17,15 @@ import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.content.res.Resources;
 import android.content.res.XmlResourceParser;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.drawable.AdaptiveIconDrawable;
+import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Process;
@@ -274,7 +283,7 @@ final class Apps {
         int g = gen;
         String pk = Prefs.s(Prefs.PACK);
         if (pk != null) d = packIcon(c, a, pk);
-        if (d == null) d = sysIcon(c, a);
+        if (d == null) d = Prefs.b(Prefs.THEMED, false) ? themedIcon(c, a) : sysIcon(c, a);
         d = flat(c, d);
         synchronized (Apps.class) { if (g == gen) cache.put(a.key, d); }
         return d;
@@ -298,6 +307,54 @@ final class Apps {
             if (i != null) return i.getBadgedIcon(0);
         } catch (Exception ignored) { }
         return c.getPackageManager().getDefaultActivityIcon();
+    }
+
+    /** Themed app icon. A work app is themed from its unbadged icon, then badged again. */
+    static Drawable themedIcon(Context c, App a) {
+        try {
+            if (a.user == null) return themed(c, sysIcon(c, a));
+            LauncherActivityInfo i = ((LauncherApps) c.getSystemService(Context.LAUNCHER_APPS_SERVICE))
+                    .resolveActivity(new Intent().setComponent(a.cn), a.user);
+            if (i != null) return c.getPackageManager().getUserBadgedIcon(themed(c, i.getIcon(0)), a.user);
+        } catch (Exception ignored) { }
+        return sysIcon(c, a);
+    }
+
+    /** Circle in the card colour: the monochrome layer in the text colour (API 33), else the icon in grey. */
+    static Drawable themed(Context c, Drawable d) {
+        int s = UI.dp(UI.ICON_APP);
+        Bitmap b = Bitmap.createBitmap(s, s, Bitmap.Config.ARGB_8888);
+        Canvas cv = new Canvas(b);
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        p.setColor(Pal.surf);
+        cv.drawCircle(s / 2f, s / 2f, s / 2f, p);
+        p.setColor(0xFF000000);
+        p.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP)); // keeps the icon inside the circle
+        Drawable mono = Build.VERSION.SDK_INT >= 33 && d instanceof AdaptiveIconDrawable
+                ? ((AdaptiveIconDrawable) d).getMonochrome() : null;
+        if (mono == null) {
+            ColorMatrix grey = new ColorMatrix();
+            grey.setSaturation(0);
+            p.setColorFilter(new ColorMatrixColorFilter(grey));
+        }
+        cv.saveLayer(0, 0, s, s, p);
+        // Adaptive layers reach 25% past the visible icon on every side.
+        int o = s / 4;
+        if (mono != null) {
+            mono.mutate().setTint(Pal.fg);
+            draw(cv, mono, -o, s + o);
+        } else if (Build.VERSION.SDK_INT >= 26 && d instanceof AdaptiveIconDrawable) {
+            draw(cv, ((AdaptiveIconDrawable) d).getBackground(), -o, s + o);
+            draw(cv, ((AdaptiveIconDrawable) d).getForeground(), -o, s + o);
+        } else draw(cv, d, 0, s);
+        cv.restore();
+        return new BitmapDrawable(c.getResources(), b);
+    }
+
+    private static void draw(Canvas cv, Drawable d, int from, int to) {
+        if (d == null) return;
+        d.setBounds(from, from, to, to);
+        d.draw(cv);
     }
 
     static synchronized Drawable packIcon(Context c, App a, String pk) {

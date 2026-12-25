@@ -19,9 +19,10 @@ final class Prefs {
             HINT = "hint", AUTO = "auto", H_TIME = "h_time", H_DATE = "h_date", H_YEAR = "h_year",
             H_DAY = "h_day", H_BATT = "h_batt", H_CALL = "h_call", PINCH = "pinch", LONG = "long",
             NO_LOCK = "no_lock", NO_SHADE = "no_shade", S_BOT = "s_bot", KB_OPEN = "kb_open",
-            LEFT = "left", B_ACT = "b_act", FONT_PCT = "font_pct", STATUS_BAR = "status_bar", USAGE = "usage", HAPTIC = "haptic", RECENT = "recent", RECENT_LOG = "recent_log";
+            LEFT = "left", B_ACT = "b_act", FONT_PCT = "font_pct", STATUS_BAR = "status_bar", USAGE = "usage", HAPTIC = "haptic", RECENT = "recent", RECENT_LOG = "recent_log",
+            WALL = "wall", THEMED = "themed", C_BG = "c_bg", C_FG = "c_fg";
     /** Settings that are off unless the user turns them on. */
-    static boolean off(String k) { return k.equals(ICONS) || k.equals(S_BOT) || k.equals(KB_OPEN) || k.equals(LEFT) || k.equals(B_ACT) || k.equals(STATUS_BAR) || k.equals(RECENT) || k.equals(AUTO); }
+    static boolean off(String k) { return k.equals(ICONS) || k.equals(S_BOT) || k.equals(KB_OPEN) || k.equals(LEFT) || k.equals(B_ACT) || k.equals(STATUS_BAR) || k.equals(RECENT) || k.equals(AUTO) || k.equals(WALL) || k.equals(THEMED); }
     static SharedPreferences p;
 
     /** Font size in percent, 75..150. Migrates the old 4-step FONT index (85, 100, 115, 130). */

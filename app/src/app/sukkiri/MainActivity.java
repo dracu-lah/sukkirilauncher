@@ -97,7 +97,7 @@ public class MainActivity extends Activity {
         UI.init(this);
         cfgKey = key(getResources().getConfiguration());
         root = new FrameLayout(this);
-        getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Pal.bg));
+        paint();
         setContentView(root);
         chrome();
         root.setOnApplyWindowInsetsListener((v, w) -> { Ins.set(w, this); insAll(); return w; });
@@ -119,6 +119,13 @@ public class MainActivity extends Activity {
         }
         android.os.Looper.myQueue().addIdleHandler(() -> { reloadApps(); return false; });
         root.postDelayed(new Act(32, this), 5000);
+    }
+
+    /** Window background; partly transparent when the wallpaper is shown (the theme already asks for it). */
+    void paint() {
+        boolean wall = Prefs.b(Prefs.WALL, false);
+        if (wall) getWindow().setFormat(android.graphics.PixelFormat.TRANSLUCENT);
+        getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(wall ? Pal.bg & 0xFFFFFF | 0xA0000000 : Pal.bg));
     }
 
     @SuppressWarnings("deprecation")
@@ -329,6 +336,8 @@ public class MainActivity extends Activity {
     /** Called after a theme choice: rebuild with new colours and return to the Theme page. */
     void themeChanged() {
         reopen = "theme";
+        Pal.load(this); // new colours first, so no icon is cached with the old ones
+        Apps.resetIcons();
         recreate();
     }
 
