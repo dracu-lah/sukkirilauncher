@@ -1,0 +1,7 @@
+Tap a hidden app to open it.
+App list fades at both ends, with a centred A to Z bar that follows your finger.
+Scroll to top glides up and also shows on short lists.
+Pick your own background and text color.
+Show your wallpaper behind Home and the app list.
+Themed icons that match your colors.
+Slimmer phone icon on Home.

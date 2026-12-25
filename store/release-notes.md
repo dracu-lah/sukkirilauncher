@@ -18,3 +18,6 @@ See store/release-1.0.4/whats-new.txt.
 
 ## 1.0.5
 See store/release-1.0.5/whats-new.txt.
+
+## 1.0.6
+See store/release-1.0.6/whats-new.txt.

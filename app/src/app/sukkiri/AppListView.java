@@ -424,7 +424,11 @@ final class AppListView extends LinearLayout {
         void wave(float to) {
             if (an != null) an.cancel();
             an = android.animation.ValueAnimator.ofFloat(wave, to).setDuration(UI.dur(120));
-            an.addUpdateListener(v -> { wave = (float) v.getAnimatedValue(); invalidate(); });
+            an.addUpdateListener(v -> {
+                wave = (float) v.getAnimatedValue();
+                if (onLeft()) lv.setAlpha(1 - 0.75f * wave); // on this side the wave runs over the names
+                invalidate();
+            });
             an.start();
         }
 

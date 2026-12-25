@@ -120,8 +120,10 @@ final class ThemeScreen extends Screen {
                         android.graphics.drawable.GradientDrawable.Orientation.LEFT_RIGHT,
                         new int[] {0xFFFF0000, 0xFFFFFF00, 0xFF00FF00, 0xFF00FFFF, 0xFF0000FF, 0xFFFF00FF, 0xFFFF0000});
                 g.setCornerRadius(UI.dp(2));
-                sb.setProgressDrawable(new android.graphics.drawable.ColorDrawable(0));
+                sb.setProgressTintList(android.content.res.ColorStateList.valueOf(0));
+                sb.setProgressBackgroundTintList(android.content.res.ColorStateList.valueOf(0));
                 sb.setBackground(new android.graphics.drawable.InsetDrawable(g, 0, UI.dp(18), 0, UI.dp(18)));
+                sb.setPadding(0, 0, 0, 0); // the background inset became padding, which pushed the thumb down
                 if (UI.rtl()) g.setOrientation(android.graphics.drawable.GradientDrawable.Orientation.RIGHT_LEFT);
             }
             sb.setContentDescription(S.g(names[i]));

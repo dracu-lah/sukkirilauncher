@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.6 - 2026-12-25
 
 - Hidden apps: tap an app to open it.
 - App list: rows fade out at the top and bottom; spacing and search field adjusted to match.
