@@ -256,6 +256,15 @@ final class HomeView extends FrameLayout {
             svLp.bottomMargin = bot;
             super.onMeasure(wm, hm);
         }
+        fitHomeAsk();
+    }
+
+    /** Moves "Use Sukkiri as home" one row up when a large font leaves no room for it beside the charging line. */
+    private void fitHomeAsk() {
+        LayoutParams p = (LayoutParams) homeAsk.getLayoutParams();
+        int free = getMeasuredWidth() - getPaddingLeft() - getPaddingRight() - p.leftMargin - UI.dp(UI.SP_1);
+        boolean tight = chgLine.getVisibility() == VISIBLE && homeAsk.getMeasuredWidth() + chgLine.getMeasuredWidth() > free;
+        p.bottomMargin = UI.dp(tight ? MORE_UP + UI.ROW_MIN : MORE_UP);
     }
 
     @Override protected void onLayout(boolean c, int l, int t, int r, int b) {

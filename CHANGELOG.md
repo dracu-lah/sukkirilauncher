@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Home: with a large font, "Use Sukkiri as home" no longer overlaps the charging text.
+
 ## 1.0.6 - 2026-12-25
 
 - Hidden apps: tap an app to open it.
