@@ -121,11 +121,17 @@ public class MainActivity extends Activity {
         root.postDelayed(new Act(32, this), 5000);
     }
 
-    /** Window background; partly transparent when the wallpaper is shown (the theme already asks for it). */
+    /**
+     * Window background; partly transparent when the wallpaper is shown (the theme already asks for it). It replaces the
+     * old pixels instead of blending: recreate() keeps the window's renderer, and one made opaque never clears its frame.
+     */
     void paint() {
         boolean wall = Prefs.b(Prefs.WALL, false);
-        if (wall) getWindow().setFormat(android.graphics.PixelFormat.TRANSLUCENT);
-        getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(wall ? Pal.bg & 0xFFFFFF | 0xA0000000 : Pal.bg));
+        getWindow().setFormat(wall ? android.graphics.PixelFormat.TRANSLUCENT : android.graphics.PixelFormat.OPAQUE);
+        android.graphics.drawable.ShapeDrawable d = new android.graphics.drawable.ShapeDrawable(new android.graphics.drawable.shapes.RectShape());
+        d.getPaint().setColor(wall ? Pal.bg & 0xFFFFFF | 0xA0000000 : Pal.bg);
+        d.getPaint().setXfermode(new android.graphics.PorterDuffXfermode(android.graphics.PorterDuff.Mode.SRC));
+        getWindow().setBackgroundDrawable(d);
     }
 
     @SuppressWarnings("deprecation")

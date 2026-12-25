@@ -98,6 +98,9 @@ final class ThemeScreen extends Screen {
         SeekBar.OnSeekBarChangeListener drag = new SeekBar.OnSeekBarChangeListener() {
             @Override public void onProgressChanged(SeekBar s, int p, boolean user) {
                 if (!user) return;
+                // A hue has no effect on black or grey, so moving it brings some colour in.
+                if (s == bars[0] && bars[1].getProgress() == 0) bars[1].setProgress(100);
+                if (s == bars[0] && bars[2].getProgress() == 0) bars[2].setProgress(40);
                 c[0] = Color.HSVToColor(new float[] {bars[0].getProgress(), bars[1].getProgress() / 100f, bars[2].getProgress() / 100f});
                 busy[0] = true;
                 hex.setText(hex(c[0]));
@@ -112,9 +115,18 @@ final class ThemeScreen extends Screen {
             SeekBar sb = bars[i] = new SeekBar(a);
             sb.setMax(i == 0 ? 360 : 100);
             tint(sb);
+            if (i == 0) {
+                android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable(
+                        android.graphics.drawable.GradientDrawable.Orientation.LEFT_RIGHT,
+                        new int[] {0xFFFF0000, 0xFFFFFF00, 0xFF00FF00, 0xFF00FFFF, 0xFF0000FF, 0xFFFF00FF, 0xFFFF0000});
+                g.setCornerRadius(UI.dp(2));
+                sb.setProgressDrawable(new android.graphics.drawable.ColorDrawable(0));
+                sb.setBackground(new android.graphics.drawable.InsetDrawable(g, 0, UI.dp(18), 0, UI.dp(18)));
+                if (UI.rtl()) g.setOrientation(android.graphics.drawable.GradientDrawable.Orientation.RIGHT_LEFT);
+            }
             sb.setContentDescription(S.g(names[i]));
             sb.setOnSeekBarChangeListener(drag);
-            col.addView(sb, UI.lp(-1, -2));
+            col.addView(sb, UI.lp(-1, UI.dp(40)));
         }
         hex.setText(hex(c[0]));
         hex.addTextChangedListener(new TextWatcher() {

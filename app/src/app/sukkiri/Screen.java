@@ -203,6 +203,7 @@ abstract class Screen extends LinearLayout {
     static void tint(android.widget.SeekBar sb) {
         sb.setMinimumHeight(UI.dp(UI.ICON_TOUCH));
         sb.setPadding(0, 0, 0, 0);
+        sb.setThumbOffset(0); // thumb stays whole at both ends
         sb.setProgressTintList(android.content.res.ColorStateList.valueOf(Pal.fg));
         sb.setThumbTintList(android.content.res.ColorStateList.valueOf(Pal.fg));
         sb.setProgressBackgroundTintList(android.content.res.ColorStateList.valueOf(Pal.track));

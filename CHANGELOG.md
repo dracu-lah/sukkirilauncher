@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- Hidden apps: tap an app to open it.
+- App list: rows fade out at the top and bottom; spacing and search field adjusted to match.
+- App list: the A to Z bar is centred, and the letters bow out around your finger with the current letter in a bubble.
+- App list: the scroll to top button also shows on short lists.
+- Home: a slimmer phone icon in the phone button.
+- Theme: your own background and text color, with a hex field and sliders. Text that would be hard to read is changed to black or white.
+- Theme: show your wallpaper behind Home and the app list.
+- Settings: themed icons, in the colors of your theme.
+
 ## 1.0.5 - 2026-12-24
 
 - App menu: Uninstall no longer shows for system apps, or where a device policy blocks uninstalling.
